@@ -69,6 +69,11 @@
           Entrer dans MVN
         </button>
       </form>
+      <div class="mt-5 pt-4 border-t border-slate-800 text-center">
+        <button id="reset-cache-btn" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-orange-400 transition">
+          Problème de connexion ? Vider le cache local
+        </button>
+      </div>
     </div>
   </main>
 
@@ -416,11 +421,15 @@
               <input id="code-lastname" required placeholder="Nom" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
               <input id="code-value" required placeholder="Code (ex : 1234)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm uppercase" />
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-3 gap-3">
               <select id="code-member-type" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
                 <option value="jeune_samedi">Jeune (Samedi)</option>
                 <option value="jeune_mercredi">Jeune (Mercredi)</option>
                 <option value="adulte">Adulte</option>
+              </select>
+              <select id="code-role" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
+                <option value="member">Membre</option>
+                <option value="admin">Admin</option>
               </select>
               <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer px-2">
                 <input id="code-is-coach" type="checkbox" class="w-4 h-4 accent-sky-500 rounded" />
@@ -958,7 +967,7 @@
       document.getElementById("admin-members-list").innerHTML = allMembers.map(m => `
         <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <p class="text-sm font-bold text-white">${m.firstName} ${m.lastName}</p>
+            <p class="text-sm font-bold text-white">${m.firstName} ${m.lastName} ${m.role === "admin" ? `<span class="ml-1 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">Admin</span>` : ""}</p>
             <p class="text-[11px] text-orange-400 font-semibold">${m.totalKm || 0} km • ${m.id}</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -975,6 +984,9 @@
               <input type="checkbox" ${m.isCoach ? "checked" : ""} onchange="updateMemberCoach('${m.id}', this.checked)" class="accent-sky-500" />
               Enc.
             </label>
+            <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
+              ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
+            </button>
           </div>
         </div>
       `).join("");
@@ -992,9 +1004,17 @@
       `).join("");
 
       document.getElementById("admin-codes-list").innerHTML = allMembers.map(m => `
-        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex items-center justify-between">
-          <span class="text-xs font-bold text-white">${m.firstName} ${m.lastName} <span class="text-slate-400">(${m.id})</span></span>
-          <span class="text-xs font-mono text-orange-400">${m.code}</span>
+        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-white">${m.firstName} ${m.lastName} <span class="text-slate-400">(${m.id})</span></span>
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full ${m.role === "admin" ? "bg-orange-500/20 text-orange-300 border border-orange-500/30" : "bg-slate-700 text-slate-300"}">${m.role === "admin" ? "Admin" : "Membre"}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono text-orange-400">${m.code}</span>
+            <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
+              ${m.role === "admin" ? "Retirer" : "+ Admin"}
+            </button>
+          </div>
         </div>
       `).join("");
 
@@ -1079,6 +1099,19 @@
     window.updateMemberCoach = function(id, checked) {
       const m = allMembers.find(item => item.id === id);
       if (m) { m.isCoach = !!checked; persist(); renderAll(); }
+    };
+
+    window.toggleMemberAdmin = function(id) {
+      const m = allMembers.find(item => item.id === id);
+      if (!m) return;
+      if (m.role === "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
+        return showToast("Il doit rester au moins un administrateur.", "error");
+      }
+      m.role = m.role === "admin" ? "member" : "admin";
+      if (currentSession && currentSession.memberId === m.id) currentSession.role = m.role;
+      persist();
+      renderAll();
+      showToast(m.role === "admin" ? `${m.firstName} est maintenant Admin !` : `Droits Admin retirés pour ${m.firstName}.`);
     };
 
     window.deleteEvent = function(id) {
@@ -1243,7 +1276,7 @@
         allMembers.push({
           id, firstName: fn, lastName: ln,
           code: document.getElementById("code-value").value.trim().toUpperCase(),
-          role: "member",
+          role: document.getElementById("code-role").value || "member",
           isCoach: document.getElementById("code-is-coach").checked,
           memberType: document.getElementById("code-member-type").value,
           group: "", totalKm: 0
@@ -1292,6 +1325,20 @@
         if (!m) return showToast("Identifiant ou code incorrect.", "error");
         currentSession = { memberId: m.id, firstName: m.firstName, role: m.role };
         enterApp();
+      });
+
+      document.getElementById("reset-cache-btn")?.addEventListener("click", () => {
+        [
+          "mvn_preview_members",
+          "mvn_preview_events",
+          "mvn_preview_ext",
+          "mvn_preview_ideas",
+          "mvn_preview_volunteers",
+          "mvn_preview_alert",
+          "mvn_preview_saved_accounts"
+        ].forEach(k => localStorage.removeItem(k));
+        showToast("Cache vidé ! Rechargement...", "info");
+        setTimeout(() => location.reload(), 400);
       });
 
       document.getElementById("app-shell").classList.add("hidden");

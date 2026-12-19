@@ -1,6 +1,6 @@
-/* Service Worker MVN - Cache léger + réception Web Push */
-const CACHE_NAME = "mvn-cache-v1";
-const ASSETS = ["./", "./index.html", "./icon-180.png"];
+/* Service Worker MVN - Cache léger + fetch (requis Android/Samsung) + Web Push */
+const CACHE_NAME = "mvn-cache-v2";
+const ASSETS = ["./", "./index.html", "./icon-180.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -16,6 +16,13 @@ self.addEventListener("activate", (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    fetch(event.request).catch(() => caches.match(event.request))
+  );
 });
 
 self.addEventListener("push", (event) => {

@@ -539,6 +539,34 @@
     </div>
   </div>
 
+  <!-- MODALE CHANGEMENT DE CODE OBLIGATOIRE (ADMIN 1RE CONNEXION) -->
+  <div id="admin-password-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-orange-500/40 rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 text-xl">
+          🔒
+        </div>
+        <h3 class="text-lg font-extrabold text-white">Sécurité Administrateur</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          C'est ta première connexion en tant qu'Admin. Choisis un nouveau code personnel pour sécuriser ton compte.
+        </p>
+      </div>
+      <form id="admin-password-form" class="space-y-3">
+        <div>
+          <label for="admin-new-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Nouveau code</label>
+          <input id="admin-new-code" type="text" required minlength="4" autocomplete="off" placeholder="Min. 4 caractères" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label for="admin-confirm-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Confirmer le code</label>
+          <input id="admin-confirm-code" type="text" required minlength="4" autocomplete="off" placeholder="Répète le nouveau code" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm transition">
+          Enregistrer mon nouveau code
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
     // --- CONSTANTES & DONNÉES DE DÉMO ---
     const GROUPS = ["Groupe 1", "Groupe 2", "Groupe 3", "Groupe 4", "Groupe 5", "Groupe 6"];
@@ -563,8 +591,8 @@
     ];
 
     const DEFAULT_MEMBERS = [
-      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0 },
-      { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0 }
+      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0, mustChangePassword: true },
+      { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0, mustChangePassword: false }
     ];
 
     let allMembers = JSON.parse(localStorage.getItem("mvn_preview_members") || "null") || DEFAULT_MEMBERS;
@@ -951,81 +979,15 @@
 
       // Mode famille
       const famEl = document.getElementById("family-accounts-list");
-      famEl.innerHTML = allMembers.map(acc => `
-        <button type="button" onclick="switchAccount('${acc.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${acc.id === m.id ? "bg-orange-500 text-slate-950 border-orange-400" : "bg-slate-900 text-slate-300 border-slate-700"}">
-          ${acc.firstName}
-        </button>
-      `).join("");
-    }
-
-    // --- RENDU ADMIN ---
-    function renderAdmin() {
-      document.getElementById("admin-alert-active").checked = !!alertBanner.active;
-      document.getElementById("admin-alert-type").value = alertBanner.type || "info";
-      document.getElementById("admin-alert-text").value = alertBanner.text || "";
-
-      document.getElementById("admin-members-list").innerHTML = allMembers.map(m => `
-        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <p class="text-sm font-bold text-white">${m.firstName} ${m.lastName} ${m.role === "admin" ? `<span class="ml-1 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">Admin</span>` : ""}</p>
-            <p class="text-[11px] text-orange-400 font-semibold">${m.totalKm || 0} km • ${m.id}</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select onchange="updateMemberType('${m.id}', this.value)" class="px-2 py-1 rounded-xl bg-slate-900 border border-sky-500/40 text-xs font-bold text-sky-300">
-              <option value="jeune_samedi" ${m.memberType === "jeune_samedi" ? "selected" : ""}>Jeune (Samedi)</option>
-              <option value="jeune_mercredi" ${m.memberType === "jeune_mercredi" ? "selected" : ""}>Jeune (Mercredi)</option>
-              <option value="adulte" ${m.memberType === "adulte" ? "selected" : ""}>Adulte</option>
-            </select>
-            <select onchange="updateMemberGroup('${m.id}', this.value)" class="px-2 py-1 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
-              <option value="">Sans groupe</option>
-              ${GROUPS.map(g => `<option value="${g}" ${m.group === g ? "selected" : ""}>${g}</option>`).join("")}
-            </select>
-            <label class="inline-flex items-center gap-1 text-[11px] text-sky-300">
-              <input type="checkbox" ${m.isCoach ? "checked" : ""} onchange="updateMemberCoach('${m.id}', this.checked)" class="accent-sky-500" />
-              Enc.
-            </label>
-            <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
-              ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      const kmSel = document.getElementById("km-event-select");
-      const prev = kmSel.value;
-      kmSel.innerHTML = `<option value="">-- Sélectionner une sortie --</option>` + allEvents.map(ev => `<option value="${ev.id}">${formatDateFR(ev.date)} — ${ev.title}</option>`).join("");
-      if (prev) kmSel.value = prev;
-
-      document.getElementById("admin-events-list").innerHTML = allEvents.map(ev => `
-        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex items-center justify-between gap-2">
-          <div><p class="text-[10px] font-bold text-orange-400">${formatDateFR(ev.date)}</p><p class="text-xs font-bold text-white">${ev.title}</p></div>
-          <button type="button" onclick="deleteEvent('${ev.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 text-[11px] font-bold">Suppr.</button>
-        </div>
-      `).join("");
-
-      document.getElementById("admin-codes-list").innerHTML = allMembers.map(m => `
-        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-white">${m.firstName} ${m.lastName} <span class="text-slate-400">(${m.id})</span></span>
-            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full ${m.role === "admin" ? "bg-orange-500/20 text-orange-300 border border-orange-500/30" : "bg-slate-700 text-slate-300"}">${m.role === "admin" ? "Admin" : "Membre"}</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono text-orange-400">${m.code}</span>
-            <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
-              ${m.role === "admin" ? "Retirer" : "+ Admin"}
-            </button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("admin-ideas-list").innerHTML = allIdeas.length === 0
-        ? `<p class="text-xs text-slate-400">Aucune idée envoyée.</p>`
-        : allIdeas.map(i => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-3 text-xs"><p class="font-bold text-orange-400">${i.author}</p><p class="text-slate-200">${i.text}</p></div>`).join("");
-
-      document.getElementById("admin-volunteers-list").innerHTML = allVolunteers.map(v => `
-        <div class="rounded-2xl bg-slate-800/90 border border-amber-500/30 p-3 flex items-center justify-between">
-          <div><p class="text-xs font-bold text-white">${v.title}</p><p class="text-[10px] text-amber-300">${formatDateFR(v.date)} • ${(v.volunteers || []).length} bénévole(s)</p></div>
-          <button type="button" onclick="deleteVolunteer('${v.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 text-[11px] font-bold">Suppr.</button>
+      const familyList = savedAccounts.length > 0
+        ? allMembers.filter(acc => savedAccounts.includes(acc.id))
+        : allMembers;
+      famEl.innerHTML = familyList.map(acc => `
+        <div class="inline-flex items-center gap-1 rounded-xl border ${acc.id === m.id ? "bg-orange-500 border-orange-400 text-slate-950" : "bg-slate-900 border-slate-700 text-slate-300"}">
+          <button type="button" onclick="switchAccount('${acc.id}')" class="px-3 py-1.5 text-xs font-bold">
+            ${acc.firstName}
+          </button>
+          ${acc.id !== m.id ? `<button type="button" onclick="removeFamilyAccount('${acc.id}')" class="pr-2 py-1.5 text-xs opacity-70 hover:opacity-100 hover:text-rose-400 font-bold" title="Retirer du mode famille">×</button>` : ""}
         </div>
       `).join("");
     }
@@ -1039,27 +1001,17 @@
       showToast(`Connecté en tant que ${m.firstName}`);
     };
 
-    window.toggleRide = function(eventId) {
-      const ev = allEvents.find(e => e.id === eventId);
-      const m = getCurrentMember();
-      if (!ev || !m) return;
-      ev.participants = ev.participants || [];
-      const idx = ev.participants.findIndex(p => p.memberId === m.id);
-      const isEcole = ev.category === "ecole_samedi" || ev.category === "ecole_mercredi";
-      if (idx < 0 && isEcole && !m.isCoach) {
-        const coaches = ev.participants.filter(p => p.isCoach).length;
-        const youths = ev.participants.length - coaches;
-        if (coaches < 2) return showToast("2 encadrants minimum requis.", "error");
-        if (youths >= getEcoleCapacity(coaches)) return showToast("Séance complète.", "error");
+    window.removeFamilyAccount = function(id) {
+      if (currentSession && currentSession.memberId === id) {
+        return showToast("Impossible de retirer le compte actuellement connecté.", "error");
       }
-      if (idx >= 0) {
-        ev.participants.splice(idx, 1);
-        showToast("Désinscription enregistrée.", "info");
-      } else {
-        ev.participants.push({ memberId: m.id, name: m.firstName, isCoach: !!m.isCoach, coachGroup: "" });
-        showToast("Inscription confirmée !");
+      if (savedAccounts.length === 0) {
+        savedAccounts = allMembers.map(item => item.id);
       }
-      persist(); renderAll();
+      savedAccounts = savedAccounts.filter(accId => accId !== id);
+      persist();
+      renderProfile();
+      showToast("Compte retiré du Mode Famille.", "info");
     };
 
     window.updateCoachGroup = function(eventId, grp) {
@@ -1093,7 +1045,28 @@
 
     window.updateMemberGroup = function(id, grp) {
       const m = allMembers.find(item => item.id === id);
-      if (m) { m.group = grp; persist(); renderAll(); showToast("Groupe mis à jour."); }
+      if (!m) return;
+      m.group = grp;
+      if (grp) {
+        let added = 0;
+        allEvents.forEach(ev => {
+          const groupKm = ev.kmByGroup?.[grp];
+          if (!groupKm) return;
+          ev.kmByMember = ev.kmByMember || {};
+          if (ev.kmByMember[m.id] === undefined) {
+            ev.kmByMember[m.id] = groupKm;
+            m.totalKm = Math.round(((m.totalKm || 0) + groupKm) * 10) / 10;
+            added += groupKm;
+          }
+        });
+        persist();
+        renderAll();
+        showToast(added > 0 ? `Groupe mis à jour (+${added} km récupérés) !` : "Groupe mis à jour.");
+      } else {
+        persist();
+        renderAll();
+        showToast("Groupe mis à jour.");
+      }
     };
 
     window.updateMemberCoach = function(id, checked) {
@@ -1162,7 +1135,12 @@
     }
 
     function enterApp() {
-      const isAdmin = getCurrentMember().role === "admin";
+      const m = getCurrentMember();
+      const isAdmin = m.role === "admin";
+      if (m.id && !savedAccounts.includes(m.id)) {
+        savedAccounts.push(m.id);
+        persist();
+      }
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
       document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
@@ -1171,6 +1149,12 @@
       switchTab("home");
       renderAll();
       loadWeather();
+
+      if (isAdmin && m.mustChangePassword) {
+        document.getElementById("admin-new-code").value = "";
+        document.getElementById("admin-confirm-code").value = "";
+        document.getElementById("admin-password-modal").classList.remove("hidden");
+      }
     }
 
     // --- INIT ÉVÉNEMENTS ---
@@ -1238,6 +1222,7 @@
           if (val > 0) kmByGroup[inp.dataset.kmGroup] = val;
         });
         if (Object.keys(kmByGroup).length === 0) return showToast("Saisis au moins une distance.", "error");
+        ev.kmByGroup = { ...(ev.kmByGroup || {}), ...kmByGroup };
         ev.kmByMember = ev.kmByMember || {};
         const pIds = new Set((ev.participants || []).map(p => p.memberId));
         let count = 0;
@@ -1273,15 +1258,37 @@
         const fn = document.getElementById("code-firstname").value.trim();
         const ln = document.getElementById("code-lastname").value.trim();
         const id = (fn.charAt(0) + ln).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+        const role = document.getElementById("code-role").value || "member";
         allMembers.push({
           id, firstName: fn, lastName: ln,
           code: document.getElementById("code-value").value.trim().toUpperCase(),
-          role: document.getElementById("code-role").value || "member",
+          role: role,
           isCoach: document.getElementById("code-is-coach").checked,
           memberType: document.getElementById("code-member-type").value,
-          group: "", totalKm: 0
+          group: "", totalKm: 0,
+          mustChangePassword: role === "admin"
         });
         e.target.reset(); persist(); renderAdmin(); showToast(`Compte créé (${id}) !`);
+      });
+
+      document.getElementById("admin-password-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const newCode = document.getElementById("admin-new-code").value.trim().toUpperCase();
+        const confirmCode = document.getElementById("admin-confirm-code").value.trim().toUpperCase();
+        if (newCode.length < 4) {
+          return showToast("Le code doit contenir au moins 4 caractères.", "error");
+        }
+        if (newCode !== confirmCode) {
+          return showToast("Les deux codes ne correspondent pas.", "error");
+        }
+        const m = getCurrentMember();
+        if (!m) return;
+        m.code = newCode;
+        m.mustChangePassword = false;
+        persist();
+        renderAdmin();
+        document.getElementById("admin-password-modal").classList.add("hidden");
+        showToast("Ton nouveau code Admin est enregistré !");
       });
 
       document.getElementById("admin-volunteer-form").addEventListener("submit", (e) => {

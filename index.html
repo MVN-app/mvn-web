@@ -31,10 +31,9 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
 
-  <!-- Toast notifications -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ================= ÉCRAN DE CONNEXION ================= -->
+  <!-- CONNEXION -->
   <main id="login-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-5 bg-gradient-to-b from-slate-950 via-slate-900 to-orange-950/50">
     <div class="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-orange-500/30 rounded-3xl p-7 shadow-2xl">
       <div class="flex flex-col items-center text-center mb-7">
@@ -59,12 +58,11 @@
       <form id="login-form" class="space-y-4">
         <div>
           <label for="login-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nom d'utilisateur</label>
-          <input id="login-username" type="text" required placeholder="Ex : mbeylet" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500" />
-          <p class="text-[11px] text-slate-400 mt-1.5">Format : 1<sup>re</sup> lettre du prénom + nom de famille.</p>
+          <input id="login-username" type="text" required placeholder="Ex : jdupont" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500" />
         </div>
         <div>
           <label for="login-code" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Code d'accès</label>
-          <input id="login-code" type="text" required autocomplete="off" placeholder="Ex : 2403" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <input id="login-code" type="text" required autocomplete="off" placeholder="Ex : 1234" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
         </div>
         <button type="submit" class="w-full py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-base shadow-lg shadow-orange-500/25 transition">
           Entrer dans MVN
@@ -78,7 +76,7 @@
     </div>
   </main>
 
-  <!-- ================= APPLICATION PRINCIPALE ================= -->
+  <!-- APP -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
     <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
       <div class="max-w-4xl mx-auto flex items-center justify-between">
@@ -100,6 +98,21 @@
     <main class="flex-1 w-full max-w-4xl mx-auto px-4 pt-5 safe-pb">
       <!-- ACCUEIL -->
       <section id="view-home" class="space-y-5">
+        <!-- Invite d'activation des notifications (1re utilisation) -->
+        <div id="home-notif-prompt" class="hidden rounded-2xl bg-orange-500/15 border border-orange-500/40 px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg leading-none mt-0.5">🔔</span>
+            <div>
+              <p class="text-xs font-extrabold text-orange-300">Activer les notifications ?</p>
+              <p class="text-[11px] text-slate-300 mt-0.5">Reçois les alertes météo, appels à bénévoles et rappels J-1.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="home-notif-enable-btn" type="button" class="px-3 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs">Activer</button>
+            <button id="home-notif-dismiss-btn" type="button" class="px-2 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white">✕</button>
+          </div>
+        </div>
+
         <div id="home-alert-banner" class="hidden rounded-2xl border px-4 py-3 flex items-start justify-between gap-3 shadow-lg">
           <div class="flex items-start gap-2.5">
             <span id="home-alert-icon" class="text-lg leading-none mt-0.5">ℹ️</span>
@@ -266,7 +279,6 @@
           </div>
         </div>
 
-        <!-- Notifications -->
         <div class="rounded-3xl bg-slate-800/80 border border-orange-500/30 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -276,22 +288,10 @@
             <button id="enable-notif-btn" type="button" class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs shrink-0">Activer</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-slate-200">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="pref-alerts" type="checkbox" checked class="accent-orange-500 rounded" />
-              <span>Alertes &amp; météo</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="pref-volunteers" type="checkbox" checked class="accent-orange-500 rounded" />
-              <span>Appels à bénévoles</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="pref-school-j1" type="checkbox" checked class="accent-orange-500 rounded" />
-              <span>Rappel J-1 École vélo</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input id="pref-admin-push" type="checkbox" checked class="accent-orange-500 rounded" />
-              <span>Infos admin</span>
-            </label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="pref-alerts" type="checkbox" checked class="accent-orange-500 rounded" /><span>Alertes &amp; météo</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="pref-volunteers" type="checkbox" checked class="accent-orange-500 rounded" /><span>Appels à bénévoles</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="pref-school-j1" type="checkbox" checked class="accent-orange-500 rounded" /><span>Rappel J-1 École vélo</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="pref-admin-push" type="checkbox" checked class="accent-orange-500 rounded" /><span>Infos admin</span></label>
           </div>
         </div>
 
@@ -322,7 +322,7 @@
       <section id="view-admin" class="hidden space-y-4">
         <div>
           <h2 class="text-xl font-extrabold text-white">Espace Administrateur</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Groupes, km, événements, codes, idées, bénévoles et notifications.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Modifie les profils directement, gère les sorties et les notifications.</p>
         </div>
 
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -367,7 +367,7 @@
             <button type="submit" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">Envoyer la notification</button>
           </form>
 
-          <div id="admin-members-list" class="space-y-2"></div>
+          <div id="admin-members-list" class="space-y-3"></div>
         </div>
 
         <div id="admin-panel-km" class="hidden space-y-4">
@@ -471,65 +471,6 @@
   </div>
 
   <!-- MODALES -->
-  <div id="edit-member-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <form id="edit-member-form" class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-slate-900 border border-orange-500/40 rounded-3xl p-5 space-y-3.5">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="text-lg font-extrabold text-white">✏️ Modifier le profil</h3>
-          <p id="edit-member-subtitle" class="text-xs text-slate-400"></p>
-        </div>
-        <button id="close-edit-member-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <input id="edit-member-firstname" required placeholder="Prénom" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
-        <input id="edit-member-lastname" placeholder="Nom" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
-        <input id="edit-member-code" required placeholder="Code" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white uppercase" />
-        <select id="edit-member-role" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
-          <option value="member">Membre</option>
-          <option value="admin">Admin</option>
-        </select>
-        <select id="edit-member-type" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
-          <option value="jeune_samedi">Jeune (Samedi)</option>
-          <option value="jeune_mercredi">Jeune (Mercredi)</option>
-          <option value="adulte">Adulte</option>
-        </select>
-        <select id="edit-member-group" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
-          <option value="">Sans groupe</option>
-          <option value="Groupe 1">Groupe 1</option>
-          <option value="Groupe 2">Groupe 2</option>
-          <option value="Groupe 3">Groupe 3</option>
-          <option value="Groupe 4">Groupe 4</option>
-          <option value="Groupe 5">Groupe 5</option>
-          <option value="Groupe 6">Groupe 6</option>
-        </select>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-orange-400 mb-1">Total km</label>
-          <input id="edit-member-km" type="number" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Sorties bonus</label>
-          <input id="edit-member-bonus-activities" type="number" step="1" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
-        </div>
-      </div>
-
-      <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
-        <input id="edit-member-coach" type="checkbox" class="w-4 h-4 accent-sky-500 rounded" />
-        <span>Encadrant</span>
-      </label>
-
-      <div class="space-y-1.5 pt-2 border-t border-slate-800">
-        <p class="text-[11px] font-extrabold text-amber-300">🏅 Badges débloqués manuellement</p>
-        <div id="edit-member-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
-      </div>
-
-      <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm">Enregistrer le profil</button>
-    </form>
-  </div>
-
   <div id="badges-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md max-h-[85vh] overflow-y-auto bg-slate-900 border border-amber-500/30 rounded-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -590,15 +531,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      getDoc,
-      getDocs,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -626,6 +559,10 @@
 
     const GROUPS = ["Groupe 1", "Groupe 2", "Groupe 3", "Groupe 4", "Groupe 5", "Groupe 6"];
     const MEMBER_TYPES = { jeune_samedi: "Jeune (Samedi)", jeune_mercredi: "Jeune (Mercredi)", adulte: "Adulte" };
+    const BADGE_LABELS = [
+      "1re sortie", "5 École vélo", "10 École vélo", "20 École vélo", "40 École vélo",
+      "100 km", "250 km", "500 km", "Sortie Noël", "Nocturne", "Montignienne"
+    ];
 
     const DEFAULT_EVENTS = [
       { id: "ev-2026-12-29-jeux", date: "2026-12-29", title: "Soirée jeux & repas", location: "ZAC d'Augny, 19h", category: "other", participants: [], gpxFiles: [] },
@@ -646,7 +583,7 @@
     ];
 
     const DEFAULT_MEMBERS = [
-      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: false },
+      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: true },
       { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: false }
     ];
 
@@ -659,7 +596,6 @@
     let savedAccounts = JSON.parse(localStorage.getItem("mvn_preview_saved_accounts") || "[]");
 
     let currentSession = null;
-    let editingMemberId = null;
     let activeGpxEventId = null;
     let activeDayInfoEventId = null;
     let showAllHomeEvents = false;
@@ -734,25 +670,22 @@
       return Math.floor(coaches / 2) * 12;
     }
 
-    // --- SERVICE WORKER & NOTIFICATIONS ---
+    // --- NOTIFICATIONS ---
     async function registerServiceWorker() {
-      if (!("serviceWorker" in navigator)) return;
-      if (window.location.protocol === "blob:") return;
-      try {
-        swRegistration = await navigator.serviceWorker.register("./sw.js");
-      } catch (err) {
-        console.warn("SW non enregistré:", err);
-      }
+      if (!("serviceWorker" in navigator) || window.location.protocol === "blob:") return;
+      try { swRegistration = await navigator.serviceWorker.register("./sw.js"); } catch (_) {}
     }
 
     function getNotifPrefs(member) {
-      return {
-        alerts: true,
-        volunteers: true,
-        schoolJ1: true,
-        adminPush: true,
-        ...(member?.notifPrefs || {})
-      };
+      return { alerts: true, volunteers: true, schoolJ1: true, adminPush: true, ...(member?.notifPrefs || {}) };
+    }
+
+    function renderHomeNotifPrompt() {
+      const box = document.getElementById("home-notif-prompt");
+      if (!box) return;
+      const dismissed = localStorage.getItem("mvn_notif_prompt_dismissed") === "1";
+      const shouldShow = "Notification" in window && Notification.permission === "default" && !dismissed;
+      box.classList.toggle("hidden", !shouldShow);
     }
 
     function renderNotifStatus() {
@@ -760,78 +693,61 @@
       const prefs = getNotifPrefs(m);
       const el = document.getElementById("notif-status-text");
       if (!el) return;
-      if (!("Notification" in window)) {
-        el.textContent = "État : non supportées sur cet appareil";
-      } else if (Notification.permission === "granted") {
-        el.textContent = "État : activées sur cet appareil";
-      } else if (Notification.permission === "denied") {
-        el.textContent = "État : bloquées dans les réglages";
-      } else {
-        el.textContent = "État : non activées";
-      }
+      if (!("Notification" in window)) el.textContent = "État : non supportées sur cet appareil";
+      else if (Notification.permission === "granted") el.textContent = "État : activées sur cet appareil";
+      else if (Notification.permission === "denied") el.textContent = "État : bloquées dans les réglages";
+      else el.textContent = "État : non activées";
       document.getElementById("pref-alerts").checked = !!prefs.alerts;
       document.getElementById("pref-volunteers").checked = !!prefs.volunteers;
       document.getElementById("pref-school-j1").checked = !!prefs.schoolJ1;
       document.getElementById("pref-admin-push").checked = !!prefs.adminPush;
+      renderHomeNotifPrompt();
+    }
+
+    async function requestNotifPermission() {
+      if (!("Notification" in window)) return showToast("Notifications non supportées ici.", "error");
+      const perm = await Notification.requestPermission();
+      if (perm !== "default") localStorage.setItem("mvn_notif_prompt_dismissed", "1");
+      renderNotifStatus();
+      if (perm === "granted") { showToast("Notifications activées !"); await showLocalNotif("MVN", "Notifications activées."); }
+      else showToast("Permission refusée ou bloquée.", "error");
     }
 
     async function showLocalNotif(title, body) {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       try {
-        if (swRegistration?.showNotification) {
-          await swRegistration.showNotification(title, { body, icon: "./icon-180.png", badge: "./icon-180.png" });
-        } else {
-          new Notification(title, { body, icon: "./icon-180.png" });
-        }
+        if (swRegistration?.showNotification) await swRegistration.showNotification(title, { body, icon: "./icon-180.png", badge: "./icon-180.png" });
+        else new Notification(title, { body, icon: "./icon-180.png" });
       } catch (_) {}
     }
 
     async function triggerClubNotification({ title, body, target = "all", targetMemberIds = [], kind = "adminPush" }) {
       try {
         await setDoc(doc(notifQueueCol(), "notif-" + Date.now()), {
-          title: title,
-          body: body,
-          target: target,
-          targetMemberIds: targetMemberIds,
-          kind: kind,
-          createdAt: Date.now(),
-          status: "pending"
+          title: title, body: body, target: target, targetMemberIds: targetMemberIds, kind: kind, createdAt: Date.now(), status: "pending"
         });
-      } catch (err) {
-        console.warn("Queue notif:", err);
-      }
+      } catch (_) {}
       const m = getCurrentMember();
       const prefs = getNotifPrefs(m);
       if (!prefs[kind]) return;
-      const matchesTarget =
+      const matches =
         target === "all" ||
         (target === "ecole" && (m.memberType === "jeune_samedi" || m.memberType === "jeune_mercredi" || m.isCoach)) ||
         (target === "adulte" && m.memberType === "adulte") ||
         (target === "coaches" && !!m.isCoach) ||
         (Array.isArray(targetMemberIds) && targetMemberIds.includes(m.id));
-      if (matchesTarget) {
-        await showLocalNotif(title, body);
-      }
+      if (matches) await showLocalNotif(title, body);
     }
 
     function checkTomorrowSchoolReminders() {
       if (!currentSession) return;
       const m = getCurrentMember();
-      const prefs = getNotifPrefs(m);
-      if (!prefs.schoolJ1) return;
+      if (!getNotifPrefs(m).schoolJ1) return;
       const tomorrow = getTomorrowISO();
-      const events = allEvents.filter(ev =>
-        ev.date === tomorrow &&
-        (ev.category === "ecole_samedi" || ev.category === "ecole_mercredi")
-      );
+      const events = allEvents.filter(ev => ev.date === tomorrow && (ev.category === "ecole_samedi" || ev.category === "ecole_mercredi"));
       for (const ev of events) {
-        const isConcerned =
-          (ev.category === "ecole_samedi" && m.memberType === "jeune_samedi") ||
-          (ev.category === "ecole_mercredi" && m.memberType === "jeune_mercredi") ||
-          !!m.isCoach;
-        if (!isConcerned) continue;
-        const enrolled = (ev.participants || []).some(p => p.memberId === m.id);
-        if (enrolled) continue;
+        const concerned = (ev.category === "ecole_samedi" && m.memberType === "jeune_samedi") || (ev.category === "ecole_mercredi" && m.memberType === "jeune_mercredi") || !!m.isCoach;
+        if (!concerned || (ev.participants || []).some(p => p.memberId === m.id)) continue;
         const key = `mvn_j1_sent_${m.id}_${ev.id}`;
         if (localStorage.getItem(key)) continue;
         localStorage.setItem(key, "1");
@@ -839,7 +755,7 @@
       }
     }
 
-    // --- SEED & FIRESTORE ---
+    // --- FIRESTORE ---
     async function seedFirestoreIfNeeded() {
       const membersSnap = await getDocs(membersCol());
       if (membersSnap.empty) {
@@ -860,7 +776,6 @@
           await setDoc(doc(membersCol(), "mbeylet"), { role: "admin" }, { merge: true });
         }
       }
-
       const eventsSnap = await getDocs(eventsCol());
       if (eventsSnap.empty) {
         for (const ev of DEFAULT_EVENTS) {
@@ -873,55 +788,37 @@
     function startFirestoreListeners() {
       if (listenersStarted) return;
       listenersStarted = true;
-
       onSnapshot(membersCol(), (snap) => {
-        allMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (a.firstName || a.id).localeCompare(b.firstName || b.id));
+        allMembers = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.firstName || a.id).localeCompare(b.firstName || b.id));
         if (currentSession) renderAll();
-      }, (err) => console.error("Firestore members:", err));
-
+      });
       onSnapshot(eventsCol(), (snap) => {
-        allEvents = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-        if (currentSession) {
-          renderAll();
-          checkTomorrowSchoolReminders();
-        }
-      }, (err) => console.error("Firestore events:", err));
-
+        allEvents = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        if (currentSession) { renderAll(); checkTomorrowSchoolReminders(); }
+      });
       onSnapshot(extRandosCol(), (snap) => {
-        allExtRandos = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        allExtRandos = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
         if (currentSession) renderHome();
-      }, (err) => console.error("Firestore extRandos:", err));
-
+      });
       onSnapshot(ideasCol(), (snap) => {
-        allIdeas = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allIdeas = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         if (currentSession) renderAdmin();
-      }, (err) => console.error("Firestore ideas:", err));
-
+      });
       onSnapshot(volunteersCol(), (snap) => {
-        allVolunteers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        allVolunteers = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
         if (currentSession) { renderHome(); renderAdmin(); }
-      }, (err) => console.error("Firestore volunteers:", err));
-
+      });
       onSnapshot(alertDoc(), (snap) => {
         if (snap.exists()) {
           alertBanner = { active: false, type: "info", text: "", ...snap.data() };
-          const activeEl = document.getElementById("admin-alert-active");
-          const typeEl = document.getElementById("admin-alert-type");
-          const textEl = document.getElementById("admin-alert-text");
-          if (activeEl) activeEl.checked = !!alertBanner.active;
-          if (typeEl) typeEl.value = alertBanner.type || "info";
-          if (textEl) textEl.value = alertBanner.text || "";
+          document.getElementById("admin-alert-active").checked = !!alertBanner.active;
+          document.getElementById("admin-alert-type").value = alertBanner.type || "info";
+          document.getElementById("admin-alert-text").value = alertBanner.text || "";
           if (currentSession) renderHomeAlert();
         }
-      }, (err) => console.error("Firestore alertBanner:", err));
+      });
     }
 
-    // --- MÉTÉO ---
     async function loadWeather() {
       try {
         const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=49.10&longitude=6.15&current=temperature_2m,weather_code,wind_speed_10m");
@@ -944,11 +841,8 @@
       }
     }
 
-    // --- BADGES ---
     function computeBadges(member) {
-      const doneEvents = allEvents.filter(ev =>
-        (ev.participants || []).some(p => p.memberId === member.id) && isEventHiddenAfter18h(ev)
-      );
+      const doneEvents = allEvents.filter(ev => (ev.participants || []).some(p => p.memberId === member.id) && isEventHiddenAfter18h(ev));
       const ecoleDone = doneEvents.filter(ev => ev.category === "ecole_samedi" || ev.category === "ecole_mercredi").length + (member.bonusActivities || 0);
       const totalDone = doneEvents.length + (member.bonusActivities || 0);
       const km = member.totalKm || 0;
@@ -968,7 +862,6 @@
         { label: "Nocturne", icon: "🌙", value: hasTitle("nocturne") ? 1 : 0, target: 1, color: "from-indigo-400 to-slate-700" },
         { label: "Montignienne", icon: "🏁", value: hasTitle("montignienne") ? 1 : 0, target: 1, color: "from-amber-400 to-orange-600" }
       ];
-
       return defs.map(b => manualSet.has(b.label) ? { ...b, value: b.target } : b);
     }
 
@@ -982,24 +875,17 @@
         const pct = Math.min(100, Math.round((b.value / b.target) * 100));
         return `
           <div class="flex flex-col items-center text-center gap-1.5">
-            <div class="w-16 h-16 rounded-full flex items-center justify-center font-black text-lg border-2 shadow-md ${done ? `bg-gradient-to-br ${b.color} border-white/40 text-white` : "bg-slate-800 border-slate-700 text-slate-500 grayscale"}">
-              ${b.icon}
-            </div>
+            <div class="w-16 h-16 rounded-full flex items-center justify-center font-black text-lg border-2 shadow-md ${done ? `bg-gradient-to-br ${b.color} border-white/40 text-white` : "bg-slate-800 border-slate-700 text-slate-500 grayscale"}">${b.icon}</div>
             <p class="text-[10px] font-bold leading-tight ${done ? "text-white" : "text-slate-400"}">${b.label}</p>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full ${done ? "bg-emerald-400" : "bg-orange-500"}" style="width:${pct}%"></div>
-            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full ${done ? "bg-emerald-400" : "bg-orange-500"}" style="width:${pct}%"></div></div>
             <span class="text-[9px] font-semibold text-slate-400">${Math.min(b.value, b.target)}/${b.target}</span>
           </div>
         `;
       }).join("");
     }
 
-    // --- NAVIGATION ---
     window.switchTab = function(tab) {
-      ["home", "rides", "profile", "admin"].forEach(t => {
-        document.getElementById(`view-${t}`)?.classList.toggle("hidden", t !== tab);
-      });
+      ["home", "rides", "profile", "admin"].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle("hidden", t !== tab));
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === tab;
         btn.classList.toggle("text-orange-400", active);
@@ -1008,9 +894,7 @@
     };
 
     window.switchAdminTab = function(tab) {
-      ["groups", "km", "events", "codes", "ideas", "volunteers"].forEach(t => {
-        document.getElementById(`admin-panel-${t}`)?.classList.toggle("hidden", t !== tab);
-      });
+      ["groups", "km", "events", "codes", "ideas", "volunteers"].forEach(t => document.getElementById(`admin-panel-${t}`)?.classList.toggle("hidden", t !== tab));
       document.querySelectorAll(".admin-tab-btn").forEach(btn => {
         const active = btn.dataset.adminTab === tab;
         btn.classList.toggle("bg-orange-500", active);
@@ -1022,13 +906,9 @@
       });
     };
 
-    // --- RENDU ACCUEIL ---
     function renderHomeAlert() {
       const banner = document.getElementById("home-alert-banner");
-      if (!alertBanner.active || !alertBanner.text) {
-        banner.classList.add("hidden");
-        return;
-      }
+      if (!alertBanner.active || !alertBanner.text) return banner.classList.add("hidden");
       const styles = {
         info: { cls: "bg-sky-500/15 border-sky-500/40 text-sky-200", icon: "ℹ️", label: "Info du club" },
         warning: { cls: "bg-amber-500/15 border-amber-500/40 text-amber-200", icon: "⚠️", label: "Attention • Météo" },
@@ -1042,6 +922,7 @@
     }
 
     function renderHome() {
+      renderHomeNotifPrompt();
       renderHomeAlert();
       const m = getCurrentMember();
       document.getElementById("header-user-badge").textContent = `${m.firstName} • ${m.role === "admin" ? "Admin" : (m.group || "Sans groupe")}`;
@@ -1054,49 +935,24 @@
         : allExtRandos.map(r => `<div class="rounded-2xl bg-slate-950/35 border border-teal-300/25 p-2.5 text-xs"><p class="font-bold text-white">${r.title}</p><p class="text-[10px] text-teal-200">${formatDateFR(r.date)}</p></div>`).join("");
 
       const volEl = document.getElementById("home-volunteers-list");
-      if (allVolunteers.length === 0) {
-        volEl.innerHTML = `<p class="text-xs text-slate-400">Aucun appel à bénévoles en cours.</p>`;
-      } else {
-        volEl.innerHTML = allVolunteers.map(v => {
-          const list = v.volunteers || [];
-          const joined = list.includes(m.id);
-          return `
-            <div class="rounded-2xl bg-slate-900/70 border border-amber-500/25 p-3 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-bold text-white">${v.title}</p>
-                <p class="text-[10px] text-amber-300">${formatDateFR(v.date)} • ${list.length} bénévole(s)</p>
-                ${v.desc ? `<p class="text-[11px] text-slate-400 mt-0.5">${v.desc}</p>` : ""}
-              </div>
-              <button type="button" onclick="toggleVolunteer('${v.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 ${joined ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-amber-500 text-slate-950"}">${joined ? "Se retirer" : "J'aide !"}</button>
-            </div>
-          `;
-        }).join("");
-      }
+      volEl.innerHTML = allVolunteers.length === 0
+        ? `<p class="text-xs text-slate-400">Aucun appel à bénévoles en cours.</p>`
+        : allVolunteers.map(v => {
+            const list = v.volunteers || [];
+            const joined = list.includes(m.id);
+            return `<div class="rounded-2xl bg-slate-900/70 border border-amber-500/25 p-3 flex items-center justify-between gap-3"><div><p class="text-xs font-bold text-white">${v.title}</p><p class="text-[10px] text-amber-300">${formatDateFR(v.date)} • ${list.length} bénévole(s)</p>${v.desc ? `<p class="text-[11px] text-slate-400 mt-0.5">${v.desc}</p>` : ""}</div><button type="button" onclick="toggleVolunteer('${v.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 ${joined ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-amber-500 text-slate-950"}">${joined ? "Se retirer" : "J'aide !"}</button></div>`;
+          }).join("");
 
       const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e) && e.category !== "ecole_samedi");
       const shown = showAllHomeEvents ? upcoming : upcoming.slice(0, 2);
       document.getElementById("home-events-list").innerHTML = shown.length === 0
         ? `<p class="text-xs text-slate-400">Aucun événement à venir.</p>`
-        : shown.map(ev => `
-          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5 flex items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-bold text-orange-400 uppercase">${formatDateFR(ev.date)}</span>
-              <p class="text-sm font-bold text-white">${ev.title}</p>
-              <p class="text-[11px] text-slate-400">${ev.location || ""}</p>
-            </div>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-700 text-slate-200 shrink-0">${(ev.participants || []).length} inscrit(s)</span>
-          </div>
-        `).join("");
+        : shown.map(ev => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5 flex items-center justify-between gap-3"><div><span class="text-[10px] font-bold text-orange-400 uppercase">${formatDateFR(ev.date)}</span><p class="text-sm font-bold text-white">${ev.title}</p><p class="text-[11px] text-slate-400">${ev.location || ""}</p></div><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-700 text-slate-200 shrink-0">${(ev.participants || []).length} inscrit(s)</span></div>`).join("");
       const toggleBtn = document.getElementById("home-events-toggle-btn");
-      if (upcoming.length > 2) {
-        toggleBtn.classList.remove("hidden");
-        toggleBtn.textContent = showAllHomeEvents ? "Masquer les autres événements" : `Voir tout l'agenda (+${upcoming.length - 2})`;
-      } else {
-        toggleBtn.classList.add("hidden");
-      }
+      if (upcoming.length > 2) { toggleBtn.classList.remove("hidden"); toggleBtn.textContent = showAllHomeEvents ? "Masquer les autres événements" : `Voir tout l'agenda (+${upcoming.length - 2})`; }
+      else toggleBtn.classList.add("hidden");
     }
 
-    // --- RENDU SORTIES ---
     function buildRideRow(ev, member, isAdmin) {
       const participants = ev.participants || [];
       const myEntry = participants.find(p => p.memberId === member.id);
@@ -1106,57 +962,23 @@
       const youths = participants.length - coaches;
       const cap = isEcole ? getEcoleCapacity(coaches) : Infinity;
       const blocked = isEcole && !member.isCoach && !myEntry && (coaches < 2 || youths >= cap);
-      const blockedText = coaches < 2 ? `${coaches}/2 enc.` : `Complet`;
-
       const gpxCount = (ev.gpxFiles || []).length;
-      const gpxBtn = ev.category !== "other" && (gpxCount > 0 || isAdmin)
-        ? `<button type="button" onclick="openGpxModal('${ev.id}')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">🗺️ ${gpxCount > 0 ? `GPX (${gpxCount})` : "+ GPX"}</button>`
-        : "";
+      const gpxBtn = ev.category !== "other" && (gpxCount > 0 || isAdmin) ? `<button type="button" onclick="openGpxModal('${ev.id}')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">🗺️ ${gpxCount > 0 ? `GPX (${gpxCount})` : "+ GPX"}</button>` : "";
       const hasInfo = !!(ev.dayInfoText || ev.dayInfoImage);
-      const infoBtn = isEcole && (hasInfo || isAdmin)
-        ? `<button type="button" onclick="openDayInfoModal('${ev.id}')" class="mt-1 ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300">📸 ${hasInfo ? "Info / photo" : "+ Photo"}</button>`
-        : "";
-
-      const countHtml = isEcole
-        ? `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span><div class="text-[10px] ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>`
-        : `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span>`;
-
-      const actionHtml = closed
-        ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">Clôturé (15h)</span>`
-        : blocked
-          ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">${blockedText}</span>`
-          : `<button type="button" onclick="toggleRide('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${myEntry ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${myEntry ? "Retirer" : "M'inscrire"}</button>`;
-
-      return `
-        <tr>
-          <td class="py-3 px-3 whitespace-nowrap font-bold text-orange-400">${formatDateFR(ev.date)}</td>
-          <td class="py-3 px-3 min-w-[220px]">
-            <div class="font-bold text-white">${ev.title}</div>
-            <div class="text-[10px] text-slate-400">${ev.location || ""}</div>
-            <div class="flex flex-wrap items-center gap-1">${gpxBtn}${infoBtn}</div>
-          </td>
-          <td class="py-3 px-3 whitespace-nowrap">${countHtml}</td>
-          <td class="py-3 px-3 text-right whitespace-nowrap">${actionHtml}</td>
-        </tr>
-      `;
+      const infoBtn = isEcole && (hasInfo || isAdmin) ? `<button type="button" onclick="openDayInfoModal('${ev.id}')" class="mt-1 ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300">📸 ${hasInfo ? "Info / photo" : "+ Photo"}</button>` : "";
+      const countHtml = isEcole ? `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span><div class="text-[10px] ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>` : `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span>`;
+      const actionHtml = closed ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">Clôturé (15h)</span>` : blocked ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">${coaches < 2 ? `${coaches}/2 enc.` : "Complet"}</span>` : `<button type="button" onclick="toggleRide('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${myEntry ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${myEntry ? "Retirer" : "M'inscrire"}</button>`;
+      return `<tr><td class="py-3 px-3 whitespace-nowrap font-bold text-orange-400">${formatDateFR(ev.date)}</td><td class="py-3 px-3 min-w-[220px]"><div class="font-bold text-white">${ev.title}</div><div class="text-[10px] text-slate-400">${ev.location || ""}</div><div class="flex flex-wrap items-center gap-1">${gpxBtn}${infoBtn}</div></td><td class="py-3 px-3 whitespace-nowrap">${countHtml}</td><td class="py-3 px-3 text-right whitespace-nowrap">${actionHtml}</td></tr>`;
     }
 
     function renderRideTable(list, bodyId, btnId, expanded, limit, member, isAdmin) {
       const body = document.getElementById(bodyId);
       const btn = document.getElementById(btnId);
-      if (list.length === 0) {
-        body.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-xs text-slate-400">Aucune séance programmée.</td></tr>`;
-        btn.classList.add("hidden");
-        return;
-      }
+      if (list.length === 0) { body.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-xs text-slate-400">Aucune séance programmée.</td></tr>`; return btn.classList.add("hidden"); }
       const shown = expanded ? list : list.slice(0, limit);
       body.innerHTML = shown.map(ev => buildRideRow(ev, member, isAdmin)).join("");
-      if (list.length > limit) {
-        btn.classList.remove("hidden");
-        btn.textContent = expanded ? "Masquer les autres dates" : `Voir les autres dates (+${list.length - limit})`;
-      } else {
-        btn.classList.add("hidden");
-      }
+      if (list.length > limit) { btn.classList.remove("hidden"); btn.textContent = expanded ? "Masquer les autres dates" : `Voir les autres dates (+${list.length - limit})`; }
+      else btn.classList.add("hidden");
     }
 
     function renderRides() {
@@ -1166,7 +988,6 @@
       document.getElementById("section-ecole-samedi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_samedi"));
       document.getElementById("section-ecole-mercredi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_mercredi"));
       document.getElementById("section-adulte").classList.toggle("hidden", !(canAll || m.memberType === "adulte"));
-
       const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e));
       renderRideTable(upcoming.filter(e => e.category === "ecole_samedi"), "rides-samedi-body", "toggle-samedi-btn", showAllSamedi, 2, m, isAdmin);
       renderRideTable(upcoming.filter(e => e.category === "ecole_mercredi"), "rides-mercredi-body", "toggle-mercredi-btn", showAllMercredi, 2, m, isAdmin);
@@ -1174,7 +995,6 @@
       renderRideTable(upcoming.filter(e => e.category === "other"), "rides-other-body", "toggle-other-btn", showAllOther, 3, m, isAdmin);
     }
 
-    // --- RENDU PROFIL ---
     function renderProfile() {
       const m = getCurrentMember();
       document.getElementById("profile-avatar").textContent = (m.firstName || "M").charAt(0).toUpperCase();
@@ -1183,7 +1003,6 @@
       document.getElementById("profile-type").textContent = MEMBER_TYPES[m.memberType] || "Jeune (Samedi)";
       document.getElementById("profile-role").textContent = m.role === "admin" ? "Admin" : (m.isCoach ? "Encadrant" : "Membre");
       document.getElementById("profile-total-km").textContent = `${m.totalKm || 0} km`;
-
       const myEvents = allEvents.filter(ev => (ev.participants || []).some(p => p.memberId === m.id));
       document.getElementById("profile-total-activities").textContent = `${myEvents.length + (m.bonusActivities || 0)}`;
       renderBadges();
@@ -1191,37 +1010,17 @@
 
       const histEl = document.getElementById("profile-history-list");
       const histBtn = document.getElementById("profile-history-toggle-btn");
-      if (myEvents.length === 0) {
-        histEl.innerHTML = `<p class="text-xs text-slate-400">Aucune sortie inscrite pour le moment.</p>`;
-        histBtn.classList.add("hidden");
-      } else {
+      if (myEvents.length === 0) { histEl.innerHTML = `<p class="text-xs text-slate-400">Aucune sortie inscrite pour le moment.</p>`; histBtn.classList.add("hidden"); }
+      else {
         const shown = showAllHistory ? myEvents : myEvents.slice(0, 2);
         histEl.innerHTML = shown.map(ev => {
           const entry = ev.participants.find(p => p.memberId === m.id);
           const km = ev.kmByMember?.[m.id];
-          const grpSel = m.isCoach
-            ? `<select onchange="updateCoachGroup('${ev.id}', this.value)" class="mt-1 px-2 py-1 rounded-lg bg-slate-900 border border-sky-500/40 text-[10px] font-bold text-sky-300">
-                <option value="">-- Mon groupe --</option>
-                ${GROUPS.map(g => `<option value="${g}" ${entry?.coachGroup === g ? "selected" : ""}>${g}</option>`).join("")}
-               </select>`
-            : "";
-          return `
-            <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
-              <div>
-                <p class="text-[10px] font-bold text-orange-400">${formatDateFR(ev.date)}</p>
-                <p class="text-xs font-bold text-white">${ev.title}</p>
-                ${grpSel}
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-orange-300">${km !== undefined ? `${km} km` : "—"}</span>
-            </div>
-          `;
+          const grpSel = m.isCoach ? `<select onchange="updateCoachGroup('${ev.id}', this.value)" class="mt-1 px-2 py-1 rounded-lg bg-slate-900 border border-sky-500/40 text-[10px] font-bold text-sky-300"><option value="">-- Mon groupe --</option>${GROUPS.map(g => `<option value="${g}" ${entry?.coachGroup === g ? "selected" : ""}>${g}</option>`).join("")}</select>` : "";
+          return `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2"><div><p class="text-[10px] font-bold text-orange-400">${formatDateFR(ev.date)}</p><p class="text-xs font-bold text-white">${ev.title}</p>${grpSel}</div><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-orange-300">${km !== undefined ? `${km} km` : "—"}</span></div>`;
         }).join("");
-        if (myEvents.length > 2) {
-          histBtn.classList.remove("hidden");
-          histBtn.textContent = showAllHistory ? "Masquer les autres sorties" : `Voir toutes mes sorties (+${myEvents.length - 2})`;
-        } else {
-          histBtn.classList.add("hidden");
-        }
+        if (myEvents.length > 2) { histBtn.classList.remove("hidden"); histBtn.textContent = showAllHistory ? "Masquer les autres sorties" : `Voir toutes mes sorties (+${myEvents.length - 2})`; }
+        else histBtn.classList.add("hidden");
       }
 
       const famEl = document.getElementById("family-accounts-list");
@@ -1234,107 +1033,113 @@
       `).join("");
     }
 
-    // --- RENDU ADMIN ---
+    // --- ADMIN SIMPLIFIÉ ---
     function renderAdmin() {
       const membersEl = document.getElementById("admin-members-list");
       if (membersEl) {
-        membersEl.innerHTML = allMembers.map(m => `
-          <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-extrabold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-orange-400">(${m.totalKm || 0} km • +${m.bonusActivities || 0} sorties)</span></p>
-              <p class="text-[10px] text-slate-400">${m.id} • ${m.role === "admin" ? "Admin" : "Membre"} • ${m.group || "Sans groupe"}</p>
+        membersEl.innerHTML = allMembers.map(m => {
+          const manual = new Set(m.manualBadges || []);
+          return `
+            <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3.5 space-y-2.5" data-member-row="${m.id}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-extrabold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-slate-400">(${m.id})</span></p>
+                  <p class="text-[10px] text-orange-400">${m.totalKm || 0} km • +${m.bonusActivities || 0} sorties bonus</p>
+                </div>
+                <button type="button" onclick="saveMemberInline('${m.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Enregistrer</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <input data-field="totalKm" type="number" step="0.5" min="0" value="${m.totalKm || 0}" placeholder="Km" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-bold" />
+                <input data-field="bonusActivities" type="number" step="1" min="0" value="${m.bonusActivities || 0}" placeholder="Sorties +" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white font-bold" />
+                <select data-field="group" class="px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                  <option value="">Sans groupe</option>
+                  ${GROUPS.map(g => `<option value="${g}" ${m.group === g ? "selected" : ""}>${g}</option>`).join("")}
+                </select>
+                <select data-field="role" class="px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                  <option value="member" ${m.role !== "admin" ? "selected" : ""}>Membre</option>
+                  <option value="admin" ${m.role === "admin" ? "selected" : ""}>Admin</option>
+                </select>
+                <label class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 cursor-pointer">
+                  <input data-field="isCoach" type="checkbox" ${m.isCoach ? "checked" : ""} class="accent-sky-500" />
+                  <span>Enc.</span>
+                </label>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${BADGE_LABELS.map(label => `
+                  <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-[10px] text-amber-200 cursor-pointer">
+                    <input type="checkbox" data-badge="${label}" ${manual.has(label) ? "checked" : ""} class="accent-amber-500" />
+                    <span>${label}</span>
+                  </label>
+                `).join("")}
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="openEditMemberModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[11px] font-bold">✏️ Modifier</button>
-              <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
-                ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
-              </button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       const sel = document.getElementById("km-event-select");
       if (sel) {
         const prev = sel.value;
-        sel.innerHTML = `<option value="">-- Choisir une sortie --</option>` +
-          allEvents.map(ev => `<option value="${ev.id}">${formatDateFR(ev.date)} — ${ev.title}</option>`).join("");
+        sel.innerHTML = `<option value="">-- Choisir une sortie --</option>` + allEvents.map(ev => `<option value="${ev.id}">${formatDateFR(ev.date)} — ${ev.title}</option>`).join("");
         if (prev && allEvents.some(e => e.id === prev)) sel.value = prev;
       }
 
       const evEl = document.getElementById("admin-events-list");
-      if (evEl) {
-        evEl.innerHTML = allEvents.map(ev => `
-          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-white">${formatDateFR(ev.date)} — ${ev.title}</p>
-              <p class="text-[10px] text-slate-400">${ev.location || ""}</p>
-            </div>
-            <button type="button" onclick="deleteEvent('${ev.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
-          </div>
-        `).join("");
-      }
+      if (evEl) evEl.innerHTML = allEvents.map(ev => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-bold text-white">${formatDateFR(ev.date)} — ${ev.title}</p><p class="text-[10px] text-slate-400">${ev.location || ""}</p></div><button type="button" onclick="deleteEvent('${ev.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button></div>`).join("");
 
       const codesEl = document.getElementById("admin-codes-list");
-      if (codesEl) {
-        codesEl.innerHTML = allMembers.map(m => `
-          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-slate-400">(${m.id})</span></p>
-              <p class="text-[10px] text-orange-400 font-mono">Code : ${m.code || "—"}</p>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-300">${m.role === "admin" ? "Admin" : "Membre"}</span>
-          </div>
-        `).join("");
-      }
+      if (codesEl) codesEl.innerHTML = allMembers.map(m => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-bold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-slate-400">(${m.id})</span></p><p class="text-[10px] text-orange-400 font-mono">Code : ${m.code || "—"}</p></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-300">${m.role === "admin" ? "Admin" : "Membre"}</span></div>`).join("");
 
       const ideasEl = document.getElementById("admin-ideas-list");
-      if (ideasEl) {
-        ideasEl.innerHTML = allIdeas.length === 0
-          ? `<p class="text-xs text-slate-400">Aucune idée pour le moment.</p>`
-          : allIdeas.map(i => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3"><p class="text-[10px] font-bold text-orange-400">${i.author}</p><p class="text-xs text-white mt-0.5">${i.text}</p></div>`).join("");
-      }
+      if (ideasEl) ideasEl.innerHTML = allIdeas.length === 0 ? `<p class="text-xs text-slate-400">Aucune idée pour le moment.</p>` : allIdeas.map(i => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3"><p class="text-[10px] font-bold text-orange-400">${i.author}</p><p class="text-xs text-white mt-0.5">${i.text}</p></div>`).join("");
 
       const volEl = document.getElementById("admin-volunteers-list");
-      if (volEl) {
-        volEl.innerHTML = allVolunteers.map(v => `
-          <div class="rounded-2xl bg-slate-800/80 border border-amber-500/30 p-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-white">${formatDateFR(v.date)} — ${v.title}</p>
-              <p class="text-[10px] text-amber-300">${(v.volunteers || []).length} inscrit(s)</p>
-            </div>
-            <button type="button" onclick="deleteVolunteer('${v.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
-          </div>
-        `).join("");
-      }
+      if (volEl) volEl.innerHTML = allVolunteers.map(v => `<div class="rounded-2xl bg-slate-800/80 border border-amber-500/30 p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-bold text-white">${formatDateFR(v.date)} — ${v.title}</p><p class="text-[10px] text-amber-300">${(v.volunteers || []).length} inscrit(s)</p></div><button type="button" onclick="deleteVolunteer('${v.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button></div>`).join("");
     }
 
-    // --- ACTIONS ---
-    window.openEditMemberModal = function(memberId) {
+    window.saveMemberInline = async function(memberId) {
+      const row = document.querySelector(`[data-member-row="${memberId}"]`);
       const m = allMembers.find(item => item.id === memberId);
-      if (!m) return showToast("Membre introuvable.", "error");
-      editingMemberId = m.id;
-      document.getElementById("edit-member-subtitle").textContent = `ID : ${m.id}`;
-      document.getElementById("edit-member-firstname").value = m.firstName || "";
-      document.getElementById("edit-member-lastname").value = m.lastName || "";
-      document.getElementById("edit-member-code").value = m.code || "";
-      document.getElementById("edit-member-type").value = m.memberType || "jeune_samedi";
-      document.getElementById("edit-member-group").value = m.group || "";
-      document.getElementById("edit-member-role").value = m.role || "member";
-      document.getElementById("edit-member-coach").checked = !!m.isCoach;
-      document.getElementById("edit-member-km").value = m.totalKm || 0;
-      document.getElementById("edit-member-bonus-activities").value = m.bonusActivities || 0;
+      if (!row || !m) return;
 
-      const manualSet = new Set(m.manualBadges || []);
-      const badgeDefs = computeBadges({ ...m, manualBadges: [] });
-      document.getElementById("edit-member-badges-grid").innerHTML = badgeDefs.map(b => `
-        <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-200 cursor-pointer">
-          <input type="checkbox" value="${b.label}" ${manualSet.has(b.label) ? "checked" : ""} class="edit-badge-cb accent-amber-500 rounded" />
-          <span class="truncate">${b.icon} ${b.label}</span>
-        </label>
-      `).join("");
+      const totalKm = Math.max(0, parseFloat(row.querySelector('[data-field="totalKm"]').value) || 0);
+      const bonusActivities = Math.max(0, parseInt(row.querySelector('[data-field="bonusActivities"]').value, 10) || 0);
+      const group = row.querySelector('[data-field="group"]').value;
+      const role = row.querySelector('[data-field="role"]').value;
+      const isCoach = row.querySelector('[data-field="isCoach"]').checked;
+      const manualBadges = Array.from(row.querySelectorAll('[data-badge]:checked')).map(cb => cb.dataset.badge);
 
-      document.getElementById("edit-member-modal").classList.remove("hidden");
+      if (m.role === "admin" && role !== "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
+        return showToast("Il doit rester au moins un admin.", "error");
+      }
+
+      const promotedToAdmin = m.role !== "admin" && role === "admin";
+      const patch = {
+        totalKm,
+        bonusActivities,
+        group,
+        role,
+        isCoach,
+        manualBadges,
+        ...(promotedToAdmin ? { mustChangePassword: true } : {})
+      };
+      allMembers = allMembers.map(item => item.id === memberId ? { ...item, ...patch } : item);
+      if (currentSession?.memberId === memberId) {
+        currentSession.role = role;
+        const isAdmin = role === "admin";
+        document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
+        document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-4", isAdmin);
+        document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-3", !isAdmin);
+      }
+      renderAll();
+
+      try {
+        await setDoc(doc(membersCol(), memberId), patch, { merge: true });
+        showToast(`${m.firstName || m.id} enregistré !`);
+      } catch (err) {
+        console.error(err);
+        showToast("Enregistré en local (Firestore bloqué).", "info");
+      }
     };
 
     window.toggleRide = async function(eventId) {
@@ -1365,12 +1170,11 @@
     };
 
     window.removeFamilyAccount = function(id) {
-      if (currentSession && currentSession.memberId === id) return showToast("Impossible de retirer le compte actif.", "error");
+      if (currentSession?.memberId === id) return showToast("Impossible de retirer le compte actif.", "error");
       if (savedAccounts.length === 0) savedAccounts = allMembers.map(item => item.id);
       savedAccounts = savedAccounts.filter(accId => accId !== id);
       persistSavedAccounts();
       renderProfile();
-      showToast("Compte retiré du Mode Famille.", "info");
     };
 
     window.updateCoachGroup = async function(eventId, grp) {
@@ -1386,40 +1190,12 @@
       if (!v) return;
       const list = [...(v.volunteers || [])];
       const idx = list.indexOf(currentSession.memberId);
-      if (idx >= 0) list.splice(idx, 1);
-      else list.push(currentSession.memberId);
+      if (idx >= 0) list.splice(idx, 1); else list.push(currentSession.memberId);
       await updateDoc(doc(volunteersCol(), id), { volunteers: list });
     };
 
-    window.deleteVolunteer = async function(id) {
-      await deleteDoc(doc(volunteersCol(), id));
-      showToast("Appel supprimé.", "info");
-    };
-
-    window.toggleMemberAdmin = async function(id) {
-      const m = allMembers.find(item => item.id === id);
-      if (!m) return;
-      if (m.role === "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
-        return showToast("Il doit rester au moins un administrateur.", "error");
-      }
-      const nextRole = m.role === "admin" ? "member" : "admin";
-      await setDoc(doc(membersCol(), id), { role: nextRole }, { merge: true });
-      allMembers = allMembers.map(item => item.id === id ? { ...item, role: nextRole } : item);
-      if (currentSession && currentSession.memberId === id) {
-        currentSession.role = nextRole;
-        const isAdmin = nextRole === "admin";
-        document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
-        document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-4", isAdmin);
-        document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-3", !isAdmin);
-      }
-      renderAll();
-      showToast(nextRole === "admin" ? `${m.firstName} est maintenant Admin !` : `Droits Admin retirés pour ${m.firstName}.`);
-    };
-
-    window.deleteEvent = async function(id) {
-      await deleteDoc(doc(eventsCol(), id));
-      showToast("Sortie supprimée.", "info");
-    };
+    window.deleteVolunteer = async function(id) { await deleteDoc(doc(volunteersCol(), id)); showToast("Appel supprimé.", "info"); };
+    window.deleteEvent = async function(id) { await deleteDoc(doc(eventsCol(), id)); showToast("Sortie supprimée.", "info"); };
 
     window.openGpxModal = function(eventId) {
       activeGpxEventId = eventId;
@@ -1428,9 +1204,7 @@
       const isAdmin = getCurrentMember().role === "admin";
       document.getElementById("gpx-modal-subtitle").textContent = `${formatDateFR(ev.date)} — ${ev.title}`;
       const files = ev.gpxFiles || [];
-      document.getElementById("gpx-list").innerHTML = files.length === 0
-        ? `<p class="text-xs text-slate-400">Aucune trace GPX pour le moment.</p>`
-        : files.map((f, i) => `<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800 border border-slate-700"><a href="${f.url}" target="_blank" class="text-xs font-bold text-emerald-300 underline">${f.name}</a>${isAdmin ? `<button onclick="removeGpx(${i})" class="text-xs text-rose-400 font-bold">✕</button>` : ""}</div>`).join("");
+      document.getElementById("gpx-list").innerHTML = files.length === 0 ? `<p class="text-xs text-slate-400">Aucune trace GPX.</p>` : files.map((f, i) => `<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-800 border border-slate-700"><a href="${f.url}" target="_blank" class="text-xs font-bold text-emerald-300 underline">${f.name}</a>${isAdmin ? `<button onclick="removeGpx(${i})" class="text-xs text-rose-400 font-bold">✕</button>` : ""}</div>`).join("");
       document.getElementById("gpx-add-form").classList.toggle("hidden", !isAdmin);
       document.getElementById("gpx-modal").classList.remove("hidden");
     };
@@ -1453,25 +1227,19 @@
       let html = "";
       if (ev.dayInfoImage) html += `<img src="${ev.dayInfoImage}" alt="Photo du jour" class="w-full rounded-2xl border border-slate-700 object-cover max-h-60" onerror="this.style.display='none'" />`;
       if (ev.dayInfoText) html += `<p class="text-xs text-slate-200 leading-relaxed">${ev.dayInfoText}</p>`;
-      if (!html) html = `<p class="text-xs text-slate-400">Aucune info publiée pour le moment.</p>`;
-      document.getElementById("dayinfo-content").innerHTML = html;
+      document.getElementById("dayinfo-content").innerHTML = html || `<p class="text-xs text-slate-400">Aucune info publiée.</p>`;
       document.getElementById("dayinfo-img-input").value = ev.dayInfoImage || "";
       document.getElementById("dayinfo-text-input").value = ev.dayInfoText || "";
       document.getElementById("dayinfo-form").classList.toggle("hidden", !isAdmin);
       document.getElementById("dayinfo-modal").classList.remove("hidden");
     };
 
-    function renderAll() {
-      renderHome(); renderRides(); renderProfile(); renderAdmin();
-    }
+    function renderAll() { renderHome(); renderRides(); renderProfile(); renderAdmin(); }
 
     function enterApp() {
       const m = getCurrentMember();
       const isAdmin = m.role === "admin";
-      if (m.id && !savedAccounts.includes(m.id)) {
-        savedAccounts.push(m.id);
-        persistSavedAccounts();
-      }
+      if (m.id && !savedAccounts.includes(m.id)) { savedAccounts.push(m.id); persistSavedAccounts(); }
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
       document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
@@ -1491,19 +1259,19 @@
 
     async function init() {
       await registerServiceWorker();
-
-      document.getElementById("km-groups-inputs").innerHTML = GROUPS.map(g => `
-        <div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3">
-          <label class="block text-[11px] font-bold text-orange-400 mb-1">${g}</label>
-          <input type="number" min="0" step="0.5" data-km-group="${g}" placeholder="0 km" class="km-input w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold" />
-        </div>
-      `).join("");
+      document.getElementById("km-groups-inputs").innerHTML = GROUPS.map(g => `<div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3"><label class="block text-[11px] font-bold text-orange-400 mb-1">${g}</label><input type="number" min="0" step="0.5" data-km-group="${g}" placeholder="0 km" class="km-input w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold" /></div>`).join("");
 
       document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.nav)));
       document.querySelectorAll(".admin-tab-btn").forEach(btn => btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab)));
 
       document.getElementById("home-events-toggle-btn").addEventListener("click", () => { showAllHomeEvents = !showAllHomeEvents; renderHome(); });
       document.getElementById("home-alert-close-btn").addEventListener("click", () => document.getElementById("home-alert-banner").classList.add("hidden"));
+      document.getElementById("home-notif-enable-btn").addEventListener("click", requestNotifPermission);
+      document.getElementById("home-notif-dismiss-btn").addEventListener("click", () => {
+        localStorage.setItem("mvn_notif_prompt_dismissed", "1");
+        renderHomeNotifPrompt();
+      });
+
       document.getElementById("toggle-samedi-btn").addEventListener("click", () => { showAllSamedi = !showAllSamedi; renderRides(); });
       document.getElementById("toggle-mercredi-btn").addEventListener("click", () => { showAllMercredi = !showAllMercredi; renderRides(); });
       document.getElementById("toggle-adulte-btn").addEventListener("click", () => { showAllAdulte = !showAllAdulte; renderRides(); });
@@ -1512,81 +1280,20 @@
 
       document.getElementById("open-badges-btn").addEventListener("click", () => { renderBadges(); document.getElementById("badges-modal").classList.remove("hidden"); });
       document.getElementById("close-badges-modal").addEventListener("click", () => document.getElementById("badges-modal").classList.add("hidden"));
-      document.getElementById("close-edit-member-modal").addEventListener("click", () => { editingMemberId = null; document.getElementById("edit-member-modal").classList.add("hidden"); });
       document.getElementById("close-gpx-modal").addEventListener("click", () => document.getElementById("gpx-modal").classList.add("hidden"));
       document.getElementById("close-dayinfo-modal").addEventListener("click", () => document.getElementById("dayinfo-modal").classList.add("hidden"));
 
-      document.getElementById("enable-notif-btn").addEventListener("click", async () => {
-        if (!("Notification" in window)) return showToast("Notifications non supportées ici.", "error");
-        const perm = await Notification.requestPermission();
-        renderNotifStatus();
-        if (perm === "granted") {
-          showToast("Notifications activées !");
-          await showLocalNotif("MVN", "Les notifications sont activées sur cet appareil.");
-        } else {
-          showToast("Permission refusée ou bloquée.", "error");
-        }
-      });
+      document.getElementById("enable-notif-btn").addEventListener("click", requestNotifPermission);
 
       ["alerts", "volunteers", "schoolJ1", "adminPush"].forEach(key => {
         const idMap = { alerts: "pref-alerts", volunteers: "pref-volunteers", schoolJ1: "pref-school-j1", adminPush: "pref-admin-push" };
         document.getElementById(idMap[key]).addEventListener("change", async (e) => {
           const m = getCurrentMember();
           const notifPrefs = { ...getNotifPrefs(m), [key]: e.target.checked };
-          await setDoc(doc(membersCol(), m.id), { notifPrefs: notifPrefs }, { merge: true });
-          allMembers = allMembers.map(item => item.id === m.id ? { ...item, notifPrefs: notifPrefs } : item);
+          allMembers = allMembers.map(item => item.id === m.id ? { ...item, notifPrefs } : item);
+          try { await setDoc(doc(membersCol(), m.id), { notifPrefs }, { merge: true }); } catch (_) {}
           showToast("Préférences enregistrées.");
         });
-      });
-
-      document.getElementById("edit-member-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!editingMemberId) return;
-        const m = allMembers.find(item => item.id === editingMemberId);
-        if (!m) return;
-
-        const role = document.getElementById("edit-member-role").value;
-        if (m.role === "admin" && role !== "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
-          return showToast("Il doit rester au moins un administrateur.", "error");
-        }
-
-        const manualBadges = Array.from(document.querySelectorAll(".edit-badge-cb:checked")).map(cb => cb.value);
-        const rawKm = parseFloat(document.getElementById("edit-member-km").value);
-        const rawBonus = parseInt(document.getElementById("edit-member-bonus-activities").value, 10);
-
-        const payload = {
-          firstName: document.getElementById("edit-member-firstname").value.trim() || m.firstName || m.id,
-          lastName: document.getElementById("edit-member-lastname").value.trim(),
-          code: (document.getElementById("edit-member-code").value.trim() || m.code || "1234").toUpperCase(),
-          memberType: document.getElementById("edit-member-type").value,
-          group: document.getElementById("edit-member-group").value,
-          role: role,
-          isCoach: document.getElementById("edit-member-coach").checked,
-          totalKm: Number.isFinite(rawKm) ? Math.max(0, Math.round(rawKm * 10) / 10) : 0,
-          bonusActivities: Number.isFinite(rawBonus) ? Math.max(0, rawBonus) : 0,
-          manualBadges: manualBadges
-        };
-
-        try {
-          await setDoc(doc(membersCol(), editingMemberId), payload, { merge: true });
-        } catch (err) {
-          console.error("Erreur sauvegarde membre:", err);
-          return showToast("Erreur Firestore lors de la sauvegarde.", "error");
-        }
-
-        allMembers = allMembers.map(item => item.id === editingMemberId ? { ...item, ...payload } : item);
-        if (currentSession && currentSession.memberId === editingMemberId) {
-          currentSession = { ...currentSession, firstName: payload.firstName, role: payload.role };
-          const isAdmin = payload.role === "admin";
-          document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
-          document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-4", isAdmin);
-          document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-3", !isAdmin);
-        }
-
-        document.getElementById("edit-member-modal").classList.add("hidden");
-        editingMemberId = null;
-        renderAll();
-        showToast(`Profil de ${payload.firstName} mis à jour !`);
       });
 
       document.getElementById("gpx-add-form").addEventListener("submit", async (e) => {
@@ -1601,35 +1308,23 @@
 
       document.getElementById("dayinfo-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        await updateDoc(doc(eventsCol(), activeDayInfoEventId), {
-          dayInfoImage: document.getElementById("dayinfo-img-input").value.trim(),
-          dayInfoText: document.getElementById("dayinfo-text-input").value.trim()
-        });
+        await updateDoc(doc(eventsCol(), activeDayInfoEventId), { dayInfoImage: document.getElementById("dayinfo-img-input").value.trim(), dayInfoText: document.getElementById("dayinfo-text-input").value.trim() });
         openDayInfoModal(activeDayInfoEventId);
         showToast("Info du jour enregistrée !");
       });
 
       document.getElementById("admin-alert-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        alertBanner = {
-          active: document.getElementById("admin-alert-active").checked,
-          type: document.getElementById("admin-alert-type").value,
-          text: document.getElementById("admin-alert-text").value.trim()
-        };
+        alertBanner = { active: document.getElementById("admin-alert-active").checked, type: document.getElementById("admin-alert-type").value, text: document.getElementById("admin-alert-text").value.trim() };
         await setDoc(alertDoc(), alertBanner);
         renderHomeAlert();
-        if (alertBanner.active && alertBanner.text) {
-          await triggerClubNotification({ title: "MVN — Info / Alerte", body: alertBanner.text, target: "all", kind: "alerts" });
-        }
+        if (alertBanner.active && alertBanner.text) await triggerClubNotification({ title: "MVN — Info / Alerte", body: alertBanner.text, target: "all", kind: "alerts" });
         showToast(alertBanner.active ? "Bannière activée !" : "Bannière masquée.");
       });
 
       document.getElementById("admin-push-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const title = document.getElementById("push-title").value.trim();
-        const body = document.getElementById("push-body").value.trim();
-        const target = document.getElementById("push-target").value;
-        await triggerClubNotification({ title: title, body: body, target: target, kind: "adminPush" });
+        await triggerClubNotification({ title: document.getElementById("push-title").value.trim(), body: document.getElementById("push-body").value.trim(), target: document.getElementById("push-target").value, kind: "adminPush" });
         e.target.reset();
         showToast("Notification envoyée !");
       });
@@ -1640,10 +1335,7 @@
         const ev = allEvents.find(item => item.id === eventId);
         if (!ev) return showToast("Sélectionne d'abord une sortie.", "error");
         const kmByGroup = {};
-        document.querySelectorAll(".km-input").forEach(inp => {
-          const val = parseFloat(inp.value) || 0;
-          if (val > 0) kmByGroup[inp.dataset.kmGroup] = val;
-        });
+        document.querySelectorAll(".km-input").forEach(inp => { const val = parseFloat(inp.value) || 0; if (val > 0) kmByGroup[inp.dataset.kmGroup] = val; });
         if (Object.keys(kmByGroup).length === 0) return showToast("Saisis au moins une distance.", "error");
         const mergedGroupKm = { ...(ev.kmByGroup || {}), ...kmByGroup };
         const kmByMember = { ...(ev.kmByMember || {}) };
@@ -1665,17 +1357,9 @@
       document.getElementById("admin-event-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const cat = document.getElementById("event-category").value;
-        const payload = {
-          title: document.getElementById("event-title").value.trim(),
-          date: document.getElementById("event-date").value,
-          location: document.getElementById("event-location").value.trim(),
-          createdAt: Date.now()
-        };
-        if (cat === "ext") {
-          await setDoc(doc(extRandosCol(), "ext-" + Date.now()), payload);
-        } else {
-          await setDoc(doc(eventsCol(), "ev-" + Date.now()), { ...payload, category: cat, participants: [], gpxFiles: [] });
-        }
+        const payload = { title: document.getElementById("event-title").value.trim(), date: document.getElementById("event-date").value, location: document.getElementById("event-location").value.trim(), createdAt: Date.now() };
+        if (cat === "ext") await setDoc(doc(extRandosCol(), "ext-" + Date.now()), payload);
+        else await setDoc(doc(eventsCol(), "ev-" + Date.now()), { ...payload, category: cat, participants: [], gpxFiles: [] });
         e.target.reset();
         showToast("Sortie ajoutée !");
       });
@@ -1686,20 +1370,7 @@
         const ln = document.getElementById("code-lastname").value.trim();
         const id = normalizeId(fn.charAt(0) + ln);
         const role = document.getElementById("code-role").value || "member";
-        await setDoc(doc(membersCol(), id), {
-          firstName: fn,
-          lastName: ln,
-          code: document.getElementById("code-value").value.trim().toUpperCase(),
-          role,
-          isCoach: document.getElementById("code-is-coach").checked,
-          memberType: document.getElementById("code-member-type").value,
-          group: "",
-          totalKm: 0,
-          bonusActivities: 0,
-          manualBadges: [],
-          mustChangePassword: false,
-          createdAt: Date.now()
-        });
+        await setDoc(doc(membersCol(), id), { firstName: fn, lastName: ln, code: document.getElementById("code-value").value.trim().toUpperCase(), role, isCoach: document.getElementById("code-is-coach").checked, memberType: document.getElementById("code-member-type").value, group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: role === "admin", createdAt: Date.now() });
         e.target.reset();
         showToast(`Compte créé (${id}) !`);
       });
@@ -1708,40 +1379,30 @@
         e.preventDefault();
         const newCode = document.getElementById("admin-new-code").value.trim().toUpperCase();
         const confirmCode = document.getElementById("admin-confirm-code").value.trim().toUpperCase();
-        if (newCode.length < 4) return showToast("Le code doit contenir au moins 4 caractères.", "error");
-        if (newCode !== confirmCode) return showToast("Les deux codes ne correspondent pas.", "error");
+        if (newCode.length < 4 || newCode !== confirmCode) return showToast("Codes invalides.", "error");
         const m = getCurrentMember();
+        allMembers = allMembers.map(item => item.id === m.id ? { ...item, code: newCode, mustChangePassword: false } : item);
         await setDoc(doc(membersCol(), m.id), { code: newCode, mustChangePassword: false }, { merge: true });
         document.getElementById("admin-password-modal").classList.add("hidden");
-        showToast("Ton nouveau code Admin est enregistré !");
+        showToast("Code enregistré !");
       });
 
       document.getElementById("admin-volunteer-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const title = document.getElementById("vol-title").value.trim();
         const date = document.getElementById("vol-date").value;
-        await setDoc(doc(volunteersCol(), "vol-" + Date.now()), {
-          title: title,
-          date: date,
-          desc: document.getElementById("vol-desc").value.trim(),
-          volunteers: [],
-          createdAt: Date.now()
-        });
+        await setDoc(doc(volunteersCol(), "vol-" + Date.now()), { title, date, desc: document.getElementById("vol-desc").value.trim(), volunteers: [], createdAt: Date.now() });
         await triggerClubNotification({ title: "Appel à bénévoles", body: `${title} (${formatDateFR(date)})`, target: "all", kind: "volunteers" });
         e.target.reset();
-        showToast("Appel à bénévoles publié !");
+        showToast("Appel publié !");
       });
 
       document.getElementById("profile-idea-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const inp = document.getElementById("profile-idea-input");
-        await setDoc(doc(ideasCol(), "idea-" + Date.now()), {
-          author: getCurrentMember().firstName,
-          text: inp.value.trim(),
-          createdAt: Date.now()
-        });
+        await setDoc(doc(ideasCol(), "idea-" + Date.now()), { author: getCurrentMember().firstName, text: inp.value.trim(), createdAt: Date.now() });
         inp.value = "";
-        showToast("Idée envoyée aux admins !");
+        showToast("Idée envoyée !");
       });
 
       document.getElementById("logout-btn").addEventListener("click", () => {
@@ -1752,10 +1413,7 @@
         document.getElementById("login-form").classList.add("hidden");
       });
       document.getElementById("quick-login-btn").addEventListener("click", () => enterApp());
-      document.getElementById("switch-account-btn").addEventListener("click", () => {
-        document.getElementById("quick-login-box").classList.add("hidden");
-        document.getElementById("login-form").classList.remove("hidden");
-      });
+      document.getElementById("switch-account-btn").addEventListener("click", () => { document.getElementById("quick-login-box").classList.add("hidden"); document.getElementById("login-form").classList.remove("hidden"); });
       document.getElementById("family-add-btn").addEventListener("click", () => document.getElementById("logout-btn").click());
 
       document.getElementById("login-form").addEventListener("submit", async (e) => {
@@ -1763,29 +1421,21 @@
         const u = normalizeId(document.getElementById("login-username").value);
         const c = document.getElementById("login-code").value.trim().toUpperCase();
         let m = null;
-        try {
-          const snap = await getDoc(doc(membersCol(), u));
-          if (snap.exists()) m = { id: snap.id, ...snap.data() };
-        } catch (_) {}
+        try { const snap = await getDoc(doc(membersCol(), u)); if (snap.exists()) m = { id: snap.id, ...snap.data() }; } catch (_) {}
         if (!m) m = allMembers.find(item => normalizeId(item.id) === u || normalizeId(item.username) === u);
         if (!m) m = DEFAULT_MEMBERS.find(item => normalizeId(item.id) === u);
-
         if (!m) return showToast("Identifiant ou code incorrect.", "error");
         const isDefaultAdmin = u === "mbeylet" && c === "2403";
-        if (!isDefaultAdmin && (m.code || "").toUpperCase() !== c) {
-          return showToast("Identifiant ou code incorrect.", "error");
-        }
-        if (u === "mbeylet" && m.role !== "admin") {
-          m = { ...m, role: "admin" };
-          try { await setDoc(doc(membersCol(), "mbeylet"), { role: "admin" }, { merge: true }); } catch (_) {}
-        }
+        if (!isDefaultAdmin && (m.code || "").toUpperCase() !== c) return showToast("Identifiant ou code incorrect.", "error");
+        if (u === "mbeylet" && m.role !== "admin") { m = { ...m, role: "admin" }; try { await setDoc(doc(membersCol(), "mbeylet"), { role: "admin" }, { merge: true }); } catch (_) {} }
         currentSession = { memberId: m.id, firstName: m.firstName || m.id, role: m.role };
         enterApp();
       });
 
       document.getElementById("reset-cache-btn")?.addEventListener("click", () => {
         localStorage.removeItem("mvn_preview_saved_accounts");
-        showToast("Cache local vidé ! Rechargement...", "info");
+        localStorage.removeItem("mvn_notif_prompt_dismissed");
+        showToast("Cache vidé !", "info");
         setTimeout(() => location.reload(), 400);
       });
 
@@ -1800,7 +1450,7 @@
         startFirestoreListeners();
       } catch (err) {
         console.error("Erreur Firebase:", err);
-        showToast("Connexion Firebase impossible (vérifie Auth anonyme & Firestore).", "error");
+        showToast("Connexion Firebase impossible.", "error");
       }
     }
 

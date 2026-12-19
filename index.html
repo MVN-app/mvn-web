@@ -79,204 +79,162 @@
 
   <!-- ================= APPLICATION PRINCIPALE ================= -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
-
-    <!-- Header -->
-    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3">
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
       <div class="max-w-4xl mx-auto flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-full overflow-hidden border border-amber-400/80 bg-orange-500 flex items-center justify-center shrink-0 relative">
-            <img src="./icon-180.png" alt="Logo MVN" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-            <span class="hidden text-xs font-black text-white">MVN</span>
+          <div class="w-10 h-10 rounded-full overflow-hidden border border-amber-400/80 bg-orange-500 shrink-0">
+            <img src="./icon-180.png" alt="Logo MVN" class="w-full h-full object-cover" />
           </div>
           <div>
-            <h1 class="text-base font-extrabold text-white leading-tight">MVN <span class="text-xs font-semibold text-slate-400 hidden sm:inline">— Montigny Vélo Nature</span></h1>
-            <p id="header-user-badge" class="text-[11px] font-medium text-orange-400 leading-tight"></p>
+            <h1 class="text-base font-extrabold text-white leading-tight">MVN</h1>
+            <p id="header-user-badge" class="text-[11px] font-semibold text-orange-400 leading-tight"></p>
           </div>
         </div>
-        <button id="logout-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-          <span class="hidden sm:inline">Déconnexion</span>
+        <button id="logout-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition">
+          Déconnexion
         </button>
       </div>
     </header>
 
     <main class="flex-1 w-full max-w-4xl mx-auto px-4 pt-5 safe-pb">
-
-      <!-- VUE 1 : ACCUEIL -->
-      <section id="view-home" class="space-y-4">
-        <!-- Bannière Info flash / Alerte météo -->
+      <!-- ACCUEIL -->
+      <section id="view-home" class="space-y-5">
         <div id="home-alert-banner" class="hidden rounded-2xl border px-4 py-3 flex items-start justify-between gap-3 shadow-lg">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <span id="home-alert-icon" class="text-lg shrink-0 leading-none mt-0.5">📢</span>
-            <div class="min-w-0">
-              <p id="home-alert-label" class="text-[10px] font-black uppercase tracking-wider">Info du club</p>
-              <p id="home-alert-text" class="text-xs sm:text-sm font-bold leading-snug mt-0.5"></p>
+          <div class="flex items-start gap-2.5">
+            <span id="home-alert-icon" class="text-lg leading-none mt-0.5">ℹ️</span>
+            <div>
+              <p id="home-alert-label" class="text-[10px] font-extrabold uppercase tracking-wider"></p>
+              <p id="home-alert-text" class="text-xs font-semibold mt-0.5"></p>
             </div>
           </div>
-          <button id="home-alert-close-btn" type="button" class="text-xs opacity-70 hover:opacity-100 font-bold shrink-0 px-1.5" title="Masquer">✕</button>
+          <button id="home-alert-close-btn" type="button" class="text-xs font-bold opacity-75 hover:opacity-100">✕</button>
         </div>
 
-        <!-- Météo Montigny-lès-Metz -->
-        <div id="weather-card" class="rounded-2xl bg-slate-800/80 border border-slate-700/80 px-4 py-3 flex items-center justify-between gap-3">
+        <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 px-4 py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span id="weather-icon" class="text-2xl">⛅</span>
+            <span id="weather-icon" class="text-2xl">☀️</span>
             <div>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Météo • Montigny-lès-Metz</p>
-              <p id="weather-desc" class="text-xs sm:text-sm font-bold text-white">Chargement...</p>
+              <p class="text-xs font-extrabold text-white">Montigny-lès-Metz <span id="weather-temp" class="text-orange-400 ml-1">--°C</span></p>
+              <p id="weather-desc" class="text-[11px] text-slate-400">Chargement météo...</p>
             </div>
           </div>
-          <div class="text-right">
-            <p id="weather-temp" class="text-lg font-extrabold text-orange-400 leading-none">--°C</p>
-            <p id="weather-wind" class="text-[10px] text-slate-400 mt-0.5">-- km/h</p>
-          </div>
+          <span id="weather-wind" class="text-[11px] font-semibold text-slate-300"></span>
         </div>
 
-        <!-- Ligne 50/50 : Bienvenue + Les recos de Thierry -->
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          <div class="rounded-3xl bg-gradient-to-br from-orange-500 to-orange-700 p-4 sm:p-5 shadow-xl text-white flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Bienvenue</span>
-                <span id="home-group-badge" class="text-[10px] font-bold bg-slate-900/40 border border-white/20 px-2 py-0.5 rounded-full">Groupe ?</span>
-              </div>
-              <h2 id="home-greeting" class="text-lg sm:text-2xl font-extrabold leading-snug">Bonjour !</h2>
-              <p class="text-[11px] sm:text-sm text-orange-50/90 mt-1 leading-snug">Consulte les prochains rendez-vous de MVN et inscris-toi.</p>
+          <div class="rounded-3xl bg-gradient-to-br from-orange-500 to-orange-700 p-4 sm:p-5 text-white shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Bienvenue</span>
+              <span id="home-group-badge" class="text-[10px] font-bold bg-slate-950/35 px-2 py-0.5 rounded-full">Sans groupe</span>
             </div>
+            <h2 id="home-greeting" class="text-lg sm:text-2xl font-extrabold">Bonjour !</h2>
+            <p class="text-[11px] sm:text-xs text-orange-50/90 mt-1">Retrouve les sorties, bénévoles et infos du club.</p>
           </div>
 
-          <div class="rounded-3xl bg-gradient-to-br from-teal-700/90 to-emerald-900/90 border border-teal-400/40 p-4 sm:p-5 shadow-xl text-white flex flex-col gap-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <h3 class="text-xs sm:text-base font-extrabold leading-tight">🧭 Les recos de Thierry</h3>
-              <span class="text-[9px] sm:text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-teal-400/20 text-teal-100 border border-teal-300/30">Tous</span>
+          <div class="rounded-3xl bg-gradient-to-br from-teal-700/90 to-emerald-900/90 border border-teal-400/40 p-4 sm:p-5 text-white shadow-xl flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-1.5">
+              <h3 class="text-xs sm:text-sm font-extrabold">🧭 Recos de Thierry</h3>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-teal-400/20 text-teal-100">Tous</span>
             </div>
-            <div id="home-ext-randos-list" class="space-y-2 flex-1"></div>
+            <div id="home-ext-randos-list" class="space-y-1.5 flex-1"></div>
           </div>
         </div>
 
-        <!-- Appel à bénévoles -->
         <div class="rounded-3xl bg-slate-800/80 border border-amber-500/30 p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-extrabold text-amber-400 flex items-center gap-2">🤝 Appel à bénévoles</h3>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Ouvert à tous</span>
-          </div>
+          <h3 class="text-sm font-extrabold text-amber-300">🤝 Appels à bénévoles</h3>
           <div id="home-volunteers-list" class="space-y-2"></div>
         </div>
 
-        <!-- Prochains événements -->
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-base sm:text-lg font-bold text-white">Prochains événements</h3>
-            <button type="button" onclick="switchTab('rides')" class="text-xs font-semibold text-orange-400 hover:text-orange-300">Voir le tableau →</button>
-          </div>
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-white">Prochains événements</h3>
           <div id="home-events-list" class="space-y-2.5"></div>
-          <button id="home-events-toggle-btn" type="button" class="hidden w-full mt-3 py-2.5 px-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-orange-500/30 text-xs font-bold text-orange-400 transition flex items-center justify-center gap-2"></button>
+          <button id="home-events-toggle-btn" type="button" class="hidden w-full py-2.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-orange-500/30 text-xs font-bold text-orange-400 transition">
+            Voir tout l'agenda
+          </button>
         </div>
       </section>
 
-      <!-- VUE 2 : SORTIES -->
+      <!-- SORTIES -->
       <section id="view-rides" class="hidden space-y-6">
         <div>
           <h2 class="text-xl font-extrabold text-white">Tableau des sorties</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Tu vois directement les séances qui te sont destinées + les autres sorties en dessous.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Inscris-toi en 1 clic aux séances qui te concernent.</p>
         </div>
 
-        <!-- École vélo Samedi -->
         <div id="section-ecole-samedi" class="space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-orange-400 flex items-center gap-2">
-            <span>🚴 École vélo — Samedi</span>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">2 enc. / 12 jeunes</span>
-          </h3>
-          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 shadow-xl overflow-hidden">
-            <div class="overflow-x-auto custom-scroll">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase tracking-wider text-slate-400">
-                  <tr>
-                    <th class="py-3 px-3 font-bold">Date</th>
-                    <th class="py-3 px-3 font-bold">Sortie / Lieu</th>
-                    <th class="py-3 px-3 font-bold">Participants</th>
-                    <th class="py-3 px-3 font-bold text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="rides-samedi-body" class="divide-y divide-slate-700/60"></tbody>
-              </table>
-            </div>
+          <h3 class="text-sm font-extrabold text-orange-400">🚴 École vélo — Samedi</h3>
+          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">Date</th>
+                  <th class="py-3 px-3">Sortie</th>
+                  <th class="py-3 px-3">Inscrits</th>
+                  <th class="py-3 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="rides-samedi-body" class="divide-y divide-slate-700/60"></tbody>
+            </table>
           </div>
-          <button id="toggle-samedi-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-orange-500/30 text-xs font-bold text-orange-400 transition"></button>
+          <button id="toggle-samedi-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800 border border-orange-500/30 text-xs font-bold text-orange-400"></button>
         </div>
 
-        <!-- École vélo Mercredi -->
         <div id="section-ecole-mercredi" class="space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-sky-400 flex items-center gap-2">
-            <span>🚲 École vélo — Mercredi</span>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Cyclotins</span>
-          </h3>
-          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 shadow-xl overflow-hidden">
-            <div class="overflow-x-auto custom-scroll">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase tracking-wider text-slate-400">
-                  <tr>
-                    <th class="py-3 px-3 font-bold">Date</th>
-                    <th class="py-3 px-3 font-bold">Sortie / Lieu</th>
-                    <th class="py-3 px-3 font-bold">Participants</th>
-                    <th class="py-3 px-3 font-bold text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="rides-mercredi-body" class="divide-y divide-slate-700/60"></tbody>
-              </table>
-            </div>
+          <h3 class="text-sm font-extrabold text-sky-400">🚲 École vélo — Mercredi</h3>
+          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">Date</th>
+                  <th class="py-3 px-3">Sortie</th>
+                  <th class="py-3 px-3">Inscrits</th>
+                  <th class="py-3 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="rides-mercredi-body" class="divide-y divide-slate-700/60"></tbody>
+            </table>
           </div>
-          <button id="toggle-mercredi-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-sky-500/30 text-xs font-bold text-sky-400 transition"></button>
+          <button id="toggle-mercredi-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800 border border-sky-500/30 text-xs font-bold text-sky-400"></button>
         </div>
 
-        <!-- Sorties Adultes -->
         <div id="section-adulte" class="space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-emerald-400 flex items-center gap-2">
-            <span>🚵 Sorties Adultes (Samedi)</span>
-          </h3>
-          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 shadow-xl overflow-hidden">
-            <div class="overflow-x-auto custom-scroll">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase tracking-wider text-slate-400">
-                  <tr>
-                    <th class="py-3 px-3 font-bold">Date</th>
-                    <th class="py-3 px-3 font-bold">Sortie / Lieu</th>
-                    <th class="py-3 px-3 font-bold">Participants</th>
-                    <th class="py-3 px-3 font-bold text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="rides-adulte-body" class="divide-y divide-slate-700/60"></tbody>
-              </table>
-            </div>
+          <h3 class="text-sm font-extrabold text-emerald-400">🚵 Sorties Adultes</h3>
+          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">Date</th>
+                  <th class="py-3 px-3">Sortie</th>
+                  <th class="py-3 px-3">Inscrits</th>
+                  <th class="py-3 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="rides-adulte-body" class="divide-y divide-slate-700/60"></tbody>
+            </table>
           </div>
-          <button id="toggle-adulte-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-emerald-500/30 text-xs font-bold text-emerald-400 transition"></button>
+          <button id="toggle-adulte-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800 border border-emerald-500/30 text-xs font-bold text-emerald-400"></button>
         </div>
 
-        <!-- Autres sorties & événements (ouvert à tous, menu déroulant à partir de 3) -->
         <div id="section-other" class="space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-amber-400 flex items-center gap-2">
-            <span>📅 Autres sorties &amp; événements</span>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Ouvert à tous</span>
-          </h3>
-          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 shadow-xl overflow-hidden">
-            <div class="overflow-x-auto custom-scroll">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase tracking-wider text-slate-400">
-                  <tr>
-                    <th class="py-3 px-3 font-bold">Date</th>
-                    <th class="py-3 px-3 font-bold">Sortie / Lieu</th>
-                    <th class="py-3 px-3 font-bold">Participants</th>
-                    <th class="py-3 px-3 font-bold text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="rides-other-body" class="divide-y divide-slate-700/60"></tbody>
-              </table>
-            </div>
+          <h3 class="text-sm font-extrabold text-amber-400">📅 Autres sorties &amp; événements</h3>
+          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
+                <tr>
+                  <th class="py-3 px-3">Date</th>
+                  <th class="py-3 px-3">Sortie</th>
+                  <th class="py-3 px-3">Inscrits</th>
+                  <th class="py-3 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="rides-other-body" class="divide-y divide-slate-700/60"></tbody>
+            </table>
           </div>
-          <button id="toggle-other-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-amber-500/30 text-xs font-bold text-amber-400 transition"></button>
+          <button id="toggle-other-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800 border border-amber-500/30 text-xs font-bold text-amber-400"></button>
         </div>
       </section>
 
-      <!-- VUE 3 : PROFIL -->
+      <!-- PROFIL -->
       <section id="view-profile" class="hidden space-y-5">
         <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-5 shadow-xl">
           <div class="flex items-center gap-4">
@@ -284,127 +242,114 @@
             <div class="min-w-0">
               <h2 id="profile-name" class="text-xl font-extrabold text-white truncate">Membre</h2>
               <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                <span id="profile-group" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">Sans groupe</span>
-                <span id="profile-type" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Jeune (Samedi)</span>
-                <span id="profile-role" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">Membre</span>
+                <span id="profile-group" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">Sans groupe</span>
+                <span id="profile-type" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Jeune (Samedi)</span>
+                <span id="profile-role" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">Membre</span>
               </div>
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-3 mt-5">
+
+          <div class="grid grid-cols-3 gap-2.5 mt-5">
             <div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3 text-center">
-              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total km</p>
-              <p id="profile-total-km" class="text-lg sm:text-xl font-extrabold text-orange-400 mt-1">0 km</p>
+              <p class="text-[10px] uppercase text-slate-400 font-semibold">Total km</p>
+              <p id="profile-total-km" class="text-lg font-extrabold text-orange-400 mt-0.5">0 km</p>
             </div>
             <div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3 text-center">
-              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Activités</p>
-              <p id="profile-total-activities" class="text-lg sm:text-xl font-extrabold text-white mt-1">0</p>
+              <p class="text-[10px] uppercase text-slate-400 font-semibold">Sorties</p>
+              <p id="profile-total-activities" class="text-lg font-extrabold text-white mt-0.5">0</p>
             </div>
-            <div class="rounded-2xl bg-slate-900/70 border border-teal-500/40 p-3 text-center">
-              <p class="text-[10px] uppercase tracking-wider text-teal-300 font-semibold">Randos ext.</p>
-              <p id="profile-total-ext" class="text-lg sm:text-xl font-extrabold text-teal-400 mt-1">0</p>
-            </div>
-          </div>
-          <button id="open-badges-btn" type="button" class="w-full mt-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
-            <span>🏆 Voir mes badges</span>
-            <span id="profile-badges-count" class="px-2 py-0.5 rounded-full bg-slate-950/20 text-xs">0/11</span>
-          </button>
-        </div>
-
-        <!-- Mode Famille -->
-        <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-extrabold text-white">👨‍👩‍👧‍👦 Mode Famille</h3>
-            <button id="family-add-btn" type="button" class="text-[11px] font-bold text-orange-400 hover:text-orange-300">+ Ajouter un compte</button>
-          </div>
-          <div id="family-accounts-list" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- Historique des sorties -->
-        <div class="space-y-2.5">
-          <h3 class="text-base font-bold text-white">Historique de mes sorties</h3>
-          <div id="profile-history-list" class="space-y-2"></div>
-          <button id="profile-history-toggle-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-orange-500/30 text-xs font-bold text-orange-400 transition"></button>
-        </div>
-
-        <!-- Boîte à idées -->
-        <form id="profile-idea-form" class="rounded-2xl bg-slate-800/70 border border-slate-700/70 p-4 space-y-2.5">
-          <h3 class="text-sm font-bold text-white">💡 Une idée ou une reco pour le club ?</h3>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="profile-idea-input" type="text" required maxlength="300" placeholder="Proposer une sortie, un parcours..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs shrink-0">Envoyer</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- VUE 4 : ADMIN (6 sous-onglets) -->
-      <section id="view-admin" class="hidden space-y-4">
-        <div>
-          <h2 class="text-xl font-extrabold text-white">Espace Administrateur</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Groupes, km, événements, codes d'accès, idées et bénévoles.</p>
-        </div>
-
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-          <button data-admin-tab="groups" class="admin-tab-btn py-2 px-2 rounded-2xl text-[11px] font-bold border bg-orange-500 text-slate-950 border-orange-400">Groupes</button>
-          <button data-admin-tab="km" class="admin-tab-btn py-2 px-2 rounded-2xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Saisie km</button>
-          <button data-admin-tab="events" class="admin-tab-btn py-2 px-2 rounded-2xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Événements</button>
-          <button data-admin-tab="codes" class="admin-tab-btn py-2 px-2 rounded-2xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Codes</button>
-          <button data-admin-tab="ideas" class="admin-tab-btn py-2 px-2 rounded-2xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">💡 Idées</button>
-          <button data-admin-tab="volunteers" class="admin-tab-btn py-2 px-2 rounded-2xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">🤝 Bénévoles</button>
-        </div>
-
-        <!-- ADMIN 1 : Groupes & Bannière Info -->
-        <div id="admin-panel-groups" class="admin-panel space-y-3">
-          <form id="admin-alert-form" class="rounded-2xl bg-slate-800/90 border border-orange-500/35 p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-orange-400">📢 Bannière Info / Alerte météo</h3>
-              <label class="inline-flex items-center gap-1.5 text-xs text-slate-200 cursor-pointer">
-                <input id="admin-alert-active" type="checkbox" class="w-4 h-4 accent-orange-500 rounded" />
-                <span class="font-bold">Afficher</span>
-              </label>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <select id="admin-alert-type" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">
-                <option value="info">ℹ️ Info</option>
-                <option value="warning">⚠️ Attention / Météo</option>
-                <option value="danger">🛑 Annulation</option>
-              </select>
-              <input id="admin-alert-text" type="text" placeholder="Ex : Séance maintenue, prévoir des gants chauds !" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-500" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs shrink-0 transition">Enregistrer</button>
-            </div>
-          </form>
-          <div id="admin-members-list" class="space-y-2.5"></div>
-        </div>
-
-        <!-- ADMIN 2 : Saisie des km -->
-        <div id="admin-panel-km" class="admin-panel hidden space-y-4">
-          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-5 space-y-4">
-            <h3 class="text-base font-bold text-white">Distribuer les km d'une sortie</h3>
-            <select id="km-event-select" class="w-full px-3.5 py-3 rounded-2xl bg-slate-900 border border-slate-700 text-white text-sm"></select>
-            <label class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/70 border border-slate-700/60 cursor-pointer text-xs text-slate-300">
-              <input id="km-apply-all-toggle" type="checkbox" class="w-4 h-4 accent-orange-500 rounded" />
-              <span>Attribuer les km à <strong>tous les membres du groupe</strong> (même non inscrits).</span>
-            </label>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="km-groups-inputs"></div>
-            <button id="km-distribute-btn" type="button" class="w-full py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm transition">
-              Valider et distribuer les km
+            <button id="open-badges-btn" type="button" class="rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 p-3 text-center transition">
+              <p class="text-[10px] uppercase text-amber-300 font-semibold">Badges</p>
+              <p id="profile-badges-count" class="text-lg font-extrabold text-amber-400 mt-0.5">0/11</p>
             </button>
           </div>
         </div>
 
-        <!-- ADMIN 3 : Événements -->
-        <div id="admin-panel-events" class="admin-panel hidden space-y-4">
+        <div class="rounded-3xl bg-slate-800/80 border border-slate-700/70 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">👨‍👩‍👧‍👦 Mode Famille</h3>
+            <button id="family-add-btn" type="button" class="text-xs font-bold text-orange-400 hover:text-orange-300">+ Ajouter un compte</button>
+          </div>
+          <div id="family-accounts-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold text-white">Historique de mes sorties</h3>
+          <div id="profile-history-list" class="space-y-2"></div>
+          <button id="profile-history-toggle-btn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-slate-800 border border-orange-500/30 text-xs font-bold text-orange-400"></button>
+        </div>
+
+        <div class="rounded-2xl bg-slate-800/70 border border-slate-700/70 p-4 space-y-2">
+          <h3 class="text-sm font-bold text-white">💡 Proposer une idée</h3>
+          <form id="profile-idea-form" class="flex gap-2">
+            <input id="profile-idea-input" type="text" required maxlength="300" placeholder="Une idée de sortie, de parcours..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs">Envoyer</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ADMIN -->
+      <section id="view-admin" class="hidden space-y-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">Espace Administrateur</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Groupes, km, événements, codes, idées et bénévoles.</p>
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          <button data-admin-tab="groups" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-orange-500 text-slate-950 border-orange-400">Groupes</button>
+          <button data-admin-tab="km" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Saisie km</button>
+          <button data-admin-tab="events" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Sorties</button>
+          <button data-admin-tab="codes" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Codes</button>
+          <button data-admin-tab="ideas" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Idées</button>
+          <button data-admin-tab="volunteers" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Bénévoles</button>
+        </div>
+
+        <div id="admin-panel-groups" class="space-y-4">
+          <form id="admin-alert-form" class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-white">📢 Bannière Info / Alerte météo</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+                <input id="admin-alert-active" type="checkbox" class="w-4 h-4 accent-orange-500 rounded" />
+                <span>Activer la bannière</span>
+              </label>
+              <select id="admin-alert-type" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="info">Info</option>
+                <option value="warning">Attention / Météo</option>
+                <option value="danger">Annulation</option>
+              </select>
+            </div>
+            <input id="admin-alert-text" type="text" placeholder="Message affiché en haut de l'accueil..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs">Enregistrer la bannière</button>
+          </form>
+          <div id="admin-members-list" class="space-y-2"></div>
+        </div>
+
+        <div id="admin-panel-km" class="hidden space-y-4">
+          <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-5 space-y-4">
+            <h3 class="text-base font-bold text-white">Distribuer les km d'une sortie</h3>
+            <select id="km-event-select" class="w-full px-3.5 py-3 rounded-2xl bg-slate-900 border border-slate-700 text-white text-sm"></select>
+            <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+              <input id="km-apply-all-toggle" type="checkbox" class="w-4 h-4 accent-orange-500 rounded" />
+              <span>Attribuer à tous les membres du groupe (même non inscrits)</span>
+            </label>
+            <div id="km-groups-inputs" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            <button id="km-distribute-btn" type="button" class="w-full py-3 rounded-2xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm">Valider les km</button>
+          </div>
+        </div>
+
+        <div id="admin-panel-events" class="hidden space-y-4">
           <form id="admin-event-form" class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-5 space-y-3">
             <h3 class="text-base font-bold text-white">Ajouter une sortie / événement</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="event-title" required placeholder="Titre de la sortie" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-              <input id="event-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-              <input id="event-location" required placeholder="Lieu / horaire (ex : Local MVN, 14h - 16h)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-              <select id="event-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
-                <option value="other">Autre événement (Tous)</option>
+              <input id="event-title" required placeholder="Titre" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <input id="event-date" type="date" required class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <input id="event-location" required placeholder="Lieu & horaire" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <select id="event-category" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="other">Autre sortie / événement</option>
                 <option value="ecole_samedi">École vélo (Samedi)</option>
                 <option value="ecole_mercredi">École vélo (Mercredi)</option>
-                <option value="adulte">Sortie Adulte (Samedi)</option>
-                <option value="ext">🧭 Reco de Thierry (Extérieur)</option>
+                <option value="adulte">Sortie Adulte</option>
+                <option value="ext">Reco de Thierry (extérieur)</option>
               </select>
             </div>
             <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm">Ajouter</button>
@@ -412,49 +357,44 @@
           <div id="admin-events-list" class="space-y-2"></div>
         </div>
 
-        <!-- ADMIN 4 : Codes -->
-        <div id="admin-panel-codes" class="admin-panel hidden space-y-4">
+        <div id="admin-panel-codes" class="hidden space-y-4">
           <form id="admin-code-form" class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-5 space-y-3">
-            <h3 class="text-base font-bold text-white">Créer un code / compte</h3>
+            <h3 class="text-base font-bold text-white">Créer un compte membre</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="code-firstname" required placeholder="Prénom" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-              <input id="code-lastname" required placeholder="Nom" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-              <input id="code-value" required placeholder="Code (ex : 1234)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm uppercase" />
+              <input id="code-firstname" required placeholder="Prénom" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <input id="code-lastname" required placeholder="Nom" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <input id="code-value" required placeholder="Code (ex : 1234)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white uppercase" />
             </div>
-            <div class="grid grid-cols-3 gap-3">
-              <select id="code-member-type" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="code-member-type" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
                 <option value="jeune_samedi">Jeune (Samedi)</option>
                 <option value="jeune_mercredi">Jeune (Mercredi)</option>
                 <option value="adulte">Adulte</option>
               </select>
-              <select id="code-role" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm">
+              <select id="code-role" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
                 <option value="member">Membre</option>
                 <option value="admin">Admin</option>
               </select>
-              <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer px-2">
-                <input id="code-is-coach" type="checkbox" class="w-4 h-4 accent-sky-500 rounded" />
-                <span>Encadrant</span>
-              </label>
             </div>
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input id="code-is-coach" type="checkbox" class="w-4 h-4 accent-sky-500 rounded" />
+              <span>Encadrant</span>
+            </label>
             <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm">Créer le compte</button>
           </form>
           <div id="admin-codes-list" class="space-y-2"></div>
         </div>
 
-        <!-- ADMIN 5 : Idées -->
-        <div id="admin-panel-ideas" class="admin-panel hidden space-y-2.5">
-          <div id="admin-ideas-list" class="space-y-2"></div>
-        </div>
+        <div id="admin-panel-ideas" class="hidden space-y-2"></div>
 
-        <!-- ADMIN 6 : Bénévoles -->
-        <div id="admin-panel-volunteers" class="admin-panel hidden space-y-4">
-          <form id="admin-volunteer-form" class="rounded-3xl bg-slate-800/90 border border-amber-500/30 p-5 space-y-3">
-            <h3 class="text-base font-bold text-amber-400">🤝 Lancer un appel à bénévoles</h3>
+        <div id="admin-panel-volunteers" class="hidden space-y-4">
+          <form id="admin-volunteer-form" class="rounded-3xl bg-slate-800/90 border border-slate-700/80 p-5 space-y-3">
+            <h3 class="text-base font-bold text-white">Nouvel appel à bénévoles</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="vol-title" required placeholder="Ex : Montage stand La Montignienne" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-              <input id="vol-date" type="date" required class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+              <input id="vol-title" required placeholder="Titre (ex : Stand ravitaillement)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <input id="vol-date" type="date" required class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
             </div>
-            <input id="vol-desc" placeholder="Détails (horaire, lieu, besoin...)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+            <input id="vol-desc" placeholder="Détails (optionnel)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
             <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Publier l'appel</button>
           </form>
           <div id="admin-volunteers-list" class="space-y-2"></div>
@@ -462,113 +402,124 @@
       </section>
     </main>
 
-    <!-- Barre de navigation inférieure centrée -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 safe-bottom-nav">
-      <div id="bottom-nav-grid" class="max-w-4xl mx-auto grid grid-cols-4 px-2 py-2">
-        <button data-nav="home" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-orange-400 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <div id="bottom-nav-grid" class="max-w-4xl mx-auto grid grid-cols-3 px-2 py-2">
+        <button data-nav="home" type="button" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-orange-400">
+          <span class="text-base leading-none">🏠</span>
           <span class="text-[11px] font-semibold">Accueil</span>
         </button>
-        <button data-nav="rides" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        <button data-nav="rides" type="button" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400">
+          <span class="text-base leading-none">🚴</span>
           <span class="text-[11px] font-semibold">Sorties</span>
         </button>
-        <button data-nav="profile" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <button data-nav="profile" type="button" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400">
+          <span class="text-base leading-none">👤</span>
           <span class="text-[11px] font-semibold">Profil</span>
         </button>
-        <button id="nav-admin-btn" data-nav="admin" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <button id="nav-admin-btn" data-nav="admin" type="button" class="nav-btn hidden flex flex-col items-center gap-1 py-1.5 rounded-2xl text-slate-400">
+          <span class="text-base leading-none">⚙️</span>
           <span class="text-[11px] font-semibold">Admin</span>
         </button>
       </div>
     </nav>
   </div>
 
-  <!-- MODALE BADGES (style Strava) -->
-  <div id="badges-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg max-h-[85vh] overflow-y-auto custom-scroll bg-slate-900 border border-amber-500/35 rounded-3xl p-5 shadow-2xl space-y-4">
+  <!-- MODALES -->
+  <div id="badges-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[85vh] overflow-y-auto bg-slate-900 border border-amber-500/30 rounded-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-extrabold text-white">🏆 Mes Badges MVN</h3>
-          <p class="text-[11px] text-slate-400">Débloqués une fois la sortie terminée (18h par défaut).</p>
-        </div>
-        <button id="close-badges-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300 border border-slate-700">Fermer</button>
+        <h3 class="text-lg font-extrabold text-white">🏅 Mes Badges</h3>
+        <button id="close-badges-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
       </div>
-      <div id="badges-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+      <div id="badges-grid" class="grid grid-cols-4 gap-3"></div>
     </div>
   </div>
 
-  <!-- MODALE TRACES GPX -->
-  <div id="gpx-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-emerald-500/35 rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
+  <div id="gpx-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-emerald-500/30 rounded-3xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-base font-extrabold text-emerald-400">🗺️ Traces GPX</h3>
-          <p id="gpx-modal-subtitle" class="text-[11px] text-slate-400"></p>
+          <h3 class="text-lg font-extrabold text-white">🗺️ Traces GPX</h3>
+          <p id="gpx-modal-subtitle" class="text-xs text-slate-400"></p>
         </div>
-        <button id="close-gpx-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300 border border-slate-700">Fermer</button>
+        <button id="close-gpx-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
       </div>
       <div id="gpx-list" class="space-y-2"></div>
-      <form id="gpx-add-form" class="hidden pt-3 border-t border-slate-800 space-y-2">
-        <p class="text-[11px] font-bold text-slate-300">Ajouter une trace (Admin)</p>
-        <input id="gpx-name-input" required placeholder="Nom (ex : Groupe 1-2)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-        <input id="gpx-url-input" type="url" required placeholder="Lien GPX / Komoot / Strava" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Ajouter la trace</button>
+      <form id="gpx-add-form" class="hidden space-y-2 pt-2 border-t border-slate-800">
+        <input id="gpx-name-input" required placeholder="Nom de la trace" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        <input id="gpx-url-input" type="url" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Ajouter la trace</button>
       </form>
     </div>
   </div>
 
-  <!-- MODALE PHOTO / TEXTE DU JOUR (ÉCOLE VÉLO) -->
-  <div id="dayinfo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-sky-500/35 rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
+  <div id="dayinfo-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[85vh] overflow-y-auto bg-slate-900 border border-sky-500/30 rounded-3xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-base font-extrabold text-sky-400">📸 Info du jour</h3>
-          <p id="dayinfo-modal-subtitle" class="text-[11px] text-slate-400"></p>
+          <h3 class="text-lg font-extrabold text-white">📸 Info &amp; Photo du jour</h3>
+          <p id="dayinfo-modal-subtitle" class="text-xs text-slate-400"></p>
         </div>
-        <button id="close-dayinfo-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300 border border-slate-700">Fermer</button>
+        <button id="close-dayinfo-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
       </div>
       <div id="dayinfo-content" class="space-y-3"></div>
-      <form id="dayinfo-form" class="hidden pt-3 border-t border-slate-800 space-y-2">
-        <p class="text-[11px] font-bold text-slate-300">Publier / modifier (Admin)</p>
-        <input id="dayinfo-img-input" type="url" placeholder="Lien de la photo (optionnel)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
-        <textarea id="dayinfo-text-input" rows="2" placeholder="Petit mot pour les jeunes..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"></textarea>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">Enregistrer</button>
+      <form id="dayinfo-form" class="hidden space-y-2.5 pt-2 border-t border-slate-800">
+        <input id="dayinfo-img-input" type="url" placeholder="Lien image (optionnel)" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        <textarea id="dayinfo-text-input" rows="3" placeholder="Petit mot du matin pour les jeunes..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">Enregistrer</button>
       </form>
     </div>
   </div>
 
-  <!-- MODALE CHANGEMENT DE CODE OBLIGATOIRE (ADMIN 1RE CONNEXION) -->
-  <div id="admin-password-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-slate-900 border border-orange-500/40 rounded-3xl p-6 shadow-2xl space-y-4">
-      <div class="text-center space-y-1.5">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 text-xl">
-          🔒
-        </div>
-        <h3 class="text-lg font-extrabold text-white">Sécurité Administrateur</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          C'est ta première connexion en tant qu'Admin. Choisis un nouveau code personnel pour sécuriser ton compte.
-        </p>
-      </div>
-      <form id="admin-password-form" class="space-y-3">
-        <div>
-          <label for="admin-new-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Nouveau code</label>
-          <input id="admin-new-code" type="text" required minlength="4" autocomplete="off" placeholder="Min. 4 caractères" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-orange-500" />
-        </div>
-        <div>
-          <label for="admin-confirm-code" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Confirmer le code</label>
-          <input id="admin-confirm-code" type="text" required minlength="4" autocomplete="off" placeholder="Répète le nouveau code" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-orange-500" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm transition">
-          Enregistrer mon nouveau code
-        </button>
-      </form>
-    </div>
+  <div id="admin-password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="admin-password-form" class="w-full max-w-sm bg-slate-900 border border-orange-500/40 rounded-3xl p-6 space-y-3">
+      <h3 class="text-lg font-extrabold text-white">🔐 Nouveau code Admin</h3>
+      <p class="text-xs text-slate-400">Change ton code lors de ta première connexion.</p>
+      <input id="admin-new-code" type="text" required placeholder="Nouveau code (4+ car.)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white uppercase" />
+      <input id="admin-confirm-code" type="text" required placeholder="Confirmer le code" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white uppercase" />
+      <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 text-slate-950 font-bold text-sm">Valider</button>
+    </form>
   </div>
 
-  <script>
-    // --- CONSTANTES & DONNÉES DE DÉMO ---
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // --- CONFIGURATION FIREBASE (montigny-velo-nature) ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyAnx03OKjx5XOrYHPzU8tm1qzPFiko3yss",
+      authDomain: "montigny-velo-nature.firebaseapp.com",
+      projectId: "montigny-velo-nature",
+      storageBucket: "montigny-velo-nature.firebasestorage.app",
+      messagingSenderId: "484354393023",
+      appId: "1:484354393023:web:631accedaf2abeb98dd70a",
+      measurementId: "G-6S07PBH26H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const APP_DATA_ROOT = "mvn-club-velo";
+
+    const membersCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "members");
+    const eventsCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "events");
+    const extRandosCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "externalRandos");
+    const ideasCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "memberIdeas");
+    const volunteersCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "volunteers");
+    const alertDoc = () => doc(db, "artifacts", APP_DATA_ROOT, "public", "data", "config", "alertBanner");
+
+    // --- CONSTANTES & DONNÉES PAR DÉFAUT ---
     const GROUPS = ["Groupe 1", "Groupe 2", "Groupe 3", "Groupe 4", "Groupe 5", "Groupe 6"];
     const MEMBER_TYPES = { jeune_samedi: "Jeune (Samedi)", jeune_mercredi: "Jeune (Mercredi)", adulte: "Adulte" };
 
@@ -595,14 +546,12 @@
       { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0, mustChangePassword: false }
     ];
 
-    let allMembers = JSON.parse(localStorage.getItem("mvn_preview_members") || "null") || DEFAULT_MEMBERS;
-    if (!allMembers.some(m => m.id === "mbeylet")) allMembers.push(DEFAULT_MEMBERS[0]);
-    if (!allMembers.some(m => m.id === "rgerard")) allMembers.push(DEFAULT_MEMBERS[1]);
-    let allEvents = JSON.parse(localStorage.getItem("mvn_preview_events") || "null") || DEFAULT_EVENTS;
-    let allExtRandos = JSON.parse(localStorage.getItem("mvn_preview_ext") || "[]");
-    let allIdeas = JSON.parse(localStorage.getItem("mvn_preview_ideas") || "[]");
-    let allVolunteers = JSON.parse(localStorage.getItem("mvn_preview_volunteers") || "[]");
-    let alertBanner = JSON.parse(localStorage.getItem("mvn_preview_alert") || "null") || { active: false, type: "info", text: "" };
+    let allMembers = [];
+    let allEvents = [];
+    let allExtRandos = [];
+    let allIdeas = [];
+    let allVolunteers = [];
+    let alertBanner = { active: false, type: "info", text: "" };
     let savedAccounts = JSON.parse(localStorage.getItem("mvn_preview_saved_accounts") || "[]");
 
     let currentSession = null;
@@ -614,15 +563,10 @@
     let showAllAdulte = false;
     let showAllOther = false;
     let showAllHistory = false;
+    let listenersStarted = false;
 
-    function persist() {
+    function persistSavedAccounts() {
       try {
-        localStorage.setItem("mvn_preview_members", JSON.stringify(allMembers));
-        localStorage.setItem("mvn_preview_events", JSON.stringify(allEvents));
-        localStorage.setItem("mvn_preview_ext", JSON.stringify(allExtRandos));
-        localStorage.setItem("mvn_preview_ideas", JSON.stringify(allIdeas));
-        localStorage.setItem("mvn_preview_volunteers", JSON.stringify(allVolunteers));
-        localStorage.setItem("mvn_preview_alert", JSON.stringify(alertBanner));
         localStorage.setItem("mvn_preview_saved_accounts", JSON.stringify(savedAccounts));
       } catch (_) {}
     }
@@ -670,11 +614,86 @@
     }
 
     function getCurrentMember() {
-      return allMembers.find(m => m.id === currentSession?.memberId) || allMembers[0];
+      return allMembers.find(m => m.id === currentSession?.memberId) || allMembers[0] || DEFAULT_MEMBERS[1];
     }
 
     function getEcoleCapacity(coaches) {
       return Math.floor(coaches / 2) * 12;
+    }
+
+    // --- SEED & ÉCOUTE TEMPS RÉEL FIRESTORE ---
+    async function seedFirestoreIfNeeded() {
+      const membersSnap = await getDocs(membersCol());
+      if (membersSnap.empty) {
+        for (const m of DEFAULT_MEMBERS) {
+          const { id, ...data } = m;
+          await setDoc(doc(membersCol(), id), { ...data, createdAt: Date.now() });
+        }
+      } else {
+        const existingIds = new Set(membersSnap.docs.map(d => d.id));
+        for (const m of DEFAULT_MEMBERS) {
+          if (!existingIds.has(m.id)) {
+            const { id, ...data } = m;
+            await setDoc(doc(membersCol(), id), { ...data, createdAt: Date.now() });
+          }
+        }
+      }
+
+      const eventsSnap = await getDocs(eventsCol());
+      if (eventsSnap.empty) {
+        for (const ev of DEFAULT_EVENTS) {
+          const { id, ...data } = ev;
+          await setDoc(doc(eventsCol(), id), { ...data, createdAt: Date.now() });
+        }
+      }
+    }
+
+    function startFirestoreListeners() {
+      if (listenersStarted) return;
+      listenersStarted = true;
+
+      onSnapshot(membersCol(), (snap) => {
+        allMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.firstName || a.id).localeCompare(b.firstName || b.id));
+        if (currentSession) renderAll();
+      }, (err) => console.error("Firestore members:", err));
+
+      onSnapshot(eventsCol(), (snap) => {
+        allEvents = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        if (currentSession) renderAll();
+      }, (err) => console.error("Firestore events:", err));
+
+      onSnapshot(extRandosCol(), (snap) => {
+        allExtRandos = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        if (currentSession) renderHome();
+      }, (err) => console.error("Firestore extRandos:", err));
+
+      onSnapshot(ideasCol(), (snap) => {
+        allIdeas = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (currentSession) renderAdmin();
+      }, (err) => console.error("Firestore ideas:", err));
+
+      onSnapshot(volunteersCol(), (snap) => {
+        allVolunteers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        if (currentSession) { renderHome(); renderAdmin(); }
+      }, (err) => console.error("Firestore volunteers:", err));
+
+      onSnapshot(alertDoc(), (snap) => {
+        if (snap.exists()) {
+          alertBanner = { active: false, type: "info", text: "", ...snap.data() };
+          const activeEl = document.getElementById("admin-alert-active");
+          const typeEl = document.getElementById("admin-alert-type");
+          const textEl = document.getElementById("admin-alert-text");
+          if (activeEl) activeEl.checked = !!alertBanner.active;
+          if (typeEl) typeEl.value = alertBanner.type || "info";
+          if (textEl) textEl.value = alertBanner.text || "";
+          if (currentSession) renderHomeAlert();
+        }
+      }, (err) => console.error("Firestore alertBanner:", err));
     }
 
     // --- MÉTÉO ---
@@ -800,13 +819,11 @@
       document.getElementById("home-greeting").textContent = `Bonjour, ${m.firstName} !`;
       document.getElementById("home-group-badge").textContent = m.group || "Sans groupe";
 
-      // Recos de Thierry
       const extEl = document.getElementById("home-ext-randos-list");
       extEl.innerHTML = allExtRandos.length === 0
         ? `<div class="rounded-2xl bg-slate-950/30 border border-teal-300/20 p-3 text-center text-[11px] text-teal-100/90">Aucune rando pour le moment (0).</div>`
         : allExtRandos.map(r => `<div class="rounded-2xl bg-slate-950/35 border border-teal-300/25 p-2.5 text-xs"><p class="font-bold text-white">${r.title}</p><p class="text-[10px] text-teal-200">${formatDateFR(r.date)}</p></div>`).join("");
 
-      // Appel à bénévoles
       const volEl = document.getElementById("home-volunteers-list");
       if (allVolunteers.length === 0) {
         volEl.innerHTML = `<p class="text-xs text-slate-400">Aucun appel à bénévoles en cours.</p>`;
@@ -827,7 +844,6 @@
         }).join("");
       }
 
-      // Événements
       const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e));
       const shown = showAllHomeEvents ? upcoming : upcoming.slice(0, 2);
       document.getElementById("home-events-list").innerHTML = shown.map(ev => `
@@ -930,8 +946,8 @@
     // --- RENDU PROFIL ---
     function renderProfile() {
       const m = getCurrentMember();
-      document.getElementById("profile-avatar").textContent = m.firstName.charAt(0).toUpperCase();
-      document.getElementById("profile-name").textContent = `${m.firstName} ${m.lastName}`;
+      document.getElementById("profile-avatar").textContent = (m.firstName || "M").charAt(0).toUpperCase();
+      document.getElementById("profile-name").textContent = `${m.firstName || ""} ${m.lastName || ""}`.trim() || m.id;
       document.getElementById("profile-group").textContent = m.group || "Sans groupe";
       document.getElementById("profile-type").textContent = MEMBER_TYPES[m.memberType] || "Jeune (Samedi)";
       document.getElementById("profile-role").textContent = m.role === "admin" ? "Admin" : (m.isCoach ? "Encadrant" : "Membre");
@@ -941,7 +957,6 @@
       document.getElementById("profile-total-activities").textContent = `${myEvents.length}`;
       renderBadges();
 
-      // Historique
       const histEl = document.getElementById("profile-history-list");
       const histBtn = document.getElementById("profile-history-toggle-btn");
       if (myEvents.length === 0) {
@@ -977,7 +992,6 @@
         }
       }
 
-      // Mode famille
       const famEl = document.getElementById("family-accounts-list");
       const familyList = savedAccounts.length > 0
         ? allMembers.filter(acc => savedAccounts.includes(acc.id))
@@ -985,14 +999,101 @@
       famEl.innerHTML = familyList.map(acc => `
         <div class="inline-flex items-center gap-1 rounded-xl border ${acc.id === m.id ? "bg-orange-500 border-orange-400 text-slate-950" : "bg-slate-900 border-slate-700 text-slate-300"}">
           <button type="button" onclick="switchAccount('${acc.id}')" class="px-3 py-1.5 text-xs font-bold">
-            ${acc.firstName}
+            ${acc.firstName || acc.id}
           </button>
           ${acc.id !== m.id ? `<button type="button" onclick="removeFamilyAccount('${acc.id}')" class="pr-2 py-1.5 text-xs opacity-70 hover:opacity-100 hover:text-rose-400 font-bold" title="Retirer du mode famille">×</button>` : ""}
         </div>
       `).join("");
     }
 
-    // --- ACTIONS GLOBALES ---
+    // --- RENDU ADMIN ---
+    function renderAdmin() {
+      document.getElementById("admin-members-list").innerHTML = allMembers.map(m => `
+        <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-orange-400">(${m.totalKm || 0} km)</span></p>
+            <p class="text-[10px] text-slate-400">${m.id} • ${m.role === "admin" ? "Admin" : "Membre"}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select onchange="updateMemberType('${m.id}', this.value)" class="px-2 py-1 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-sky-300">
+              ${Object.entries(MEMBER_TYPES).map(([k, v]) => `<option value="${k}" ${m.memberType === k ? "selected" : ""}>${v}</option>`).join("")}
+            </select>
+            <select onchange="updateMemberGroup('${m.id}', this.value)" class="px-2 py-1 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-white">
+              <option value="">Sans groupe</option>
+              ${GROUPS.map(g => `<option value="${g}" ${m.group === g ? "selected" : ""}>${g}</option>`).join("")}
+            </select>
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-slate-300 cursor-pointer">
+              <input type="checkbox" ${m.isCoach ? "checked" : ""} onchange="updateMemberCoach('${m.id}', this.checked)" class="accent-sky-500" />
+              <span>Enc.</span>
+            </label>
+            <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
+              ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      const sel = document.getElementById("km-event-select");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Choisir une sortie --</option>` +
+        allEvents.map(ev => `<option value="${ev.id}">${formatDateFR(ev.date)} — ${ev.title}</option>`).join("");
+      if (prev && allEvents.some(e => e.id === prev)) sel.value = prev;
+
+      document.getElementById("admin-events-list").innerHTML = allEvents.map(ev => `
+        <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-white">${formatDateFR(ev.date)} — ${ev.title}</p>
+            <p class="text-[10px] text-slate-400">${ev.location || ""}</p>
+          </div>
+          <button type="button" onclick="deleteEvent('${ev.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
+        </div>
+      `).join("");
+
+      document.getElementById("admin-codes-list").innerHTML = allMembers.map(m => `
+        <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-slate-400">(${m.id})</span></p>
+            <p class="text-[10px] text-orange-400 font-mono">Code : ${m.code || "—"} ${m.mustChangePassword ? "• 1re co requise" : ""}</p>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-300">${m.role === "admin" ? "Admin" : "Membre"}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("admin-ideas-list").innerHTML = allIdeas.length === 0
+        ? `<p class="text-xs text-slate-400">Aucune idée pour le moment.</p>`
+        : allIdeas.map(i => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3"><p class="text-[10px] font-bold text-orange-400">${i.author}</p><p class="text-xs text-white mt-0.5">${i.text}</p></div>`).join("");
+
+      document.getElementById("admin-volunteers-list").innerHTML = allVolunteers.map(v => `
+        <div class="rounded-2xl bg-slate-800/80 border border-amber-500/30 p-3 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-white">${formatDateFR(v.date)} — ${v.title}</p>
+            <p class="text-[10px] text-amber-300">${(v.volunteers || []).length} inscrit(s)</p>
+          </div>
+          <button type="button" onclick="deleteVolunteer('${v.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
+        </div>
+      `).join("");
+    }
+
+    // --- ACTIONS FIRESTORE ---
+    window.toggleRide = async function(eventId) {
+      const ev = allEvents.find(e => e.id === eventId);
+      const m = getCurrentMember();
+      if (!ev || !m) return;
+      if (isSaturdayClosed(ev)) return showToast("Inscriptions clôturées (samedi 15h).", "error");
+      const participants = [...(ev.participants || [])];
+      const idx = participants.findIndex(p => p.memberId === m.id);
+      if (idx < 0 && (ev.category === "ecole_samedi" || ev.category === "ecole_mercredi") && !m.isCoach) {
+        const coaches = participants.filter(p => p.isCoach).length;
+        const youths = participants.length - coaches;
+        if (coaches < 2) return showToast("Il faut au moins 2 encadrants.", "error");
+        if (youths >= getEcoleCapacity(coaches)) return showToast("Séance complète.", "error");
+      }
+      if (idx >= 0) participants.splice(idx, 1);
+      else participants.push({ memberId: m.id, name: m.firstName, isCoach: !!m.isCoach, coachGroup: "" });
+      await updateDoc(doc(eventsCol(), eventId), { participants });
+      showToast(idx >= 0 ? "Désinscription enregistrée." : "Inscription confirmée !");
+    };
+
     window.switchAccount = function(id) {
       const m = allMembers.find(item => item.id === id);
       if (!m) return;
@@ -1005,91 +1106,79 @@
       if (currentSession && currentSession.memberId === id) {
         return showToast("Impossible de retirer le compte actuellement connecté.", "error");
       }
-      if (savedAccounts.length === 0) {
-        savedAccounts = allMembers.map(item => item.id);
-      }
+      if (savedAccounts.length === 0) savedAccounts = allMembers.map(item => item.id);
       savedAccounts = savedAccounts.filter(accId => accId !== id);
-      persist();
+      persistSavedAccounts();
       renderProfile();
       showToast("Compte retiré du Mode Famille.", "info");
     };
 
-    window.updateCoachGroup = function(eventId, grp) {
+    window.updateCoachGroup = async function(eventId, grp) {
       const ev = allEvents.find(e => e.id === eventId);
-      const entry = ev?.participants?.find(p => p.memberId === currentSession.memberId);
-      if (!entry) return;
-      entry.coachGroup = grp;
-      persist();
+      if (!ev) return;
+      const participants = (ev.participants || []).map(p => p.memberId === currentSession.memberId ? { ...p, coachGroup: grp } : p);
+      await updateDoc(doc(eventsCol(), eventId), { participants });
       showToast(grp ? `Groupe enregistré : ${grp}` : "Groupe retiré.");
     };
 
-    window.toggleVolunteer = function(id) {
+    window.toggleVolunteer = async function(id) {
       const v = allVolunteers.find(item => item.id === id);
       if (!v) return;
-      v.volunteers = v.volunteers || [];
-      const idx = v.volunteers.indexOf(currentSession.memberId);
-      if (idx >= 0) v.volunteers.splice(idx, 1);
-      else v.volunteers.push(currentSession.memberId);
-      persist(); renderHome(); renderAdmin();
+      const list = [...(v.volunteers || [])];
+      const idx = list.indexOf(currentSession.memberId);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(currentSession.memberId);
+      await updateDoc(doc(volunteersCol(), id), { volunteers: list });
     };
 
-    window.deleteVolunteer = function(id) {
-      allVolunteers = allVolunteers.filter(v => v.id !== id);
-      persist(); renderHome(); renderAdmin();
+    window.deleteVolunteer = async function(id) {
+      await deleteDoc(doc(volunteersCol(), id));
+      showToast("Appel supprimé.", "info");
     };
 
-    window.updateMemberType = function(id, type) {
-      const m = allMembers.find(item => item.id === id);
-      if (m) { m.memberType = type; persist(); renderAll(); showToast("Catégorie mise à jour."); }
+    window.updateMemberType = async function(id, type) {
+      await updateDoc(doc(membersCol(), id), { memberType: type });
+      showToast("Catégorie mise à jour.");
     };
 
-    window.updateMemberGroup = function(id, grp) {
+    window.updateMemberGroup = async function(id, grp) {
       const m = allMembers.find(item => item.id === id);
       if (!m) return;
-      m.group = grp;
-      if (grp) {
-        let added = 0;
-        allEvents.forEach(ev => {
-          const groupKm = ev.kmByGroup?.[grp];
-          if (!groupKm) return;
-          ev.kmByMember = ev.kmByMember || {};
-          if (ev.kmByMember[m.id] === undefined) {
-            ev.kmByMember[m.id] = groupKm;
-            m.totalKm = Math.round(((m.totalKm || 0) + groupKm) * 10) / 10;
-            added += groupKm;
-          }
-        });
-        persist();
-        renderAll();
-        showToast(added > 0 ? `Groupe mis à jour (+${added} km récupérés) !` : "Groupe mis à jour.");
-      } else {
-        persist();
-        renderAll();
-        showToast("Groupe mis à jour.");
+      let added = 0;
+      for (const ev of allEvents) {
+        const groupKm = ev.kmByGroup?.[grp];
+        if (!groupKm) continue;
+        const kmByMember = { ...(ev.kmByMember || {}) };
+        if (kmByMember[m.id] === undefined) {
+          kmByMember[m.id] = groupKm;
+          await updateDoc(doc(eventsCol(), ev.id), { kmByMember });
+          added += groupKm;
+        }
       }
+      const nextTotal = Math.round(((m.totalKm || 0) + added) * 10) / 10;
+      await updateDoc(doc(membersCol(), id), { group: grp, totalKm: nextTotal });
+      showToast(added > 0 ? `Groupe mis à jour (+${added} km récupérés) !` : "Groupe mis à jour.");
     };
 
-    window.updateMemberCoach = function(id, checked) {
-      const m = allMembers.find(item => item.id === id);
-      if (m) { m.isCoach = !!checked; persist(); renderAll(); }
+    window.updateMemberCoach = async function(id, checked) {
+      await updateDoc(doc(membersCol(), id), { isCoach: !!checked });
     };
 
-    window.toggleMemberAdmin = function(id) {
+    window.toggleMemberAdmin = async function(id) {
       const m = allMembers.find(item => item.id === id);
       if (!m) return;
       if (m.role === "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
         return showToast("Il doit rester au moins un administrateur.", "error");
       }
-      m.role = m.role === "admin" ? "member" : "admin";
-      if (currentSession && currentSession.memberId === m.id) currentSession.role = m.role;
-      persist();
-      renderAll();
-      showToast(m.role === "admin" ? `${m.firstName} est maintenant Admin !` : `Droits Admin retirés pour ${m.firstName}.`);
+      const nextRole = m.role === "admin" ? "member" : "admin";
+      await updateDoc(doc(membersCol(), id), { role: nextRole, mustChangePassword: nextRole === "admin" ? true : false });
+      if (currentSession && currentSession.memberId === id) currentSession.role = nextRole;
+      showToast(nextRole === "admin" ? `${m.firstName} est maintenant Admin !` : `Droits Admin retirés pour ${m.firstName}.`);
     };
 
-    window.deleteEvent = function(id) {
-      allEvents = allEvents.filter(e => e.id !== id);
-      persist(); renderAll();
+    window.deleteEvent = async function(id) {
+      await deleteDoc(doc(eventsCol(), id));
+      showToast("Sortie supprimée.", "info");
     };
 
     window.openGpxModal = function(eventId) {
@@ -1106,11 +1195,13 @@
       document.getElementById("gpx-modal").classList.remove("hidden");
     };
 
-    window.removeGpx = function(idx) {
+    window.removeGpx = async function(idx) {
       const ev = allEvents.find(e => e.id === activeGpxEventId);
       if (!ev) return;
-      ev.gpxFiles.splice(idx, 1);
-      persist(); openGpxModal(activeGpxEventId); renderRides();
+      const gpxFiles = [...(ev.gpxFiles || [])];
+      gpxFiles.splice(idx, 1);
+      await updateDoc(doc(eventsCol(), activeGpxEventId), { gpxFiles });
+      openGpxModal(activeGpxEventId);
     };
 
     window.openDayInfoModal = function(eventId) {
@@ -1139,7 +1230,7 @@
       const isAdmin = m.role === "admin";
       if (m.id && !savedAccounts.includes(m.id)) {
         savedAccounts.push(m.id);
-        persist();
+        persistSavedAccounts();
       }
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
@@ -1158,8 +1249,7 @@
     }
 
     // --- INIT ÉVÉNEMENTS ---
-    function init() {
-      // Inputs km
+    async function init() {
       document.getElementById("km-groups-inputs").innerHTML = GROUPS.map(g => `
         <div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3">
           <label class="block text-[11px] font-bold text-orange-400 mb-1">${g}</label>
@@ -1183,35 +1273,39 @@
       document.getElementById("close-gpx-modal").addEventListener("click", () => document.getElementById("gpx-modal").classList.add("hidden"));
       document.getElementById("close-dayinfo-modal").addEventListener("click", () => document.getElementById("dayinfo-modal").classList.add("hidden"));
 
-      document.getElementById("gpx-add-form").addEventListener("submit", (e) => {
+      document.getElementById("gpx-add-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const ev = allEvents.find(item => item.id === activeGpxEventId);
         if (!ev) return;
-        ev.gpxFiles = ev.gpxFiles || [];
-        ev.gpxFiles.push({ name: document.getElementById("gpx-name-input").value.trim(), url: document.getElementById("gpx-url-input").value.trim() });
-        e.target.reset(); persist(); openGpxModal(activeGpxEventId); renderRides();
+        const gpxFiles = [...(ev.gpxFiles || []), { name: document.getElementById("gpx-name-input").value.trim(), url: document.getElementById("gpx-url-input").value.trim() }];
+        await updateDoc(doc(eventsCol(), activeGpxEventId), { gpxFiles });
+        e.target.reset();
+        openGpxModal(activeGpxEventId);
       });
 
-      document.getElementById("dayinfo-form").addEventListener("submit", (e) => {
+      document.getElementById("dayinfo-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const ev = allEvents.find(item => item.id === activeDayInfoEventId);
-        if (!ev) return;
-        ev.dayInfoImage = document.getElementById("dayinfo-img-input").value.trim();
-        ev.dayInfoText = document.getElementById("dayinfo-text-input").value.trim();
-        persist(); openDayInfoModal(activeDayInfoEventId); renderRides(); showToast("Info du jour enregistrée !");
+        await updateDoc(doc(eventsCol(), activeDayInfoEventId), {
+          dayInfoImage: document.getElementById("dayinfo-img-input").value.trim(),
+          dayInfoText: document.getElementById("dayinfo-text-input").value.trim()
+        });
+        openDayInfoModal(activeDayInfoEventId);
+        showToast("Info du jour enregistrée !");
       });
 
-      document.getElementById("admin-alert-form").addEventListener("submit", (e) => {
+      document.getElementById("admin-alert-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         alertBanner = {
           active: document.getElementById("admin-alert-active").checked,
           type: document.getElementById("admin-alert-type").value,
           text: document.getElementById("admin-alert-text").value.trim()
         };
-        persist(); renderHomeAlert(); showToast(alertBanner.active ? "Bannière activée !" : "Bannière masquée.");
+        await setDoc(alertDoc(), alertBanner);
+        renderHomeAlert();
+        showToast(alertBanner.active ? "Bannière activée !" : "Bannière masquée.");
       });
 
-      document.getElementById("km-distribute-btn").addEventListener("click", () => {
+      document.getElementById("km-distribute-btn").addEventListener("click", async () => {
         const eventId = document.getElementById("km-event-select").value;
         const applyAll = document.getElementById("km-apply-all-toggle").checked;
         const ev = allEvents.find(item => item.id === eventId);
@@ -1222,92 +1316,99 @@
           if (val > 0) kmByGroup[inp.dataset.kmGroup] = val;
         });
         if (Object.keys(kmByGroup).length === 0) return showToast("Saisis au moins une distance.", "error");
-        ev.kmByGroup = { ...(ev.kmByGroup || {}), ...kmByGroup };
-        ev.kmByMember = ev.kmByMember || {};
+        const mergedGroupKm = { ...(ev.kmByGroup || {}), ...kmByGroup };
+        const kmByMember = { ...(ev.kmByMember || {}) };
         const pIds = new Set((ev.participants || []).map(p => p.memberId));
         let count = 0;
-        allMembers.forEach(m => {
-          if (!m.group || !(m.group in kmByGroup)) return;
-          if (!applyAll && !pIds.has(m.id)) return;
-          const prev = ev.kmByMember[m.id] || 0;
-          m.totalKm = Math.max(0, Math.round(((m.totalKm || 0) - prev + kmByGroup[m.group]) * 10) / 10);
-          ev.kmByMember[m.id] = kmByGroup[m.group];
+        for (const m of allMembers) {
+          if (!m.group || !(m.group in kmByGroup)) continue;
+          if (!applyAll && !pIds.has(m.id)) continue;
+          const prev = kmByMember[m.id] || 0;
+          const nextTotal = Math.max(0, Math.round(((m.totalKm || 0) - prev + kmByGroup[m.group]) * 10) / 10);
+          kmByMember[m.id] = kmByGroup[m.group];
+          await updateDoc(doc(membersCol(), m.id), { totalKm: nextTotal });
           count++;
-        });
-        persist(); renderAll();
+        }
+        await updateDoc(doc(eventsCol(), eventId), { kmByGroup: mergedGroupKm, kmByMember });
         showToast(count > 0 ? `Km mis à jour pour ${count} membre(s) !` : "Aucun membre concerné.");
       });
 
-      document.getElementById("admin-event-form").addEventListener("submit", (e) => {
+      document.getElementById("admin-event-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const cat = document.getElementById("event-category").value;
         const payload = {
-          id: "ev-" + Date.now(),
           title: document.getElementById("event-title").value.trim(),
           date: document.getElementById("event-date").value,
-          location: document.getElementById("event-location").value.trim()
+          location: document.getElementById("event-location").value.trim(),
+          createdAt: Date.now()
         };
-        if (cat === "ext") allExtRandos.push(payload);
-        else allEvents.push({ ...payload, category: cat, participants: [], gpxFiles: [] });
-        allEvents.sort((a, b) => a.date.localeCompare(b.date));
-        e.target.reset(); persist(); renderAll(); showToast("Sortie ajoutée !");
+        if (cat === "ext") {
+          await setDoc(doc(extRandosCol(), "ext-" + Date.now()), payload);
+        } else {
+          await setDoc(doc(eventsCol(), "ev-" + Date.now()), { ...payload, category: cat, participants: [], gpxFiles: [] });
+        }
+        e.target.reset();
+        showToast("Sortie ajoutée !");
       });
 
-      document.getElementById("admin-code-form").addEventListener("submit", (e) => {
+      document.getElementById("admin-code-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const fn = document.getElementById("code-firstname").value.trim();
         const ln = document.getElementById("code-lastname").value.trim();
         const id = (fn.charAt(0) + ln).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
         const role = document.getElementById("code-role").value || "member";
-        allMembers.push({
-          id, firstName: fn, lastName: ln,
+        await setDoc(doc(membersCol(), id), {
+          firstName: fn,
+          lastName: ln,
           code: document.getElementById("code-value").value.trim().toUpperCase(),
-          role: role,
+          role,
           isCoach: document.getElementById("code-is-coach").checked,
           memberType: document.getElementById("code-member-type").value,
-          group: "", totalKm: 0,
-          mustChangePassword: role === "admin"
+          group: "",
+          totalKm: 0,
+          mustChangePassword: role === "admin",
+          createdAt: Date.now()
         });
-        e.target.reset(); persist(); renderAdmin(); showToast(`Compte créé (${id}) !`);
+        e.target.reset();
+        showToast(`Compte créé (${id}) !`);
       });
 
-      document.getElementById("admin-password-form").addEventListener("submit", (e) => {
+      document.getElementById("admin-password-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const newCode = document.getElementById("admin-new-code").value.trim().toUpperCase();
         const confirmCode = document.getElementById("admin-confirm-code").value.trim().toUpperCase();
-        if (newCode.length < 4) {
-          return showToast("Le code doit contenir au moins 4 caractères.", "error");
-        }
-        if (newCode !== confirmCode) {
-          return showToast("Les deux codes ne correspondent pas.", "error");
-        }
+        if (newCode.length < 4) return showToast("Le code doit contenir au moins 4 caractères.", "error");
+        if (newCode !== confirmCode) return showToast("Les deux codes ne correspondent pas.", "error");
         const m = getCurrentMember();
         if (!m) return;
-        m.code = newCode;
-        m.mustChangePassword = false;
-        persist();
-        renderAdmin();
+        await updateDoc(doc(membersCol(), m.id), { code: newCode, mustChangePassword: false });
         document.getElementById("admin-password-modal").classList.add("hidden");
         showToast("Ton nouveau code Admin est enregistré !");
       });
 
-      document.getElementById("admin-volunteer-form").addEventListener("submit", (e) => {
+      document.getElementById("admin-volunteer-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        allVolunteers.push({
-          id: "vol-" + Date.now(),
+        await setDoc(doc(volunteersCol(), "vol-" + Date.now()), {
           title: document.getElementById("vol-title").value.trim(),
           date: document.getElementById("vol-date").value,
           desc: document.getElementById("vol-desc").value.trim(),
-          volunteers: []
+          volunteers: [],
+          createdAt: Date.now()
         });
-        e.target.reset(); persist(); renderHome(); renderAdmin(); showToast("Appel à bénévoles publié !");
+        e.target.reset();
+        showToast("Appel à bénévoles publié !");
       });
 
-      document.getElementById("profile-idea-form").addEventListener("submit", (e) => {
+      document.getElementById("profile-idea-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const inp = document.getElementById("profile-idea-input");
-        allIdeas.unshift({ author: getCurrentMember().firstName, text: inp.value.trim() });
-        inp.value = ""; persist(); renderAdmin(); showToast("Idée envoyée aux admins !");
+        await setDoc(doc(ideasCol(), "idea-" + Date.now()), {
+          author: getCurrentMember().firstName,
+          text: inp.value.trim(),
+          createdAt: Date.now()
+        });
+        inp.value = "";
+        showToast("Idée envoyée aux admins !");
       });
 
       document.getElementById("logout-btn").addEventListener("click", () => {
@@ -1324,27 +1425,20 @@
       });
       document.getElementById("family-add-btn").addEventListener("click", () => document.getElementById("logout-btn").click());
 
-      document.getElementById("login-form").addEventListener("submit", (e) => {
+      document.getElementById("login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const u = document.getElementById("login-username").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
         const c = document.getElementById("login-code").value.trim().toUpperCase();
-        const m = allMembers.find(item => item.id === u && (item.code || "").toUpperCase() === c);
-        if (!m) return showToast("Identifiant ou code incorrect.", "error");
+        const snap = await getDoc(doc(membersCol(), u));
+        const m = snap.exists() ? { id: snap.id, ...snap.data() } : allMembers.find(item => item.id === u);
+        if (!m || (m.code || "").toUpperCase() !== c) return showToast("Identifiant ou code incorrect.", "error");
         currentSession = { memberId: m.id, firstName: m.firstName, role: m.role };
         enterApp();
       });
 
       document.getElementById("reset-cache-btn")?.addEventListener("click", () => {
-        [
-          "mvn_preview_members",
-          "mvn_preview_events",
-          "mvn_preview_ext",
-          "mvn_preview_ideas",
-          "mvn_preview_volunteers",
-          "mvn_preview_alert",
-          "mvn_preview_saved_accounts"
-        ].forEach(k => localStorage.removeItem(k));
-        showToast("Cache vidé ! Rechargement...", "info");
+        localStorage.removeItem("mvn_preview_saved_accounts");
+        showToast("Cache local vidé ! Rechargement...", "info");
         setTimeout(() => location.reload(), 400);
       });
 
@@ -1352,6 +1446,15 @@
       document.getElementById("login-screen").classList.remove("hidden");
       document.getElementById("quick-login-box").classList.add("hidden");
       document.getElementById("login-form").classList.remove("hidden");
+
+      try {
+        await signInAnonymously(auth);
+        await seedFirestoreIfNeeded();
+        startFirestoreListeners();
+      } catch (err) {
+        console.error("Erreur Firebase:", err);
+        showToast("Connexion Firebase impossible (vérifie Auth anonyme & Firestore).", "error");
+      }
     }
 
     init();

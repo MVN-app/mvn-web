@@ -165,13 +165,13 @@
         <div id="section-ecole-samedi" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-orange-400">🚴 École vélo — Samedi</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3">Date</th>
-                  <th class="py-3 px-3">Sortie</th>
-                  <th class="py-3 px-3">Inscrits</th>
-                  <th class="py-3 px-3 text-right">Action</th>
+                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 min-w-[220px]">Sortie</th>
+                  <th class="py-3 px-3 w-32">Inscrits</th>
+                  <th class="py-3 px-3 w-28 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-samedi-body" class="divide-y divide-slate-700/60"></tbody>
@@ -183,13 +183,13 @@
         <div id="section-ecole-mercredi" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-sky-400">🚲 École vélo — Mercredi</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3">Date</th>
-                  <th class="py-3 px-3">Sortie</th>
-                  <th class="py-3 px-3">Inscrits</th>
-                  <th class="py-3 px-3 text-right">Action</th>
+                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 min-w-[220px]">Sortie</th>
+                  <th class="py-3 px-3 w-32">Inscrits</th>
+                  <th class="py-3 px-3 w-28 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-mercredi-body" class="divide-y divide-slate-700/60"></tbody>
@@ -201,13 +201,13 @@
         <div id="section-adulte" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-emerald-400">🚵 Sorties Adultes</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3">Date</th>
-                  <th class="py-3 px-3">Sortie</th>
-                  <th class="py-3 px-3">Inscrits</th>
-                  <th class="py-3 px-3 text-right">Action</th>
+                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 min-w-[220px]">Sortie</th>
+                  <th class="py-3 px-3 w-32">Inscrits</th>
+                  <th class="py-3 px-3 w-28 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-adulte-body" class="divide-y divide-slate-700/60"></tbody>
@@ -219,13 +219,13 @@
         <div id="section-other" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-amber-400">📅 Autres sorties &amp; événements</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3">Date</th>
-                  <th class="py-3 px-3">Sortie</th>
-                  <th class="py-3 px-3">Inscrits</th>
-                  <th class="py-3 px-3 text-right">Action</th>
+                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 min-w-[220px]">Sortie</th>
+                  <th class="py-3 px-3 w-32">Inscrits</th>
+                  <th class="py-3 px-3 w-28 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-other-body" class="divide-y divide-slate-700/60"></tbody>
@@ -322,7 +322,7 @@
         </div>
 
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-          <button data-admin-tab="groups" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-orange-500 text-slate-950 border-orange-400">Groupes</button>
+          <button data-admin-tab="groups" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-orange-500 text-slate-950 border-orange-400">Membres</button>
           <button data-admin-tab="km" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Saisie km</button>
           <button data-admin-tab="events" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Sorties</button>
           <button data-admin-tab="codes" type="button" class="admin-tab-btn py-2 px-2 rounded-xl text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700">Codes</button>
@@ -466,6 +466,89 @@
   </div>
 
   <!-- MODALES -->
+  <div id="member-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="member-edit-form" class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-slate-900 border border-orange-500/40 rounded-3xl p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">✏️ Modifier le membre</h3>
+          <p id="member-edit-subtitle" class="text-xs text-slate-400"></p>
+        </div>
+        <button id="close-member-edit-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Prénom</label>
+          <input id="edit-member-firstname" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Nom</label>
+          <input id="edit-member-lastname" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Code d'accès</label>
+          <input id="edit-member-code" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white uppercase" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Rôle</label>
+          <select id="edit-member-role" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+            <option value="member">Membre</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Catégorie</label>
+          <select id="edit-member-type" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+            <option value="jeune_samedi">Jeune (Samedi)</option>
+            <option value="jeune_mercredi">Jeune (Mercredi)</option>
+            <option value="adulte">Adulte</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Groupe</label>
+          <select id="edit-member-group" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+            <option value="">Sans groupe</option>
+            <option value="Groupe 1">Groupe 1</option>
+            <option value="Groupe 2">Groupe 2</option>
+            <option value="Groupe 3">Groupe 3</option>
+            <option value="Groupe 4">Groupe 4</option>
+            <option value="Groupe 5">Groupe 5</option>
+            <option value="Groupe 6">Groupe 6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-orange-400 mb-1">Total km (manuel)</label>
+          <input id="edit-member-km" type="number" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Sorties bonus (+/-)</label>
+          <input id="edit-member-bonus-activities" type="number" step="1" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
+        </div>
+      </div>
+
+      <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+        <input id="edit-member-coach" type="checkbox" class="w-4 h-4 accent-sky-500 rounded" />
+        <span>Encadrant</span>
+      </label>
+
+      <div class="pt-2 border-t border-slate-800 space-y-2">
+        <p class="text-[10px] font-bold uppercase text-amber-400">Badges débloqués manuellement</p>
+        <div id="edit-member-badges" class="grid grid-cols-2 gap-1.5"></div>
+      </div>
+
+      <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm">Enregistrer le profil</button>
+    </form>
+  </div>
+
   <div id="badges-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md max-h-[85vh] overflow-y-auto bg-slate-900 border border-amber-500/30 rounded-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -563,8 +646,21 @@
 
     const GROUPS = ["Groupe 1", "Groupe 2", "Groupe 3", "Groupe 4", "Groupe 5", "Groupe 6"];
     const MEMBER_TYPES = { jeune_samedi: "Jeune (Samedi)", jeune_mercredi: "Jeune (Mercredi)", adulte: "Adulte" };
+    const BADGE_DEFS = [
+      { key: "first_ride", label: "1re sortie", icon: "🚴", target: 1, color: "from-emerald-400 to-teal-600" },
+      { key: "ecole_5", label: "5 École vélo", icon: "5", target: 5, color: "from-orange-400 to-amber-600" },
+      { key: "ecole_10", label: "10 École vélo", icon: "10", target: 10, color: "from-orange-500 to-red-600" },
+      { key: "ecole_20", label: "20 École vélo", icon: "20", target: 20, color: "from-sky-400 to-blue-600" },
+      { key: "ecole_40", label: "40 École vélo", icon: "40", target: 40, color: "from-violet-400 to-purple-600" },
+      { key: "km_100", label: "100 km", icon: "100", target: 100, color: "from-amber-400 to-yellow-600" },
+      { key: "km_250", label: "250 km", icon: "250", target: 250, color: "from-orange-500 to-pink-600" },
+      { key: "km_500", label: "500 km", icon: "500", target: 500, color: "from-rose-500 to-red-700" },
+      { key: "noel", label: "Sortie Noël", icon: "🎄", target: 1, color: "from-emerald-500 to-green-700" },
+      { key: "nocturne", label: "Nocturne", icon: "🌙", target: 1, color: "from-indigo-400 to-slate-700" },
+      { key: "montignienne", label: "Montignienne", icon: "🏁", target: 1, color: "from-amber-400 to-orange-600" }
+    ];
 
-      const DEFAULT_EVENTS = [
+    const DEFAULT_EVENTS = [
       { id: "ev-2026-12-29-jeux", date: "2026-12-29", title: "Soirée jeux & repas", location: "ZAC d'Augny, 19h", category: "other", participants: [], gpxFiles: [] },
       { id: "ev-2027-01-03-nouvelan", date: "2027-01-03", title: "Randonnée du nouvel an & tirage des rois", location: "Local MVN, 14h", category: "other", participants: [], gpxFiles: [] },
       { id: "ev-2027-01-09-ecole", date: "2027-01-09", title: "École de vélo (Jeunes confirmés)", location: "Local MVN, de 14h à 16h", category: "ecole_samedi", participants: [], gpxFiles: [] },
@@ -583,8 +679,8 @@
     ];
 
     const DEFAULT_MEMBERS = [
-      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0, mustChangePassword: true },
-      { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0, mustChangePassword: false }
+      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: true },
+      { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: false }
     ];
 
     let allMembers = [];
@@ -596,6 +692,7 @@
     let savedAccounts = JSON.parse(localStorage.getItem("mvn_preview_saved_accounts") || "[]");
 
     let currentSession = null;
+    let editingMemberId = null;
     let activeGpxEventId = null;
     let activeDayInfoEventId = null;
     let showAllHomeEvents = false;
@@ -882,27 +979,41 @@
       }
     }
 
+    function getMemberActivitiesCount(member) {
+      const base = allEvents.filter(ev => (ev.participants || []).some(p => p.memberId === member.id)).length;
+      const bonus = parseInt(member.bonusActivities || 0, 10) || 0;
+      return Math.max(0, base + bonus);
+    }
+
     function computeBadges(member) {
       const doneEvents = allEvents.filter(ev =>
         (ev.participants || []).some(p => p.memberId === member.id) && isEventHiddenAfter18h(ev)
       );
       const ecoleDone = doneEvents.filter(ev => ev.category === "ecole_samedi" || ev.category === "ecole_mercredi").length;
       const km = member.totalKm || 0;
+      const manual = new Set(member.manualBadges || []);
       const hasTitle = (kw) => doneEvents.some(e => (e.title || "").toLowerCase().includes(kw));
 
-      return [
-        { label: "1re sortie", icon: "🚴", value: doneEvents.length, target: 1, color: "from-emerald-400 to-teal-600" },
-        { label: "5 École vélo", icon: "5", value: ecoleDone, target: 5, color: "from-orange-400 to-amber-600" },
-        { label: "10 École vélo", icon: "10", value: ecoleDone, target: 10, color: "from-orange-500 to-red-600" },
-        { label: "20 École vélo", icon: "20", value: ecoleDone, target: 20, color: "from-sky-400 to-blue-600" },
-        { label: "40 École vélo", icon: "40", value: ecoleDone, target: 40, color: "from-violet-400 to-purple-600" },
-        { label: "100 km", icon: "100", value: km, target: 100, color: "from-amber-400 to-yellow-600" },
-        { label: "250 km", icon: "250", value: km, target: 250, color: "from-orange-500 to-pink-600" },
-        { label: "500 km", icon: "500", value: km, target: 500, color: "from-rose-500 to-red-700" },
-        { label: "Sortie Noël", icon: "🎄", value: hasTitle("noël") ? 1 : 0, target: 1, color: "from-emerald-500 to-green-700" },
-        { label: "Nocturne", icon: "🌙", value: hasTitle("nocturne") ? 1 : 0, target: 1, color: "from-indigo-400 to-slate-700" },
-        { label: "Montignienne", icon: "🏁", value: hasTitle("montignienne") ? 1 : 0, target: 1, color: "from-amber-400 to-orange-600" }
-      ];
+      const metrics = {
+        first_ride: doneEvents.length,
+        ecole_5: ecoleDone,
+        ecole_10: ecoleDone,
+        ecole_20: ecoleDone,
+        ecole_40: ecoleDone,
+        km_100: km,
+        km_250: km,
+        km_500: km,
+        noel: hasTitle("noël") ? 1 : 0,
+        nocturne: hasTitle("nocturne") ? 1 : 0,
+        montignienne: hasTitle("montignienne") ? 1 : 0
+      };
+
+      return BADGE_DEFS.map(def => {
+        const forced = manual.has(def.key);
+        const rawValue = metrics[def.key] || 0;
+        const value = forced ? Math.max(rawValue, def.target) : rawValue;
+        return { ...def, value, forced };
+      });
     }
 
     function renderBadges() {
@@ -1027,36 +1138,65 @@
 
       const gpxCount = (ev.gpxFiles || []).length;
       const gpxBtn = ev.category !== "other" && (gpxCount > 0 || isAdmin)
-        ? `<button type="button" onclick="openGpxModal('${ev.id}')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">🗺️ ${gpxCount > 0 ? `GPX (${gpxCount})` : "+ GPX"}</button>`
+        ? `<button type="button" onclick="openGpxModal('${ev.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 whitespace-nowrap">🗺️ ${gpxCount > 0 ? `GPX (${gpxCount})` : "+ GPX"}</button>`
         : "";
       const hasInfo = !!(ev.dayInfoText || ev.dayInfoImage);
       const infoBtn = isEcole && (hasInfo || isAdmin)
-        ? `<button type="button" onclick="openDayInfoModal('${ev.id}')" class="mt-1 ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300">📸 ${hasInfo ? "Info / photo" : "+ Photo"}</button>`
+        ? `<button type="button" onclick="openDayInfoModal('${ev.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300 whitespace-nowrap">📸 ${hasInfo ? "Info" : "+ Photo"}</button>`
         : "";
 
       const countHtml = isEcole
-        ? `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span><div class="text-[10px] ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>`
-        : `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span>`;
+        ? `<div class="font-bold text-slate-200 whitespace-nowrap">${participants.length} inscrit(s)</div><div class="text-[10px] whitespace-nowrap ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>`
+        : `<div class="font-bold text-slate-200 whitespace-nowrap">${participants.length} inscrit(s)</div>`;
 
       const actionHtml = closed
-        ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">Clôturé (15h)</span>`
+        ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold whitespace-nowrap">Clôturé</span>`
         : blocked
-          ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">${blockedText}</span>`
-          : `<button type="button" onclick="toggleRide('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${myEntry ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${myEntry ? "Retirer" : "M'inscrire"}</button>`;
+          ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold whitespace-nowrap">${blockedText}</span>`
+          : `<button type="button" onclick="toggleRide('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap ${myEntry ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${myEntry ? "Retirer" : "M'inscrire"}</button>`;
 
       return `
         <tr>
-          <td class="py-3 px-3 whitespace-nowrap font-bold text-orange-400">${formatDateFR(ev.date)}</td>
-          <td class="py-3 px-3">
-            <div class="font-bold text-white">${ev.title}</div>
-            <div class="text-[10px] text-slate-400">${ev.location || ""}</div>
-            <div>${gpxBtn}${infoBtn}</div>
+          <td class="py-3 px-3 whitespace-nowrap font-bold text-orange-400 align-top">${formatDateFR(ev.date)}</td>
+          <td class="py-3 px-3 align-top">
+            <div class="font-bold text-white leading-snug">${ev.title}</div>
+            <div class="flex flex-wrap items-center gap-2 mt-1">
+              ${ev.location ? `<span class="text-[10px] text-slate-400">${ev.location}</span>` : ""}
+              ${gpxBtn}${infoBtn}
+            </div>
           </td>
-          <td class="py-3 px-3 whitespace-nowrap">${countHtml}</td>
-          <td class="py-3 px-3 text-right whitespace-nowrap">${actionHtml}</td>
+          <td class="py-3 px-3 whitespace-nowrap align-top">${countHtml}</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap align-top">${actionHtml}</td>
         </tr>
       `;
     }
+
+    // --- ÉDITION COMPLÈTE MEMBRE (ADMIN) ---
+    window.openMemberEditModal = function(memberId) {
+      const m = allMembers.find(item => item.id === memberId);
+      if (!m) return;
+      editingMemberId = memberId;
+      document.getElementById("member-edit-subtitle").textContent = `Identifiant : ${m.id}`;
+      document.getElementById("edit-member-firstname").value = m.firstName || "";
+      document.getElementById("edit-member-lastname").value = m.lastName || "";
+      document.getElementById("edit-member-code").value = m.code || "";
+      document.getElementById("edit-member-role").value = m.role || "member";
+      document.getElementById("edit-member-type").value = m.memberType || "jeune_samedi";
+      document.getElementById("edit-member-group").value = m.group || "";
+      document.getElementById("edit-member-km").value = m.totalKm || 0;
+      document.getElementById("edit-member-bonus-activities").value = m.bonusActivities || 0;
+      document.getElementById("edit-member-coach").checked = !!m.isCoach;
+
+      const manual = new Set(m.manualBadges || []);
+      document.getElementById("edit-member-badges").innerHTML = BADGE_DEFS.map(b => `
+        <label class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] text-slate-200 cursor-pointer">
+          <input type="checkbox" data-badge-key="${b.key}" ${manual.has(b.key) ? "checked" : ""} class="accent-amber-400 rounded" />
+          <span>${b.icon} ${b.label}</span>
+        </label>
+      `).join("");
+
+      document.getElementById("member-edit-modal").classList.remove("hidden");
+    };
 
     // --- ACTIONS FIRESTORE & NAVIGATION APP ---
     window.toggleRide = async function(eventId) {
@@ -1279,7 +1419,7 @@
       document.getElementById("profile-total-km").textContent = `${m.totalKm || 0} km`;
 
       const myEvents = allEvents.filter(ev => (ev.participants || []).some(p => p.memberId === m.id));
-      document.getElementById("profile-total-activities").textContent = `${myEvents.length}`;
+      document.getElementById("profile-total-activities").textContent = `${getMemberActivitiesCount(m)}`;
       renderBadges();
 
       const histEl = document.getElementById("profile-history-list");
@@ -1336,30 +1476,24 @@
     function renderAdmin() {
       const membersListEl = document.getElementById("admin-members-list");
       if (membersListEl) {
-        membersListEl.innerHTML = allMembers.map(m => `
-          <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-extrabold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-orange-400">(${m.totalKm || 0} km)</span></p>
-              <p class="text-[10px] text-slate-400">${m.id} • ${m.role === "admin" ? "Admin" : "Membre"}</p>
+        membersListEl.innerHTML = allMembers.map(m => {
+          const actCount = getMemberActivitiesCount(m);
+          const badgeCount = computeBadges(m).filter(b => b.value >= b.target).length;
+          return `
+            <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-orange-400">(${m.totalKm || 0} km • ${actCount} sorties • ${badgeCount} badges)</span></p>
+                <p class="text-[10px] text-slate-400">${m.id} • ${m.role === "admin" ? "Admin" : "Membre"} • ${m.group || "Sans groupe"}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="openMemberEditModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[10px] font-bold">✏️ Modifier</button>
+                <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
+                  ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
+                </button>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <select onchange="updateMemberType('${m.id}', this.value)" class="px-2 py-1 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-sky-300">
-                ${Object.entries(MEMBER_TYPES).map(([k, v]) => `<option value="${k}" ${m.memberType === k ? "selected" : ""}>${v}</option>`).join("")}
-              </select>
-              <select onchange="updateMemberGroup('${m.id}', this.value)" class="px-2 py-1 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-white">
-                <option value="">Sans groupe</option>
-                ${GROUPS.map(g => `<option value="${g}" ${m.group === g ? "selected" : ""}>${g}</option>`).join("")}
-              </select>
-              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-slate-300 cursor-pointer">
-                <input type="checkbox" ${m.isCoach ? "checked" : ""} onchange="updateMemberCoach('${m.id}', this.checked)" class="accent-sky-500" />
-                <span>Enc.</span>
-              </label>
-              <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
-                ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
-              </button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       const sel = document.getElementById("km-event-select");
@@ -1418,6 +1552,43 @@
 
     async function init() {
       await registerServiceWorker();
+
+      document.getElementById("close-member-edit-modal")?.addEventListener("click", () => {
+        editingMemberId = null;
+        document.getElementById("member-edit-modal").classList.add("hidden");
+      });
+
+      document.getElementById("member-edit-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!editingMemberId) return;
+        const selectedBadges = Array.from(document.querySelectorAll("#edit-member-badges input[type='checkbox']:checked"))
+          .map(inp => inp.dataset.badgeKey);
+        const nextRole = document.getElementById("edit-member-role").value;
+        const nextKm = Math.max(0, parseFloat(document.getElementById("edit-member-km").value) || 0);
+        const nextBonus = parseInt(document.getElementById("edit-member-bonus-activities").value || "0", 10) || 0;
+
+        await updateDoc(doc(membersCol(), editingMemberId), {
+          firstName: document.getElementById("edit-member-firstname").value.trim(),
+          lastName: document.getElementById("edit-member-lastname").value.trim(),
+          code: document.getElementById("edit-member-code").value.trim().toUpperCase(),
+          role: nextRole,
+          memberType: document.getElementById("edit-member-type").value,
+          group: document.getElementById("edit-member-group").value,
+          totalKm: nextKm,
+          bonusActivities: nextBonus,
+          isCoach: document.getElementById("edit-member-coach").checked,
+          manualBadges: selectedBadges
+        });
+
+        if (currentSession && currentSession.memberId === editingMemberId) {
+          currentSession.role = nextRole;
+          currentSession.firstName = document.getElementById("edit-member-firstname").value.trim();
+        }
+
+        editingMemberId = null;
+        document.getElementById("member-edit-modal").classList.add("hidden");
+        showToast("Profil membre mis à jour !");
+      });
 
       document.getElementById("enable-notif-btn")?.addEventListener("click", enableNotifications);
       for (const [id, key] of [
@@ -1554,7 +1725,7 @@
         await setDoc(doc(membersCol(), id), {
           firstName: fn, lastName: ln, code: document.getElementById("code-value").value.trim().toUpperCase(),
           role, isCoach: document.getElementById("code-is-coach").checked, memberType: document.getElementById("code-member-type").value,
-          group: "", totalKm: 0, mustChangePassword: role === "admin", createdAt: Date.now()
+          group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: role === "admin", createdAt: Date.now()
         });
         e.target.reset();
         showToast(`Compte créé (${id}) !`);

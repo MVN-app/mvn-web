@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MVN" />
-  <link rel="apple-touch-icon" href="./icon-180.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,12 +59,12 @@
       <form id="login-form" class="space-y-4">
         <div>
           <label for="login-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nom d'utilisateur</label>
-          <input id="login-username" type="text" required placeholder="Ex : jdupont" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <input id="login-username" type="text" required placeholder="Ex : mbeylet" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500" />
           <p class="text-[11px] text-slate-400 mt-1.5">Format : 1<sup>re</sup> lettre du prénom + nom de famille.</p>
         </div>
         <div>
           <label for="login-code" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Code d'accès</label>
-          <input id="login-code" type="text" required autocomplete="off" placeholder="Ex : 1234" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <input id="login-code" type="text" required autocomplete="off" placeholder="Ex : 2403" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/70 border border-slate-700 text-white placeholder-slate-500 uppercase tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
         </div>
         <button type="submit" class="w-full py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-base shadow-lg shadow-orange-500/25 transition">
           Entrer dans MVN
@@ -165,13 +165,13 @@
         <div id="section-ecole-samedi" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-orange-400">🚴 École vélo — Samedi</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs min-w-[540px]">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Date</th>
                   <th class="py-3 px-3 min-w-[220px]">Sortie</th>
-                  <th class="py-3 px-3 w-32">Inscrits</th>
-                  <th class="py-3 px-3 w-28 text-right">Action</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Inscrits</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-samedi-body" class="divide-y divide-slate-700/60"></tbody>
@@ -183,13 +183,13 @@
         <div id="section-ecole-mercredi" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-sky-400">🚲 École vélo — Mercredi</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs min-w-[540px]">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Date</th>
                   <th class="py-3 px-3 min-w-[220px]">Sortie</th>
-                  <th class="py-3 px-3 w-32">Inscrits</th>
-                  <th class="py-3 px-3 w-28 text-right">Action</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Inscrits</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-mercredi-body" class="divide-y divide-slate-700/60"></tbody>
@@ -201,13 +201,13 @@
         <div id="section-adulte" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-emerald-400">🚵 Sorties Adultes</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs min-w-[540px]">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Date</th>
                   <th class="py-3 px-3 min-w-[220px]">Sortie</th>
-                  <th class="py-3 px-3 w-32">Inscrits</th>
-                  <th class="py-3 px-3 w-28 text-right">Action</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Inscrits</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-adulte-body" class="divide-y divide-slate-700/60"></tbody>
@@ -219,13 +219,13 @@
         <div id="section-other" class="space-y-2.5">
           <h3 class="text-sm font-extrabold text-amber-400">📅 Autres sorties &amp; événements</h3>
           <div class="rounded-3xl bg-slate-800/90 border border-slate-700/80 overflow-x-auto custom-scroll">
-            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs min-w-[540px]">
               <thead class="bg-slate-900/90 border-b border-slate-700 text-[10px] uppercase text-slate-400">
                 <tr>
-                  <th class="py-3 px-3 w-28">Date</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Date</th>
                   <th class="py-3 px-3 min-w-[220px]">Sortie</th>
-                  <th class="py-3 px-3 w-32">Inscrits</th>
-                  <th class="py-3 px-3 w-28 text-right">Action</th>
+                  <th class="py-3 px-3 whitespace-nowrap">Inscrits</th>
+                  <th class="py-3 px-3 text-right whitespace-nowrap">Action</th>
                 </tr>
               </thead>
               <tbody id="rides-other-body" class="divide-y divide-slate-700/60"></tbody>
@@ -266,6 +266,35 @@
           </div>
         </div>
 
+        <!-- Notifications -->
+        <div class="rounded-3xl bg-slate-800/80 border border-orange-500/30 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">🔔 Notifications</h3>
+              <p id="notif-status-text" class="text-[11px] text-slate-400">État : non activées</p>
+            </div>
+            <button id="enable-notif-btn" type="button" class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs shrink-0">Activer</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-slate-200">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="pref-alerts" type="checkbox" checked class="accent-orange-500 rounded" />
+              <span>Alertes &amp; météo</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="pref-volunteers" type="checkbox" checked class="accent-orange-500 rounded" />
+              <span>Appels à bénévoles</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="pref-school-j1" type="checkbox" checked class="accent-orange-500 rounded" />
+              <span>Rappel J-1 École vélo</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="pref-admin-push" type="checkbox" checked class="accent-orange-500 rounded" />
+              <span>Infos admin</span>
+            </label>
+          </div>
+        </div>
+
         <div class="rounded-3xl bg-slate-800/80 border border-slate-700/70 p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-white">👨‍👩‍👧‍👦 Mode Famille</h3>
@@ -287,38 +316,13 @@
             <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs">Envoyer</button>
           </form>
         </div>
-
-        <div class="rounded-3xl bg-slate-800/80 border border-slate-700/70 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-white">🔔 Notifications téléphone</h3>
-              <p id="notif-status-text" class="text-[11px] text-slate-400">Vérification...</p>
-            </div>
-            <button id="enable-notif-btn" type="button" class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs shrink-0">Activer</button>
-          </div>
-          <div class="space-y-2 pt-2 border-t border-slate-700/70 text-xs text-slate-200">
-            <label class="flex items-center justify-between gap-2 cursor-pointer">
-              <span>Alertes météo &amp; bannière club</span>
-              <input id="pref-notif-alerts" type="checkbox" class="w-4 h-4 accent-orange-500 rounded" checked />
-            </label>
-            <label class="flex items-center justify-between gap-2 cursor-pointer">
-              <span>Appels à bénévoles</span>
-              <input id="pref-notif-volunteers" type="checkbox" class="w-4 h-4 accent-orange-500 rounded" checked />
-            </label>
-            <label class="flex items-center justify-between gap-2 cursor-pointer">
-              <span>Rappel J-1 École vélo (si non inscrit)</span>
-              <input id="pref-notif-schoolj1" type="checkbox" class="w-4 h-4 accent-orange-500 rounded" checked />
-            </label>
-          </div>
-          <p class="text-[10px] text-slate-400">Sur iPhone/iPad : installe d'abord MVN sur l'écran d'accueil (Partager → Sur l'écran d'accueil).</p>
-        </div>
       </section>
 
       <!-- ADMIN -->
       <section id="view-admin" class="hidden space-y-4">
         <div>
           <h2 class="text-xl font-extrabold text-white">Espace Administrateur</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Groupes, km, événements, codes, idées et bénévoles.</p>
+          <p class="text-xs text-slate-400 mt-0.5">Groupes, km, événements, codes, idées, bénévoles et notifications.</p>
         </div>
 
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -347,6 +351,22 @@
             <input id="admin-alert-text" type="text" placeholder="Message affiché en haut de l'accueil..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
             <button type="submit" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs">Enregistrer la bannière</button>
           </form>
+
+          <form id="admin-push-form" class="rounded-3xl bg-slate-800/90 border border-sky-500/30 p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-sky-300">📣 Envoyer une notification manuelle</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="push-title" required placeholder="Titre (ex : Changement de lieu)" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <select id="push-target" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="all">Tous les membres</option>
+                <option value="ecole">École vélo (Samedi &amp; Mercredi)</option>
+                <option value="adulte">Adultes</option>
+                <option value="coaches">Encadrants</option>
+              </select>
+            </div>
+            <input id="push-body" required placeholder="Message de la notification..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">Envoyer la notification</button>
+          </form>
+
           <div id="admin-members-list" class="space-y-2"></div>
         </div>
 
@@ -424,21 +444,6 @@
             <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Publier l'appel</button>
           </form>
           <div id="admin-volunteers-list" class="space-y-2"></div>
-
-          <form id="admin-push-form" class="rounded-3xl bg-slate-800/90 border border-orange-500/30 p-5 space-y-3">
-            <h3 class="text-base font-bold text-white">🔔 Envoyer une notification (Admin)</h3>
-            <input id="push-title-input" required placeholder="Titre (ex : Rappel séance samedi)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
-            <textarea id="push-body-input" rows="2" required placeholder="Message pour les membres..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"></textarea>
-            <div class="flex gap-2">
-              <select id="push-target-select" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
-                <option value="all">Tous les membres</option>
-                <option value="ecole">École vélo (Samedi &amp; Mercredi)</option>
-                <option value="adultes">Adultes</option>
-                <option value="encadrants">Encadrants / Admins</option>
-              </select>
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-xs">Envoyer</button>
-            </div>
-          </form>
         </div>
       </section>
     </main>
@@ -466,72 +471,48 @@
   </div>
 
   <!-- MODALES -->
-  <div id="member-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <form id="member-edit-form" class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-slate-900 border border-orange-500/40 rounded-3xl p-5 space-y-3.5">
-      <div class="flex items-center justify-between">
+  <div id="edit-member-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="edit-member-form" class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-slate-900 border border-orange-500/40 rounded-3xl p-5 space-y-3.5">
+      <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-lg font-extrabold text-white">✏️ Modifier le membre</h3>
-          <p id="member-edit-subtitle" class="text-xs text-slate-400"></p>
+          <h3 class="text-lg font-extrabold text-white">✏️ Modifier le profil</h3>
+          <p id="edit-member-subtitle" class="text-xs text-slate-400"></p>
         </div>
-        <button id="close-member-edit-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
+        <button id="close-edit-member-modal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="edit-member-firstname" required placeholder="Prénom" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        <input id="edit-member-lastname" placeholder="Nom" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        <input id="edit-member-code" required placeholder="Code" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white uppercase" />
+        <select id="edit-member-role" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+          <option value="member">Membre</option>
+          <option value="admin">Admin</option>
+        </select>
+        <select id="edit-member-type" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+          <option value="jeune_samedi">Jeune (Samedi)</option>
+          <option value="jeune_mercredi">Jeune (Mercredi)</option>
+          <option value="adulte">Adulte</option>
+        </select>
+        <select id="edit-member-group" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+          <option value="">Sans groupe</option>
+          <option value="Groupe 1">Groupe 1</option>
+          <option value="Groupe 2">Groupe 2</option>
+          <option value="Groupe 3">Groupe 3</option>
+          <option value="Groupe 4">Groupe 4</option>
+          <option value="Groupe 5">Groupe 5</option>
+          <option value="Groupe 6">Groupe 6</option>
+        </select>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Prénom</label>
-          <input id="edit-member-firstname" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+          <label class="block text-[10px] font-bold uppercase text-orange-400 mb-1">Total km</label>
+          <input id="edit-member-km" type="number" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
         </div>
         <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Nom</label>
-          <input id="edit-member-lastname" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Code d'accès</label>
-          <input id="edit-member-code" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white uppercase" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Rôle</label>
-          <select id="edit-member-role" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
-            <option value="member">Membre</option>
-            <option value="admin">Admin</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Catégorie</label>
-          <select id="edit-member-type" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
-            <option value="jeune_samedi">Jeune (Samedi)</option>
-            <option value="jeune_mercredi">Jeune (Mercredi)</option>
-            <option value="adulte">Adulte</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Groupe</label>
-          <select id="edit-member-group" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
-            <option value="">Sans groupe</option>
-            <option value="Groupe 1">Groupe 1</option>
-            <option value="Groupe 2">Groupe 2</option>
-            <option value="Groupe 3">Groupe 3</option>
-            <option value="Groupe 4">Groupe 4</option>
-            <option value="Groupe 5">Groupe 5</option>
-            <option value="Groupe 6">Groupe 6</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-orange-400 mb-1">Total km (manuel)</label>
-          <input id="edit-member-km" type="number" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Sorties bonus (+/-)</label>
-          <input id="edit-member-bonus-activities" type="number" step="1" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
+          <label class="block text-[10px] font-bold uppercase text-sky-400 mb-1">Sorties bonus</label>
+          <input id="edit-member-bonus-activities" type="number" step="1" min="0" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white font-bold" />
         </div>
       </div>
 
@@ -540,9 +521,9 @@
         <span>Encadrant</span>
       </label>
 
-      <div class="pt-2 border-t border-slate-800 space-y-2">
-        <p class="text-[10px] font-bold uppercase text-amber-400">Badges débloqués manuellement</p>
-        <div id="edit-member-badges" class="grid grid-cols-2 gap-1.5"></div>
+      <div class="space-y-1.5 pt-2 border-t border-slate-800">
+        <p class="text-[11px] font-extrabold text-amber-300">🏅 Badges débloqués manuellement</p>
+        <div id="edit-member-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
       </div>
 
       <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm">Enregistrer le profil</button>
@@ -641,24 +622,10 @@
     const ideasCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "memberIdeas");
     const volunteersCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "volunteers");
     const notifQueueCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "notificationQueue");
-    const fcmTokensCol = () => collection(db, "artifacts", APP_DATA_ROOT, "public", "data", "fcmTokens");
     const alertDoc = () => doc(db, "artifacts", APP_DATA_ROOT, "public", "data", "config", "alertBanner");
 
     const GROUPS = ["Groupe 1", "Groupe 2", "Groupe 3", "Groupe 4", "Groupe 5", "Groupe 6"];
     const MEMBER_TYPES = { jeune_samedi: "Jeune (Samedi)", jeune_mercredi: "Jeune (Mercredi)", adulte: "Adulte" };
-    const BADGE_DEFS = [
-      { key: "first_ride", label: "1re sortie", icon: "🚴", target: 1, color: "from-emerald-400 to-teal-600" },
-      { key: "ecole_5", label: "5 École vélo", icon: "5", target: 5, color: "from-orange-400 to-amber-600" },
-      { key: "ecole_10", label: "10 École vélo", icon: "10", target: 10, color: "from-orange-500 to-red-600" },
-      { key: "ecole_20", label: "20 École vélo", icon: "20", target: 20, color: "from-sky-400 to-blue-600" },
-      { key: "ecole_40", label: "40 École vélo", icon: "40", target: 40, color: "from-violet-400 to-purple-600" },
-      { key: "km_100", label: "100 km", icon: "100", target: 100, color: "from-amber-400 to-yellow-600" },
-      { key: "km_250", label: "250 km", icon: "250", target: 250, color: "from-orange-500 to-pink-600" },
-      { key: "km_500", label: "500 km", icon: "500", target: 500, color: "from-rose-500 to-red-700" },
-      { key: "noel", label: "Sortie Noël", icon: "🎄", target: 1, color: "from-emerald-500 to-green-700" },
-      { key: "nocturne", label: "Nocturne", icon: "🌙", target: 1, color: "from-indigo-400 to-slate-700" },
-      { key: "montignienne", label: "Montignienne", icon: "🏁", target: 1, color: "from-amber-400 to-orange-600" }
-    ];
 
     const DEFAULT_EVENTS = [
       { id: "ev-2026-12-29-jeux", date: "2026-12-29", title: "Soirée jeux & repas", location: "ZAC d'Augny, 19h", category: "other", participants: [], gpxFiles: [] },
@@ -679,7 +646,7 @@
     ];
 
     const DEFAULT_MEMBERS = [
-      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: true },
+      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: false },
       { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: false }
     ];
 
@@ -703,7 +670,10 @@
     let showAllHistory = false;
     let listenersStarted = false;
     let swRegistration = null;
-    const NOTIF_J1_STORAGE_KEY = "mvn_j1_sent_v1";
+
+    function normalizeId(val) {
+      return (val || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+    }
 
     function persistSavedAccounts() {
       try { localStorage.setItem("mvn_preview_saved_accounts", JSON.stringify(savedAccounts)); } catch (_) {}
@@ -722,6 +692,12 @@
 
     function getTodayISO() {
       const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getTomorrowISO() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
@@ -751,14 +727,14 @@
     }
 
     function getCurrentMember() {
-      return allMembers.find(m => m.id === currentSession?.memberId) || allMembers[0] || DEFAULT_MEMBERS[1];
+      return allMembers.find(m => m.id === currentSession?.memberId) || DEFAULT_MEMBERS[0];
     }
 
     function getEcoleCapacity(coaches) {
       return Math.floor(coaches / 2) * 12;
     }
 
-    // --- NOTIFICATIONS ---
+    // --- SERVICE WORKER & NOTIFICATIONS ---
     async function registerServiceWorker() {
       if (!("serviceWorker" in navigator)) return;
       if (window.location.protocol === "blob:") return;
@@ -769,113 +745,98 @@
       }
     }
 
-    function updateNotifStatusUI() {
+    function getNotifPrefs(member) {
+      return {
+        alerts: true,
+        volunteers: true,
+        schoolJ1: true,
+        adminPush: true,
+        ...(member?.notifPrefs || {})
+      };
+    }
+
+    function renderNotifStatus() {
+      const m = getCurrentMember();
+      const prefs = getNotifPrefs(m);
       const el = document.getElementById("notif-status-text");
-      const btn = document.getElementById("enable-notif-btn");
-      if (!el || !btn) return;
+      if (!el) return;
       if (!("Notification" in window)) {
-        el.textContent = "Non supportées sur ce navigateur.";
-        btn.disabled = true;
-        return;
-      }
-      if (Notification.permission === "granted") {
-        el.textContent = "Activées sur cet appareil.";
-        btn.textContent = "Activées";
+        el.textContent = "État : non supportées sur cet appareil";
+      } else if (Notification.permission === "granted") {
+        el.textContent = "État : activées sur cet appareil";
       } else if (Notification.permission === "denied") {
-        el.textContent = "Bloquées dans les réglages du téléphone.";
-        btn.textContent = "Bloqué";
+        el.textContent = "État : bloquées dans les réglages";
       } else {
-        el.textContent = "Désactivées sur cet appareil.";
-        btn.textContent = "Activer";
+        el.textContent = "État : non activées";
       }
+      document.getElementById("pref-alerts").checked = !!prefs.alerts;
+      document.getElementById("pref-volunteers").checked = !!prefs.volunteers;
+      document.getElementById("pref-school-j1").checked = !!prefs.schoolJ1;
+      document.getElementById("pref-admin-push").checked = !!prefs.adminPush;
     }
 
-    async function enableNotifications() {
-      if (!("Notification" in window)) return;
-      const perm = await Notification.requestPermission();
-      updateNotifStatusUI();
-      if (perm !== "granted") {
-        showToast("Permission refusée.", "error");
-        return;
-      }
-      await registerServiceWorker();
-      const m = getCurrentMember();
-      if (m) {
-        await setDoc(doc(fcmTokensCol(), `${m.id}_${navigator.platform || "web"}`), {
-          memberId: m.id,
-          role: m.role,
-          memberType: m.memberType || "",
-          updatedAt: Date.now()
-        }, { merge: true });
-      }
-      showToast("Notifications activées !");
+    async function showLocalNotif(title, body) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        if (swRegistration?.showNotification) {
+          await swRegistration.showNotification(title, { body, icon: "./icon-180.png", badge: "./icon-180.png" });
+        } else {
+          new Notification(title, { body, icon: "./icon-180.png" });
+        }
+      } catch (_) {}
     }
 
-    async function triggerClubNotification({ title, body, target = "all", targetMemberIds = [], type = "info" }) {
-      const notifId = "notif-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
-      await setDoc(doc(notifQueueCol(), notifId), {
-        title: title,
-        body: body,
-        target: target,
-        targetMemberIds: targetMemberIds,
-        type: type,
-        createdAt: Date.now(),
-        sent: false
-      });
-
+    async function triggerClubNotification({ title, body, target = "all", targetMemberIds = [], kind = "adminPush" }) {
+      try {
+        await setDoc(doc(notifQueueCol(), "notif-" + Date.now()), {
+          title: title,
+          body: body,
+          target: target,
+          targetMemberIds: targetMemberIds,
+          kind: kind,
+          createdAt: Date.now(),
+          status: "pending"
+        });
+      } catch (err) {
+        console.warn("Queue notif:", err);
+      }
       const m = getCurrentMember();
-      if (!m || !("Notification" in window) || Notification.permission !== "granted") return;
-
-      const prefs = m.notifPrefs || { alerts: true, volunteers: true, schoolJ1: true };
-      if (type === "alert" && prefs.alerts === false) return;
-      if (type === "volunteer" && prefs.volunteers === false) return;
-      if (type === "school_j1" && prefs.schoolJ1 === false) return;
-
-      if (targetMemberIds.length > 0 && !targetMemberIds.includes(m.id)) return;
-      if (target === "ecole" && m.memberType !== "jeune_samedi" && m.memberType !== "jeune_mercredi") return;
-      if (target === "adultes" && m.memberType !== "adulte") return;
-      if (target === "encadrants" && m.role !== "admin" && !m.isCoach) return;
-
-      if (swRegistration?.showNotification) {
-        await swRegistration.showNotification(title, { body, icon: "./icon-180.png" });
-      } else {
-        new Notification(title, { body });
+      const prefs = getNotifPrefs(m);
+      if (!prefs[kind]) return;
+      const matchesTarget =
+        target === "all" ||
+        (target === "ecole" && (m.memberType === "jeune_samedi" || m.memberType === "jeune_mercredi" || m.isCoach)) ||
+        (target === "adulte" && m.memberType === "adulte") ||
+        (target === "coaches" && !!m.isCoach) ||
+        (Array.isArray(targetMemberIds) && targetMemberIds.includes(m.id));
+      if (matchesTarget) {
+        await showLocalNotif(title, body);
       }
     }
 
     function checkTomorrowSchoolReminders() {
-      if (!allEvents.length || !allMembers.length) return;
-      const tomorrow = new Date(Date.now() + 86400000);
-      const tISO = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, "0")}-${String(tomorrow.getDate()).padStart(2, "0")}`;
-      const sentMap = JSON.parse(localStorage.getItem(NOTIF_J1_STORAGE_KEY) || "{}");
-
-      const tomorrowSchoolEvents = allEvents.filter(
-        ev => ev.date === tISO && (ev.category === "ecole_samedi" || ev.category === "ecole_mercredi")
+      if (!currentSession) return;
+      const m = getCurrentMember();
+      const prefs = getNotifPrefs(m);
+      if (!prefs.schoolJ1) return;
+      const tomorrow = getTomorrowISO();
+      const events = allEvents.filter(ev =>
+        ev.date === tomorrow &&
+        (ev.category === "ecole_samedi" || ev.category === "ecole_mercredi")
       );
-
-      for (const ev of tomorrowSchoolEvents) {
-        const key = `${ev.id}_${tISO}`;
-        if (sentMap[key]) continue;
-        const participantIds = new Set((ev.participants || []).map(p => p.memberId));
-        const missingIds = allMembers
-          .filter(m => {
-            const matchCat = ev.category === "ecole_samedi" ? m.memberType === "jeune_samedi" : m.memberType === "jeune_mercredi";
-            return matchCat && !participantIds.has(m.id);
-          })
-          .map(m => m.id);
-
-        if (missingIds.length > 0) {
-          triggerClubNotification({
-            title: "Rappel École vélo (demain)",
-            body: `${ev.title} a lieu demain. Pense à t'inscrire si ce n'est pas fait !`,
-            target: "ecole",
-            targetMemberIds: missingIds,
-            type: "school_j1"
-          });
-        }
-        sentMap[key] = Date.now();
+      for (const ev of events) {
+        const isConcerned =
+          (ev.category === "ecole_samedi" && m.memberType === "jeune_samedi") ||
+          (ev.category === "ecole_mercredi" && m.memberType === "jeune_mercredi") ||
+          !!m.isCoach;
+        if (!isConcerned) continue;
+        const enrolled = (ev.participants || []).some(p => p.memberId === m.id);
+        if (enrolled) continue;
+        const key = `mvn_j1_sent_${m.id}_${ev.id}`;
+        if (localStorage.getItem(key)) continue;
+        localStorage.setItem(key, "1");
+        showLocalNotif("Rappel École vélo (demain)", `Tu n'es pas encore inscrit à « ${ev.title} » (${ev.location || ""}).`);
       }
-      localStorage.setItem(NOTIF_J1_STORAGE_KEY, JSON.stringify(sentMap));
     }
 
     // --- SEED & FIRESTORE ---
@@ -892,14 +853,14 @@
           if (!existingIds.has(m.id)) {
             const { id, ...data } = m;
             await setDoc(doc(membersCol(), id), { ...data, createdAt: Date.now() });
-          } else if (m.id === "mbeylet") {
-            const existingDoc = membersSnap.docs.find(d => d.id === "mbeylet")?.data();
-            if (existingDoc && existingDoc.role !== "admin") {
-              await setDoc(doc(membersCol(), "mbeylet"), { role: "admin" }, { merge: true });
-            }
           }
         }
+        const mbeyletDoc = membersSnap.docs.find(d => d.id === "mbeylet");
+        if (mbeyletDoc && mbeyletDoc.data()?.role !== "admin") {
+          await setDoc(doc(membersCol(), "mbeylet"), { role: "admin" }, { merge: true });
+        }
       }
+
       const eventsSnap = await getDocs(eventsCol());
       if (eventsSnap.empty) {
         for (const ev of DEFAULT_EVENTS) {
@@ -917,31 +878,34 @@
         allMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (a.firstName || a.id).localeCompare(b.firstName || b.id));
         if (currentSession) renderAll();
-      });
+      }, (err) => console.error("Firestore members:", err));
 
       onSnapshot(eventsCol(), (snap) => {
         allEvents = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-        if (currentSession) renderAll();
-      });
+        if (currentSession) {
+          renderAll();
+          checkTomorrowSchoolReminders();
+        }
+      }, (err) => console.error("Firestore events:", err));
 
       onSnapshot(extRandosCol(), (snap) => {
         allExtRandos = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
         if (currentSession) renderHome();
-      });
+      }, (err) => console.error("Firestore extRandos:", err));
 
       onSnapshot(ideasCol(), (snap) => {
         allIdeas = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         if (currentSession) renderAdmin();
-      });
+      }, (err) => console.error("Firestore ideas:", err));
 
       onSnapshot(volunteersCol(), (snap) => {
         allVolunteers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
         if (currentSession) { renderHome(); renderAdmin(); }
-      });
+      }, (err) => console.error("Firestore volunteers:", err));
 
       onSnapshot(alertDoc(), (snap) => {
         if (snap.exists()) {
@@ -954,9 +918,10 @@
           if (textEl) textEl.value = alertBanner.text || "";
           if (currentSession) renderHomeAlert();
         }
-      });
+      }, (err) => console.error("Firestore alertBanner:", err));
     }
 
+    // --- MÉTÉO ---
     async function loadWeather() {
       try {
         const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=49.10&longitude=6.15&current=temperature_2m,weather_code,wind_speed_10m");
@@ -979,41 +944,32 @@
       }
     }
 
-    function getMemberActivitiesCount(member) {
-      const base = allEvents.filter(ev => (ev.participants || []).some(p => p.memberId === member.id)).length;
-      const bonus = parseInt(member.bonusActivities || 0, 10) || 0;
-      return Math.max(0, base + bonus);
-    }
-
+    // --- BADGES ---
     function computeBadges(member) {
       const doneEvents = allEvents.filter(ev =>
         (ev.participants || []).some(p => p.memberId === member.id) && isEventHiddenAfter18h(ev)
       );
-      const ecoleDone = doneEvents.filter(ev => ev.category === "ecole_samedi" || ev.category === "ecole_mercredi").length;
+      const ecoleDone = doneEvents.filter(ev => ev.category === "ecole_samedi" || ev.category === "ecole_mercredi").length + (member.bonusActivities || 0);
+      const totalDone = doneEvents.length + (member.bonusActivities || 0);
       const km = member.totalKm || 0;
-      const manual = new Set(member.manualBadges || []);
+      const manualSet = new Set(member.manualBadges || []);
       const hasTitle = (kw) => doneEvents.some(e => (e.title || "").toLowerCase().includes(kw));
 
-      const metrics = {
-        first_ride: doneEvents.length,
-        ecole_5: ecoleDone,
-        ecole_10: ecoleDone,
-        ecole_20: ecoleDone,
-        ecole_40: ecoleDone,
-        km_100: km,
-        km_250: km,
-        km_500: km,
-        noel: hasTitle("noël") ? 1 : 0,
-        nocturne: hasTitle("nocturne") ? 1 : 0,
-        montignienne: hasTitle("montignienne") ? 1 : 0
-      };
+      const defs = [
+        { label: "1re sortie", icon: "🚴", value: totalDone, target: 1, color: "from-emerald-400 to-teal-600" },
+        { label: "5 École vélo", icon: "5", value: ecoleDone, target: 5, color: "from-orange-400 to-amber-600" },
+        { label: "10 École vélo", icon: "10", value: ecoleDone, target: 10, color: "from-orange-500 to-red-600" },
+        { label: "20 École vélo", icon: "20", value: ecoleDone, target: 20, color: "from-sky-400 to-blue-600" },
+        { label: "40 École vélo", icon: "40", value: ecoleDone, target: 40, color: "from-violet-400 to-purple-600" },
+        { label: "100 km", icon: "100", value: km, target: 100, color: "from-amber-400 to-yellow-600" },
+        { label: "250 km", icon: "250", value: km, target: 250, color: "from-orange-500 to-pink-600" },
+        { label: "500 km", icon: "500", value: km, target: 500, color: "from-rose-500 to-red-700" },
+        { label: "Sortie Noël", icon: "🎄", value: hasTitle("noël") ? 1 : 0, target: 1, color: "from-emerald-500 to-green-700" },
+        { label: "Nocturne", icon: "🌙", value: hasTitle("nocturne") ? 1 : 0, target: 1, color: "from-indigo-400 to-slate-700" },
+        { label: "Montignienne", icon: "🏁", value: hasTitle("montignienne") ? 1 : 0, target: 1, color: "from-amber-400 to-orange-600" }
+      ];
 
-      return BADGE_DEFS.map(def => {
-        const forced = manual.has(def.key);
-        const rawValue = metrics[def.key] || 0;
-        const value = forced ? Math.max(rawValue, def.target) : rawValue;
-        return { ...def, value, forced };
-      });
+      return defs.map(b => manualSet.has(b.label) ? { ...b, value: b.target } : b);
     }
 
     function renderBadges() {
@@ -1026,17 +982,24 @@
         const pct = Math.min(100, Math.round((b.value / b.target) * 100));
         return `
           <div class="flex flex-col items-center text-center gap-1.5">
-            <div class="w-16 h-16 rounded-full flex items-center justify-center font-black text-lg border-2 shadow-md ${done ? `bg-gradient-to-br ${b.color} border-white/40 text-white` : "bg-slate-800 border-slate-700 text-slate-500 grayscale"}">${b.icon}</div>
+            <div class="w-16 h-16 rounded-full flex items-center justify-center font-black text-lg border-2 shadow-md ${done ? `bg-gradient-to-br ${b.color} border-white/40 text-white` : "bg-slate-800 border-slate-700 text-slate-500 grayscale"}">
+              ${b.icon}
+            </div>
             <p class="text-[10px] font-bold leading-tight ${done ? "text-white" : "text-slate-400"}">${b.label}</p>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full ${done ? "bg-emerald-400" : "bg-orange-500"}" style="width:${pct}%"></div></div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full ${done ? "bg-emerald-400" : "bg-orange-500"}" style="width:${pct}%"></div>
+            </div>
             <span class="text-[9px] font-semibold text-slate-400">${Math.min(b.value, b.target)}/${b.target}</span>
           </div>
         `;
       }).join("");
     }
 
+    // --- NAVIGATION ---
     window.switchTab = function(tab) {
-      ["home", "rides", "profile", "admin"].forEach(t => document.getElementById(`view-${t}`)?.classList.toggle("hidden", t !== tab));
+      ["home", "rides", "profile", "admin"].forEach(t => {
+        document.getElementById(`view-${t}`)?.classList.toggle("hidden", t !== tab);
+      });
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === tab;
         btn.classList.toggle("text-orange-400", active);
@@ -1045,7 +1008,9 @@
     };
 
     window.switchAdminTab = function(tab) {
-      ["groups", "km", "events", "codes", "ideas", "volunteers"].forEach(t => document.getElementById(`admin-panel-${t}`)?.classList.toggle("hidden", t !== tab));
+      ["groups", "km", "events", "codes", "ideas", "volunteers"].forEach(t => {
+        document.getElementById(`admin-panel-${t}`)?.classList.toggle("hidden", t !== tab);
+      });
       document.querySelectorAll(".admin-tab-btn").forEach(btn => {
         const active = btn.dataset.adminTab === tab;
         btn.classList.toggle("bg-orange-500", active);
@@ -1057,9 +1022,13 @@
       });
     };
 
+    // --- RENDU ACCUEIL ---
     function renderHomeAlert() {
       const banner = document.getElementById("home-alert-banner");
-      if (!alertBanner.active || !alertBanner.text) { banner.classList.add("hidden"); return; }
+      if (!alertBanner.active || !alertBanner.text) {
+        banner.classList.add("hidden");
+        return;
+      }
       const styles = {
         info: { cls: "bg-sky-500/15 border-sky-500/40 text-sky-200", icon: "ℹ️", label: "Info du club" },
         warning: { cls: "bg-amber-500/15 border-amber-500/40 text-amber-200", icon: "⚠️", label: "Attention • Météo" },
@@ -1104,18 +1073,20 @@
         }).join("");
       }
 
-      const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e));
+      const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e) && e.category !== "ecole_samedi");
       const shown = showAllHomeEvents ? upcoming : upcoming.slice(0, 2);
-      document.getElementById("home-events-list").innerHTML = shown.map(ev => `
-        <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-bold text-orange-400 uppercase">${formatDateFR(ev.date)}</span>
-            <p class="text-sm font-bold text-white">${ev.title}</p>
-            <p class="text-[11px] text-slate-400">${ev.location || ""}</p>
+      document.getElementById("home-events-list").innerHTML = shown.length === 0
+        ? `<p class="text-xs text-slate-400">Aucun événement à venir.</p>`
+        : shown.map(ev => `
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold text-orange-400 uppercase">${formatDateFR(ev.date)}</span>
+              <p class="text-sm font-bold text-white">${ev.title}</p>
+              <p class="text-[11px] text-slate-400">${ev.location || ""}</p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-700 text-slate-200 shrink-0">${(ev.participants || []).length} inscrit(s)</span>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-700 text-slate-200 shrink-0">${(ev.participants || []).length} inscrit(s)</span>
-        </div>
-      `).join("");
+        `).join("");
       const toggleBtn = document.getElementById("home-events-toggle-btn");
       if (upcoming.length > 2) {
         toggleBtn.classList.remove("hidden");
@@ -1125,6 +1096,7 @@
       }
     }
 
+    // --- RENDU SORTIES ---
     function buildRideRow(ev, member, isAdmin) {
       const participants = ev.participants || [];
       const myEntry = participants.find(p => p.memberId === member.id);
@@ -1138,67 +1110,233 @@
 
       const gpxCount = (ev.gpxFiles || []).length;
       const gpxBtn = ev.category !== "other" && (gpxCount > 0 || isAdmin)
-        ? `<button type="button" onclick="openGpxModal('${ev.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 whitespace-nowrap">🗺️ ${gpxCount > 0 ? `GPX (${gpxCount})` : "+ GPX"}</button>`
+        ? `<button type="button" onclick="openGpxModal('${ev.id}')" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">🗺️ ${gpxCount > 0 ? `GPX (${gpxCount})` : "+ GPX"}</button>`
         : "";
       const hasInfo = !!(ev.dayInfoText || ev.dayInfoImage);
       const infoBtn = isEcole && (hasInfo || isAdmin)
-        ? `<button type="button" onclick="openDayInfoModal('${ev.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300 whitespace-nowrap">📸 ${hasInfo ? "Info" : "+ Photo"}</button>`
+        ? `<button type="button" onclick="openDayInfoModal('${ev.id}')" class="mt-1 ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300">📸 ${hasInfo ? "Info / photo" : "+ Photo"}</button>`
         : "";
 
       const countHtml = isEcole
-        ? `<div class="font-bold text-slate-200 whitespace-nowrap">${participants.length} inscrit(s)</div><div class="text-[10px] whitespace-nowrap ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>`
-        : `<div class="font-bold text-slate-200 whitespace-nowrap">${participants.length} inscrit(s)</div>`;
+        ? `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span><div class="text-[10px] ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>`
+        : `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span>`;
 
       const actionHtml = closed
-        ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold whitespace-nowrap">Clôturé</span>`
+        ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">Clôturé (15h)</span>`
         : blocked
-          ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold whitespace-nowrap">${blockedText}</span>`
-          : `<button type="button" onclick="toggleRide('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap ${myEntry ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${myEntry ? "Retirer" : "M'inscrire"}</button>`;
+          ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">${blockedText}</span>`
+          : `<button type="button" onclick="toggleRide('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${myEntry ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${myEntry ? "Retirer" : "M'inscrire"}</button>`;
 
       return `
         <tr>
-          <td class="py-3 px-3 whitespace-nowrap font-bold text-orange-400 align-top">${formatDateFR(ev.date)}</td>
-          <td class="py-3 px-3 align-top">
-            <div class="font-bold text-white leading-snug">${ev.title}</div>
-            <div class="flex flex-wrap items-center gap-2 mt-1">
-              ${ev.location ? `<span class="text-[10px] text-slate-400">${ev.location}</span>` : ""}
-              ${gpxBtn}${infoBtn}
-            </div>
+          <td class="py-3 px-3 whitespace-nowrap font-bold text-orange-400">${formatDateFR(ev.date)}</td>
+          <td class="py-3 px-3 min-w-[220px]">
+            <div class="font-bold text-white">${ev.title}</div>
+            <div class="text-[10px] text-slate-400">${ev.location || ""}</div>
+            <div class="flex flex-wrap items-center gap-1">${gpxBtn}${infoBtn}</div>
           </td>
-          <td class="py-3 px-3 whitespace-nowrap align-top">${countHtml}</td>
-          <td class="py-3 px-3 text-right whitespace-nowrap align-top">${actionHtml}</td>
+          <td class="py-3 px-3 whitespace-nowrap">${countHtml}</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap">${actionHtml}</td>
         </tr>
       `;
     }
 
-    // --- ÉDITION COMPLÈTE MEMBRE (ADMIN) ---
-    window.openMemberEditModal = function(memberId) {
+    function renderRideTable(list, bodyId, btnId, expanded, limit, member, isAdmin) {
+      const body = document.getElementById(bodyId);
+      const btn = document.getElementById(btnId);
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-xs text-slate-400">Aucune séance programmée.</td></tr>`;
+        btn.classList.add("hidden");
+        return;
+      }
+      const shown = expanded ? list : list.slice(0, limit);
+      body.innerHTML = shown.map(ev => buildRideRow(ev, member, isAdmin)).join("");
+      if (list.length > limit) {
+        btn.classList.remove("hidden");
+        btn.textContent = expanded ? "Masquer les autres dates" : `Voir les autres dates (+${list.length - limit})`;
+      } else {
+        btn.classList.add("hidden");
+      }
+    }
+
+    function renderRides() {
+      const m = getCurrentMember();
+      const isAdmin = m.role === "admin";
+      const canAll = isAdmin || m.isCoach;
+      document.getElementById("section-ecole-samedi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_samedi"));
+      document.getElementById("section-ecole-mercredi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_mercredi"));
+      document.getElementById("section-adulte").classList.toggle("hidden", !(canAll || m.memberType === "adulte"));
+
+      const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e));
+      renderRideTable(upcoming.filter(e => e.category === "ecole_samedi"), "rides-samedi-body", "toggle-samedi-btn", showAllSamedi, 2, m, isAdmin);
+      renderRideTable(upcoming.filter(e => e.category === "ecole_mercredi"), "rides-mercredi-body", "toggle-mercredi-btn", showAllMercredi, 2, m, isAdmin);
+      renderRideTable(upcoming.filter(e => e.category === "adulte"), "rides-adulte-body", "toggle-adulte-btn", showAllAdulte, 2, m, isAdmin);
+      renderRideTable(upcoming.filter(e => e.category === "other"), "rides-other-body", "toggle-other-btn", showAllOther, 3, m, isAdmin);
+    }
+
+    // --- RENDU PROFIL ---
+    function renderProfile() {
+      const m = getCurrentMember();
+      document.getElementById("profile-avatar").textContent = (m.firstName || "M").charAt(0).toUpperCase();
+      document.getElementById("profile-name").textContent = `${m.firstName || ""} ${m.lastName || ""}`.trim() || m.id;
+      document.getElementById("profile-group").textContent = m.group || "Sans groupe";
+      document.getElementById("profile-type").textContent = MEMBER_TYPES[m.memberType] || "Jeune (Samedi)";
+      document.getElementById("profile-role").textContent = m.role === "admin" ? "Admin" : (m.isCoach ? "Encadrant" : "Membre");
+      document.getElementById("profile-total-km").textContent = `${m.totalKm || 0} km`;
+
+      const myEvents = allEvents.filter(ev => (ev.participants || []).some(p => p.memberId === m.id));
+      document.getElementById("profile-total-activities").textContent = `${myEvents.length + (m.bonusActivities || 0)}`;
+      renderBadges();
+      renderNotifStatus();
+
+      const histEl = document.getElementById("profile-history-list");
+      const histBtn = document.getElementById("profile-history-toggle-btn");
+      if (myEvents.length === 0) {
+        histEl.innerHTML = `<p class="text-xs text-slate-400">Aucune sortie inscrite pour le moment.</p>`;
+        histBtn.classList.add("hidden");
+      } else {
+        const shown = showAllHistory ? myEvents : myEvents.slice(0, 2);
+        histEl.innerHTML = shown.map(ev => {
+          const entry = ev.participants.find(p => p.memberId === m.id);
+          const km = ev.kmByMember?.[m.id];
+          const grpSel = m.isCoach
+            ? `<select onchange="updateCoachGroup('${ev.id}', this.value)" class="mt-1 px-2 py-1 rounded-lg bg-slate-900 border border-sky-500/40 text-[10px] font-bold text-sky-300">
+                <option value="">-- Mon groupe --</option>
+                ${GROUPS.map(g => `<option value="${g}" ${entry?.coachGroup === g ? "selected" : ""}>${g}</option>`).join("")}
+               </select>`
+            : "";
+          return `
+            <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] font-bold text-orange-400">${formatDateFR(ev.date)}</p>
+                <p class="text-xs font-bold text-white">${ev.title}</p>
+                ${grpSel}
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-orange-300">${km !== undefined ? `${km} km` : "—"}</span>
+            </div>
+          `;
+        }).join("");
+        if (myEvents.length > 2) {
+          histBtn.classList.remove("hidden");
+          histBtn.textContent = showAllHistory ? "Masquer les autres sorties" : `Voir toutes mes sorties (+${myEvents.length - 2})`;
+        } else {
+          histBtn.classList.add("hidden");
+        }
+      }
+
+      const famEl = document.getElementById("family-accounts-list");
+      const familyList = savedAccounts.length > 0 ? allMembers.filter(acc => savedAccounts.includes(acc.id)) : allMembers;
+      famEl.innerHTML = familyList.map(acc => `
+        <div class="inline-flex items-center gap-1 rounded-xl border ${acc.id === m.id ? "bg-orange-500 border-orange-400 text-slate-950" : "bg-slate-900 border-slate-700 text-slate-300"}">
+          <button type="button" onclick="switchAccount('${acc.id}')" class="px-3 py-1.5 text-xs font-bold">${acc.firstName || acc.id}</button>
+          ${acc.id !== m.id ? `<button type="button" onclick="removeFamilyAccount('${acc.id}')" class="pr-2 py-1.5 text-xs opacity-70 hover:opacity-100 hover:text-rose-400 font-bold">×</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    // --- RENDU ADMIN ---
+    function renderAdmin() {
+      const membersEl = document.getElementById("admin-members-list");
+      if (membersEl) {
+        membersEl.innerHTML = allMembers.map(m => `
+          <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-orange-400">(${m.totalKm || 0} km • +${m.bonusActivities || 0} sorties)</span></p>
+              <p class="text-[10px] text-slate-400">${m.id} • ${m.role === "admin" ? "Admin" : "Membre"} • ${m.group || "Sans groupe"}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="openEditMemberModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[11px] font-bold">✏️ Modifier</button>
+              <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
+                ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const sel = document.getElementById("km-event-select");
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">-- Choisir une sortie --</option>` +
+          allEvents.map(ev => `<option value="${ev.id}">${formatDateFR(ev.date)} — ${ev.title}</option>`).join("");
+        if (prev && allEvents.some(e => e.id === prev)) sel.value = prev;
+      }
+
+      const evEl = document.getElementById("admin-events-list");
+      if (evEl) {
+        evEl.innerHTML = allEvents.map(ev => `
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-white">${formatDateFR(ev.date)} — ${ev.title}</p>
+              <p class="text-[10px] text-slate-400">${ev.location || ""}</p>
+            </div>
+            <button type="button" onclick="deleteEvent('${ev.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
+          </div>
+        `).join("");
+      }
+
+      const codesEl = document.getElementById("admin-codes-list");
+      if (codesEl) {
+        codesEl.innerHTML = allMembers.map(m => `
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-slate-400">(${m.id})</span></p>
+              <p class="text-[10px] text-orange-400 font-mono">Code : ${m.code || "—"}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-300">${m.role === "admin" ? "Admin" : "Membre"}</span>
+          </div>
+        `).join("");
+      }
+
+      const ideasEl = document.getElementById("admin-ideas-list");
+      if (ideasEl) {
+        ideasEl.innerHTML = allIdeas.length === 0
+          ? `<p class="text-xs text-slate-400">Aucune idée pour le moment.</p>`
+          : allIdeas.map(i => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3"><p class="text-[10px] font-bold text-orange-400">${i.author}</p><p class="text-xs text-white mt-0.5">${i.text}</p></div>`).join("");
+      }
+
+      const volEl = document.getElementById("admin-volunteers-list");
+      if (volEl) {
+        volEl.innerHTML = allVolunteers.map(v => `
+          <div class="rounded-2xl bg-slate-800/80 border border-amber-500/30 p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-white">${formatDateFR(v.date)} — ${v.title}</p>
+              <p class="text-[10px] text-amber-300">${(v.volunteers || []).length} inscrit(s)</p>
+            </div>
+            <button type="button" onclick="deleteVolunteer('${v.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    // --- ACTIONS ---
+    window.openEditMemberModal = function(memberId) {
       const m = allMembers.find(item => item.id === memberId);
-      if (!m) return;
-      editingMemberId = memberId;
-      document.getElementById("member-edit-subtitle").textContent = `Identifiant : ${m.id}`;
+      if (!m) return showToast("Membre introuvable.", "error");
+      editingMemberId = m.id;
+      document.getElementById("edit-member-subtitle").textContent = `ID : ${m.id}`;
       document.getElementById("edit-member-firstname").value = m.firstName || "";
       document.getElementById("edit-member-lastname").value = m.lastName || "";
       document.getElementById("edit-member-code").value = m.code || "";
-      document.getElementById("edit-member-role").value = m.role || "member";
       document.getElementById("edit-member-type").value = m.memberType || "jeune_samedi";
       document.getElementById("edit-member-group").value = m.group || "";
+      document.getElementById("edit-member-role").value = m.role || "member";
+      document.getElementById("edit-member-coach").checked = !!m.isCoach;
       document.getElementById("edit-member-km").value = m.totalKm || 0;
       document.getElementById("edit-member-bonus-activities").value = m.bonusActivities || 0;
-      document.getElementById("edit-member-coach").checked = !!m.isCoach;
 
-      const manual = new Set(m.manualBadges || []);
-      document.getElementById("edit-member-badges").innerHTML = BADGE_DEFS.map(b => `
-        <label class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] text-slate-200 cursor-pointer">
-          <input type="checkbox" data-badge-key="${b.key}" ${manual.has(b.key) ? "checked" : ""} class="accent-amber-400 rounded" />
-          <span>${b.icon} ${b.label}</span>
+      const manualSet = new Set(m.manualBadges || []);
+      const badgeDefs = computeBadges({ ...m, manualBadges: [] });
+      document.getElementById("edit-member-badges-grid").innerHTML = badgeDefs.map(b => `
+        <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-200 cursor-pointer">
+          <input type="checkbox" value="${b.label}" ${manualSet.has(b.label) ? "checked" : ""} class="edit-badge-cb accent-amber-500 rounded" />
+          <span class="truncate">${b.icon} ${b.label}</span>
         </label>
       `).join("");
 
-      document.getElementById("member-edit-modal").classList.remove("hidden");
+      document.getElementById("edit-member-modal").classList.remove("hidden");
     };
 
-    // --- ACTIONS FIRESTORE & NAVIGATION APP ---
     window.toggleRide = async function(eventId) {
       const ev = allEvents.find(e => e.id === eventId);
       const m = getCurrentMember();
@@ -1227,9 +1365,7 @@
     };
 
     window.removeFamilyAccount = function(id) {
-      if (currentSession && currentSession.memberId === id) {
-        return showToast("Impossible de retirer le compte actuellement connecté.", "error");
-      }
+      if (currentSession && currentSession.memberId === id) return showToast("Impossible de retirer le compte actif.", "error");
       if (savedAccounts.length === 0) savedAccounts = allMembers.map(item => item.id);
       savedAccounts = savedAccounts.filter(accId => accId !== id);
       persistSavedAccounts();
@@ -1260,34 +1396,6 @@
       showToast("Appel supprimé.", "info");
     };
 
-    window.updateMemberType = async function(id, type) {
-      await updateDoc(doc(membersCol(), id), { memberType: type });
-      showToast("Catégorie mise à jour.");
-    };
-
-    window.updateMemberGroup = async function(id, grp) {
-      const m = allMembers.find(item => item.id === id);
-      if (!m) return;
-      let added = 0;
-      for (const ev of allEvents) {
-        const groupKm = ev.kmByGroup?.[grp];
-        if (!groupKm) continue;
-        const kmByMember = { ...(ev.kmByMember || {}) };
-        if (kmByMember[m.id] === undefined) {
-          kmByMember[m.id] = groupKm;
-          await updateDoc(doc(eventsCol(), ev.id), { kmByMember });
-          added += groupKm;
-        }
-      }
-      const nextTotal = Math.round(((m.totalKm || 0) + added) * 10) / 10;
-      await updateDoc(doc(membersCol(), id), { group: grp, totalKm: nextTotal });
-      showToast(added > 0 ? `Groupe mis à jour (+${added} km récupérés) !` : "Groupe mis à jour.");
-    };
-
-    window.updateMemberCoach = async function(id, checked) {
-      await updateDoc(doc(membersCol(), id), { isCoach: !!checked });
-    };
-
     window.toggleMemberAdmin = async function(id) {
       const m = allMembers.find(item => item.id === id);
       if (!m) return;
@@ -1295,8 +1403,16 @@
         return showToast("Il doit rester au moins un administrateur.", "error");
       }
       const nextRole = m.role === "admin" ? "member" : "admin";
-      await updateDoc(doc(membersCol(), id), { role: nextRole, mustChangePassword: nextRole === "admin" ? true : false });
-      if (currentSession && currentSession.memberId === id) currentSession.role = nextRole;
+      await setDoc(doc(membersCol(), id), { role: nextRole }, { merge: true });
+      allMembers = allMembers.map(item => item.id === id ? { ...item, role: nextRole } : item);
+      if (currentSession && currentSession.memberId === id) {
+        currentSession.role = nextRole;
+        const isAdmin = nextRole === "admin";
+        document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
+        document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-4", isAdmin);
+        document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-3", !isAdmin);
+      }
+      renderAll();
       showToast(nextRole === "admin" ? `${m.firstName} est maintenant Admin !` : `Droits Admin retirés pour ${m.firstName}.`);
     };
 
@@ -1346,10 +1462,7 @@
     };
 
     function renderAll() {
-      renderHome();
-      renderRides();
-      renderProfile();
-      renderAdmin();
+      renderHome(); renderRides(); renderProfile(); renderAdmin();
     }
 
     function enterApp() {
@@ -1376,244 +1489,8 @@
       }
     }
 
-    function renderRideTable(list, bodyId, btnId, expanded, limit, member, isAdmin) {
-      const body = document.getElementById(bodyId);
-      const btn = document.getElementById(btnId);
-      if (list.length === 0) {
-        body.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-xs text-slate-400">Aucune séance programmée.</td></tr>`;
-        btn.classList.add("hidden");
-        return;
-      }
-      const shown = expanded ? list : list.slice(0, limit);
-      body.innerHTML = shown.map(ev => buildRideRow(ev, member, isAdmin)).join("");
-      if (list.length > limit) {
-        btn.classList.remove("hidden");
-        btn.textContent = expanded ? "Masquer les autres dates" : `Voir les autres dates (+${list.length - limit})`;
-      } else {
-        btn.classList.add("hidden");
-      }
-    }
-
-    function renderRides() {
-      const m = getCurrentMember();
-      const isAdmin = m.role === "admin";
-      const canAll = isAdmin || m.isCoach;
-      document.getElementById("section-ecole-samedi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_samedi"));
-      document.getElementById("section-ecole-mercredi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_mercredi"));
-      document.getElementById("section-adulte").classList.toggle("hidden", !(canAll || m.memberType === "adulte"));
-
-      const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e));
-      renderRideTable(upcoming.filter(e => e.category === "ecole_samedi"), "rides-samedi-body", "toggle-samedi-btn", showAllSamedi, 2, m, isAdmin);
-      renderRideTable(upcoming.filter(e => e.category === "ecole_mercredi"), "rides-mercredi-body", "toggle-mercredi-btn", showAllMercredi, 2, m, isAdmin);
-      renderRideTable(upcoming.filter(e => e.category === "adulte"), "rides-adulte-body", "toggle-adulte-btn", showAllAdulte, 2, m, isAdmin);
-      renderRideTable(upcoming.filter(e => e.category === "other"), "rides-other-body", "toggle-other-btn", showAllOther, 3, m, isAdmin);
-    }
-
-    function renderProfile() {
-      const m = getCurrentMember();
-      document.getElementById("profile-avatar").textContent = (m.firstName || "M").charAt(0).toUpperCase();
-      document.getElementById("profile-name").textContent = `${m.firstName || ""} ${m.lastName || ""}`.trim() || m.id;
-      document.getElementById("profile-group").textContent = m.group || "Sans groupe";
-      document.getElementById("profile-type").textContent = MEMBER_TYPES[m.memberType] || "Jeune (Samedi)";
-      document.getElementById("profile-role").textContent = m.role === "admin" ? "Admin" : (m.isCoach ? "Encadrant" : "Membre");
-      document.getElementById("profile-total-km").textContent = `${m.totalKm || 0} km`;
-
-      const myEvents = allEvents.filter(ev => (ev.participants || []).some(p => p.memberId === m.id));
-      document.getElementById("profile-total-activities").textContent = `${getMemberActivitiesCount(m)}`;
-      renderBadges();
-
-      const histEl = document.getElementById("profile-history-list");
-      const histBtn = document.getElementById("profile-history-toggle-btn");
-      if (myEvents.length === 0) {
-        histEl.innerHTML = `<p class="text-xs text-slate-400">Aucune sortie inscrite pour le moment.</p>`;
-        histBtn.classList.add("hidden");
-      } else {
-        const shown = showAllHistory ? myEvents : myEvents.slice(0, 2);
-        histEl.innerHTML = shown.map(ev => {
-          const entry = ev.participants.find(p => p.memberId === m.id);
-          const km = ev.kmByMember?.[m.id];
-          const grpSel = m.isCoach
-            ? `<select onchange="updateCoachGroup('${ev.id}', this.value)" class="mt-1 px-2 py-1 rounded-lg bg-slate-900 border border-sky-500/40 text-[10px] font-bold text-sky-300">
-                <option value="">-- Mon groupe --</option>
-                ${GROUPS.map(g => `<option value="${g}" ${entry?.coachGroup === g ? "selected" : ""}>${g}</option>`).join("")}
-               </select>`
-            : "";
-          return `
-            <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
-              <div>
-                <p class="text-[10px] font-bold text-orange-400">${formatDateFR(ev.date)}</p>
-                <p class="text-xs font-bold text-white">${ev.title}</p>
-                ${grpSel}
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-orange-300">${km !== undefined ? `${km} km` : "—"}</span>
-            </div>
-          `;
-        }).join("");
-        if (myEvents.length > 2) {
-          histBtn.classList.remove("hidden");
-          histBtn.textContent = showAllHistory ? "Masquer les autres sorties" : `Voir toutes mes sorties (+${myEvents.length - 2})`;
-        } else {
-          histBtn.classList.add("hidden");
-        }
-      }
-
-      const famEl = document.getElementById("family-accounts-list");
-      const familyList = savedAccounts.length > 0 ? allMembers.filter(acc => savedAccounts.includes(acc.id)) : allMembers;
-      famEl.innerHTML = familyList.map(acc => `
-        <div class="inline-flex items-center gap-1 rounded-xl border ${acc.id === m.id ? "bg-orange-500 border-orange-400 text-slate-950" : "bg-slate-900 border-slate-700 text-slate-300"}">
-          <button type="button" onclick="switchAccount('${acc.id}')" class="px-3 py-1.5 text-xs font-bold">${acc.firstName || acc.id}</button>
-          ${acc.id !== m.id ? `<button type="button" onclick="removeFamilyAccount('${acc.id}')" class="pr-2 py-1.5 text-xs opacity-70 hover:opacity-100 hover:text-rose-400 font-bold" title="Retirer du mode famille">×</button>` : ""}
-        </div>
-      `).join("");
-
-      const prefs = m.notifPrefs || { alerts: true, volunteers: true, schoolJ1: true };
-      document.getElementById("pref-notif-alerts").checked = prefs.alerts !== false;
-      document.getElementById("pref-notif-volunteers").checked = prefs.volunteers !== false;
-      document.getElementById("pref-notif-schoolj1").checked = prefs.schoolJ1 !== false;
-      updateNotifStatusUI();
-    }
-
-    function renderAdmin() {
-      const membersListEl = document.getElementById("admin-members-list");
-      if (membersListEl) {
-        membersListEl.innerHTML = allMembers.map(m => {
-          const actCount = getMemberActivitiesCount(m);
-          const badgeCount = computeBadges(m).filter(b => b.value >= b.target).length;
-          return `
-            <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p class="text-xs font-extrabold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-orange-400">(${m.totalKm || 0} km • ${actCount} sorties • ${badgeCount} badges)</span></p>
-                <p class="text-[10px] text-slate-400">${m.id} • ${m.role === "admin" ? "Admin" : "Membre"} • ${m.group || "Sans groupe"}</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="openMemberEditModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-orange-500/20 text-orange-300 border border-orange-500/40 text-[10px] font-bold">✏️ Modifier</button>
-                <button type="button" onclick="toggleMemberAdmin('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold border ${m.role === "admin" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-slate-700 text-slate-200 border-slate-600"}">
-                  ${m.role === "admin" ? "Retirer Admin" : "Passer Admin"}
-                </button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const sel = document.getElementById("km-event-select");
-      if (sel) {
-        const prev = sel.value;
-        sel.innerHTML = `<option value="">-- Choisir une sortie --</option>` + allEvents.map(ev => `<option value="${ev.id}">${formatDateFR(ev.date)} — ${ev.title}</option>`).join("");
-        if (prev && allEvents.some(e => e.id === prev)) sel.value = prev;
-      }
-
-      const eventsListEl = document.getElementById("admin-events-list");
-      if (eventsListEl) {
-        eventsListEl.innerHTML = allEvents.map(ev => `
-          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-white">${formatDateFR(ev.date)} — ${ev.title}</p>
-              <p class="text-[10px] text-slate-400">${ev.location || ""}</p>
-            </div>
-            <button type="button" onclick="deleteEvent('${ev.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
-          </div>
-        `).join("");
-      }
-
-      const codesListEl = document.getElementById("admin-codes-list");
-      if (codesListEl) {
-        codesListEl.innerHTML = allMembers.map(m => `
-          <div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-white">${m.firstName || m.id} ${m.lastName || ""} <span class="text-slate-400">(${m.id})</span></p>
-              <p class="text-[10px] text-orange-400 font-mono">Code : ${m.code || "—"} ${m.mustChangePassword ? "• 1re co requise" : ""}</p>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-300">${m.role === "admin" ? "Admin" : "Membre"}</span>
-          </div>
-        `).join("");
-      }
-
-      const ideasListEl = document.getElementById("admin-ideas-list");
-      if (ideasListEl) {
-        ideasListEl.innerHTML = allIdeas.length === 0
-          ? `<p class="text-xs text-slate-400">Aucune idée pour le moment.</p>`
-          : allIdeas.map(i => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3"><p class="text-[10px] font-bold text-orange-400">${i.author}</p><p class="text-xs text-white mt-0.5">${i.text}</p></div>`).join("");
-      }
-
-      const volunteersListEl = document.getElementById("admin-volunteers-list");
-      if (volunteersListEl) {
-        volunteersListEl.innerHTML = allVolunteers.map(v => `
-          <div class="rounded-2xl bg-slate-800/80 border border-amber-500/30 p-3 flex items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold text-white">${formatDateFR(v.date)} — ${v.title}</p>
-              <p class="text-[10px] text-amber-300">${(v.volunteers || []).length} inscrit(s)</p>
-            </div>
-            <button type="button" onclick="deleteVolunteer('${v.id}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
-          </div>
-        `).join("");
-      }
-    }
-
     async function init() {
       await registerServiceWorker();
-
-      document.getElementById("close-member-edit-modal")?.addEventListener("click", () => {
-        editingMemberId = null;
-        document.getElementById("member-edit-modal").classList.add("hidden");
-      });
-
-      document.getElementById("member-edit-form")?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!editingMemberId) return;
-        const selectedBadges = Array.from(document.querySelectorAll("#edit-member-badges input[type='checkbox']:checked"))
-          .map(inp => inp.dataset.badgeKey);
-        const nextRole = document.getElementById("edit-member-role").value;
-        const nextKm = Math.max(0, parseFloat(document.getElementById("edit-member-km").value) || 0);
-        const nextBonus = parseInt(document.getElementById("edit-member-bonus-activities").value || "0", 10) || 0;
-
-        await updateDoc(doc(membersCol(), editingMemberId), {
-          firstName: document.getElementById("edit-member-firstname").value.trim(),
-          lastName: document.getElementById("edit-member-lastname").value.trim(),
-          code: document.getElementById("edit-member-code").value.trim().toUpperCase(),
-          role: nextRole,
-          memberType: document.getElementById("edit-member-type").value,
-          group: document.getElementById("edit-member-group").value,
-          totalKm: nextKm,
-          bonusActivities: nextBonus,
-          isCoach: document.getElementById("edit-member-coach").checked,
-          manualBadges: selectedBadges
-        });
-
-        if (currentSession && currentSession.memberId === editingMemberId) {
-          currentSession.role = nextRole;
-          currentSession.firstName = document.getElementById("edit-member-firstname").value.trim();
-        }
-
-        editingMemberId = null;
-        document.getElementById("member-edit-modal").classList.add("hidden");
-        showToast("Profil membre mis à jour !");
-      });
-
-      document.getElementById("enable-notif-btn")?.addEventListener("click", enableNotifications);
-      for (const [id, key] of [
-        ["pref-notif-alerts", "alerts"],
-        ["pref-notif-volunteers", "volunteers"],
-        ["pref-notif-schoolj1", "schoolJ1"]
-      ]) {
-        document.getElementById(id)?.addEventListener("change", async (e) => {
-          const m = getCurrentMember();
-          if (!m) return;
-          const nextPrefs = { ...(m.notifPrefs || {}), [key]: e.target.checked };
-          await updateDoc(doc(membersCol(), m.id), { notifPrefs: nextPrefs });
-          showToast("Préférence de notification enregistrée.");
-        });
-      }
-
-      document.getElementById("admin-push-form")?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const title = document.getElementById("push-title-input").value.trim();
-        const body = document.getElementById("push-body-input").value.trim();
-        const target = document.getElementById("push-target-select").value;
-        await triggerClubNotification({ title: title, body: body, target: target, type: "info" });
-        e.target.reset();
-        showToast("Notification mise en file !");
-      });
 
       document.getElementById("km-groups-inputs").innerHTML = GROUPS.map(g => `
         <div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3">
@@ -1635,8 +1512,82 @@
 
       document.getElementById("open-badges-btn").addEventListener("click", () => { renderBadges(); document.getElementById("badges-modal").classList.remove("hidden"); });
       document.getElementById("close-badges-modal").addEventListener("click", () => document.getElementById("badges-modal").classList.add("hidden"));
+      document.getElementById("close-edit-member-modal").addEventListener("click", () => { editingMemberId = null; document.getElementById("edit-member-modal").classList.add("hidden"); });
       document.getElementById("close-gpx-modal").addEventListener("click", () => document.getElementById("gpx-modal").classList.add("hidden"));
       document.getElementById("close-dayinfo-modal").addEventListener("click", () => document.getElementById("dayinfo-modal").classList.add("hidden"));
+
+      document.getElementById("enable-notif-btn").addEventListener("click", async () => {
+        if (!("Notification" in window)) return showToast("Notifications non supportées ici.", "error");
+        const perm = await Notification.requestPermission();
+        renderNotifStatus();
+        if (perm === "granted") {
+          showToast("Notifications activées !");
+          await showLocalNotif("MVN", "Les notifications sont activées sur cet appareil.");
+        } else {
+          showToast("Permission refusée ou bloquée.", "error");
+        }
+      });
+
+      ["alerts", "volunteers", "schoolJ1", "adminPush"].forEach(key => {
+        const idMap = { alerts: "pref-alerts", volunteers: "pref-volunteers", schoolJ1: "pref-school-j1", adminPush: "pref-admin-push" };
+        document.getElementById(idMap[key]).addEventListener("change", async (e) => {
+          const m = getCurrentMember();
+          const notifPrefs = { ...getNotifPrefs(m), [key]: e.target.checked };
+          await setDoc(doc(membersCol(), m.id), { notifPrefs: notifPrefs }, { merge: true });
+          allMembers = allMembers.map(item => item.id === m.id ? { ...item, notifPrefs: notifPrefs } : item);
+          showToast("Préférences enregistrées.");
+        });
+      });
+
+      document.getElementById("edit-member-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!editingMemberId) return;
+        const m = allMembers.find(item => item.id === editingMemberId);
+        if (!m) return;
+
+        const role = document.getElementById("edit-member-role").value;
+        if (m.role === "admin" && role !== "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
+          return showToast("Il doit rester au moins un administrateur.", "error");
+        }
+
+        const manualBadges = Array.from(document.querySelectorAll(".edit-badge-cb:checked")).map(cb => cb.value);
+        const rawKm = parseFloat(document.getElementById("edit-member-km").value);
+        const rawBonus = parseInt(document.getElementById("edit-member-bonus-activities").value, 10);
+
+        const payload = {
+          firstName: document.getElementById("edit-member-firstname").value.trim() || m.firstName || m.id,
+          lastName: document.getElementById("edit-member-lastname").value.trim(),
+          code: (document.getElementById("edit-member-code").value.trim() || m.code || "1234").toUpperCase(),
+          memberType: document.getElementById("edit-member-type").value,
+          group: document.getElementById("edit-member-group").value,
+          role: role,
+          isCoach: document.getElementById("edit-member-coach").checked,
+          totalKm: Number.isFinite(rawKm) ? Math.max(0, Math.round(rawKm * 10) / 10) : 0,
+          bonusActivities: Number.isFinite(rawBonus) ? Math.max(0, rawBonus) : 0,
+          manualBadges: manualBadges
+        };
+
+        try {
+          await setDoc(doc(membersCol(), editingMemberId), payload, { merge: true });
+        } catch (err) {
+          console.error("Erreur sauvegarde membre:", err);
+          return showToast("Erreur Firestore lors de la sauvegarde.", "error");
+        }
+
+        allMembers = allMembers.map(item => item.id === editingMemberId ? { ...item, ...payload } : item);
+        if (currentSession && currentSession.memberId === editingMemberId) {
+          currentSession = { ...currentSession, firstName: payload.firstName, role: payload.role };
+          const isAdmin = payload.role === "admin";
+          document.getElementById("nav-admin-btn").classList.toggle("hidden", !isAdmin);
+          document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-4", isAdmin);
+          document.getElementById("bottom-nav-grid").classList.toggle("grid-cols-3", !isAdmin);
+        }
+
+        document.getElementById("edit-member-modal").classList.add("hidden");
+        editingMemberId = null;
+        renderAll();
+        showToast(`Profil de ${payload.firstName} mis à jour !`);
+      });
 
       document.getElementById("gpx-add-form").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -1668,9 +1619,19 @@
         await setDoc(alertDoc(), alertBanner);
         renderHomeAlert();
         if (alertBanner.active && alertBanner.text) {
-          await triggerClubNotification({ title: "Alerte MVN", body: alertBanner.text, target: "all", type: "alert" });
+          await triggerClubNotification({ title: "MVN — Info / Alerte", body: alertBanner.text, target: "all", kind: "alerts" });
         }
-        showToast(alertBanner.active ? "Bannière activée & notifiée !" : "Bannière masquée.");
+        showToast(alertBanner.active ? "Bannière activée !" : "Bannière masquée.");
+      });
+
+      document.getElementById("admin-push-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const title = document.getElementById("push-title").value.trim();
+        const body = document.getElementById("push-body").value.trim();
+        const target = document.getElementById("push-target").value;
+        await triggerClubNotification({ title: title, body: body, target: target, kind: "adminPush" });
+        e.target.reset();
+        showToast("Notification envoyée !");
       });
 
       document.getElementById("km-distribute-btn").addEventListener("click", async () => {
@@ -1710,8 +1671,11 @@
           location: document.getElementById("event-location").value.trim(),
           createdAt: Date.now()
         };
-        if (cat === "ext") await setDoc(doc(extRandosCol(), "ext-" + Date.now()), payload);
-        else await setDoc(doc(eventsCol(), "ev-" + Date.now()), { ...payload, category: cat, participants: [], gpxFiles: [] });
+        if (cat === "ext") {
+          await setDoc(doc(extRandosCol(), "ext-" + Date.now()), payload);
+        } else {
+          await setDoc(doc(eventsCol(), "ev-" + Date.now()), { ...payload, category: cat, participants: [], gpxFiles: [] });
+        }
         e.target.reset();
         showToast("Sortie ajoutée !");
       });
@@ -1720,12 +1684,21 @@
         e.preventDefault();
         const fn = document.getElementById("code-firstname").value.trim();
         const ln = document.getElementById("code-lastname").value.trim();
-        const id = (fn.charAt(0) + ln).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+        const id = normalizeId(fn.charAt(0) + ln);
         const role = document.getElementById("code-role").value || "member";
         await setDoc(doc(membersCol(), id), {
-          firstName: fn, lastName: ln, code: document.getElementById("code-value").value.trim().toUpperCase(),
-          role, isCoach: document.getElementById("code-is-coach").checked, memberType: document.getElementById("code-member-type").value,
-          group: "", totalKm: 0, bonusActivities: 0, manualBadges: [], mustChangePassword: role === "admin", createdAt: Date.now()
+          firstName: fn,
+          lastName: ln,
+          code: document.getElementById("code-value").value.trim().toUpperCase(),
+          role,
+          isCoach: document.getElementById("code-is-coach").checked,
+          memberType: document.getElementById("code-member-type").value,
+          group: "",
+          totalKm: 0,
+          bonusActivities: 0,
+          manualBadges: [],
+          mustChangePassword: false,
+          createdAt: Date.now()
         });
         e.target.reset();
         showToast(`Compte créé (${id}) !`);
@@ -1738,28 +1711,35 @@
         if (newCode.length < 4) return showToast("Le code doit contenir au moins 4 caractères.", "error");
         if (newCode !== confirmCode) return showToast("Les deux codes ne correspondent pas.", "error");
         const m = getCurrentMember();
-        if (!m) return;
-        await updateDoc(doc(membersCol(), m.id), { code: newCode, mustChangePassword: false });
+        await setDoc(doc(membersCol(), m.id), { code: newCode, mustChangePassword: false }, { merge: true });
         document.getElementById("admin-password-modal").classList.add("hidden");
         showToast("Ton nouveau code Admin est enregistré !");
       });
 
       document.getElementById("admin-volunteer-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const volTitle = document.getElementById("vol-title").value.trim();
-        const volDate = document.getElementById("vol-date").value;
+        const title = document.getElementById("vol-title").value.trim();
+        const date = document.getElementById("vol-date").value;
         await setDoc(doc(volunteersCol(), "vol-" + Date.now()), {
-          title: volTitle, date: volDate, desc: document.getElementById("vol-desc").value.trim(), volunteers: [], createdAt: Date.now()
+          title: title,
+          date: date,
+          desc: document.getElementById("vol-desc").value.trim(),
+          volunteers: [],
+          createdAt: Date.now()
         });
-        await triggerClubNotification({ title: "Appel à bénévoles MVN", body: `${volTitle} (${formatDateFR(volDate)})`, target: "all", type: "volunteer" });
+        await triggerClubNotification({ title: "Appel à bénévoles", body: `${title} (${formatDateFR(date)})`, target: "all", kind: "volunteers" });
         e.target.reset();
-        showToast("Appel à bénévoles publié & notifié !");
+        showToast("Appel à bénévoles publié !");
       });
 
       document.getElementById("profile-idea-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const inp = document.getElementById("profile-idea-input");
-        await setDoc(doc(ideasCol(), "idea-" + Date.now()), { author: getCurrentMember().firstName, text: inp.value.trim(), createdAt: Date.now() });
+        await setDoc(doc(ideasCol(), "idea-" + Date.now()), {
+          author: getCurrentMember().firstName,
+          text: inp.value.trim(),
+          createdAt: Date.now()
+        });
         inp.value = "";
         showToast("Idée envoyée aux admins !");
       });
@@ -1780,48 +1760,26 @@
 
       document.getElementById("login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const normalizeId = (v) => (v || "")
-          .trim()
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[^a-z0-9]/g, "");
-
-        const rawUser = document.getElementById("login-username").value;
-        const u = normalizeId(rawUser);
+        const u = normalizeId(document.getElementById("login-username").value);
         const c = document.getElementById("login-code").value.trim().toUpperCase();
-
         let m = null;
         try {
           const snap = await getDoc(doc(membersCol(), u));
           if (snap.exists()) m = { id: snap.id, ...snap.data() };
         } catch (_) {}
+        if (!m) m = allMembers.find(item => normalizeId(item.id) === u || normalizeId(item.username) === u);
+        if (!m) m = DEFAULT_MEMBERS.find(item => normalizeId(item.id) === u);
 
-        if (!m && Array.isArray(allMembers) && allMembers.length > 0) {
-          m = allMembers.find(item =>
-            normalizeId(item.id) === u ||
-            normalizeId(item.username) === u ||
-            normalizeId((item.firstName || "").charAt(0) + (item.lastName || "")) === u
-          ) || null;
+        if (!m) return showToast("Identifiant ou code incorrect.", "error");
+        const isDefaultAdmin = u === "mbeylet" && c === "2403";
+        if (!isDefaultAdmin && (m.code || "").toUpperCase() !== c) {
+          return showToast("Identifiant ou code incorrect.", "error");
         }
-
-        if (!m) {
-          const def = DEFAULT_MEMBERS.find(item => normalizeId(item.id) === u);
-          if (def) m = { ...def };
+        if (u === "mbeylet" && m.role !== "admin") {
+          m = { ...m, role: "admin" };
+          try { await setDoc(doc(membersCol(), "mbeylet"), { role: "admin" }, { merge: true }); } catch (_) {}
         }
-
-        const storedCode = (m?.code || "").toString().trim().toUpperCase();
-        const defaultCode = (DEFAULT_MEMBERS.find(item => item.id === m?.id)?.code || "").toUpperCase();
-        const codeOk = !!m && (storedCode === c || (storedCode === "" && defaultCode === c));
-
-        if (!codeOk) return showToast("Identifiant ou code incorrect.", "error");
-        if (m.id === "mbeylet" && m.role !== "admin") {
-          m.role = "admin";
-          try {
-            await setDoc(doc(membersCol(), "mbeylet"), { role: "admin" }, { merge: true });
-          } catch (_) {}
-        }
-        currentSession = { memberId: m.id, firstName: m.firstName || m.id, role: m.role || "member" };
+        currentSession = { memberId: m.id, firstName: m.firstName || m.id, role: m.role };
         enterApp();
       });
 

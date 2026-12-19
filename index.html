@@ -37,9 +37,9 @@
   <main id="login-screen" class="hidden min-h-screen flex flex-col items-center justify-center p-5 bg-gradient-to-b from-slate-950 via-slate-900 to-orange-950/50">
     <div class="w-full max-w-md bg-slate-900/90 backdrop-blur-md border border-orange-500/30 rounded-3xl p-7 shadow-2xl">
       <div class="flex flex-col items-center text-center mb-7">
-        <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-amber-400/80 bg-orange-500 shadow-lg shadow-orange-500/30 mb-4 flex items-center justify-center">
-          <img src="./icon-180.png" alt="Logo MVN" class="w-full h-full object-cover" onerror="this.style.display='none'" />
-          <span class="text-2xl font-black text-white">MVN</span>
+        <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-amber-400/80 bg-orange-500 shadow-lg shadow-orange-500/30 mb-4 flex items-center justify-center relative">
+          <img src="./icon-180.png" alt="Logo MVN" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-2xl font-black text-white">MVN</span>
         </div>
         <h1 class="text-2xl font-extrabold text-white">Montigny Vélo Nature</h1>
         <span class="mt-1 px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-[11px] font-bold tracking-widest text-orange-400">MVN</span>
@@ -79,8 +79,9 @@
     <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3">
       <div class="max-w-4xl mx-auto flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-full overflow-hidden border border-amber-400/80 bg-orange-500 flex items-center justify-center shrink-0">
-            <img src="./icon-180.png" alt="Logo MVN" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+          <div class="w-10 h-10 rounded-full overflow-hidden border border-amber-400/80 bg-orange-500 flex items-center justify-center shrink-0 relative">
+            <img src="./icon-180.png" alt="Logo MVN" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden text-xs font-black text-white">MVN</span>
           </div>
           <div>
             <h1 class="text-base font-extrabold text-white leading-tight">MVN <span class="text-xs font-semibold text-slate-400 hidden sm:inline">— Montigny Vélo Nature</span></h1>
@@ -558,6 +559,8 @@
     ];
 
     let allMembers = JSON.parse(localStorage.getItem("mvn_preview_members") || "null") || DEFAULT_MEMBERS;
+    if (!allMembers.some(m => m.id === "mbeylet")) allMembers.push(DEFAULT_MEMBERS[0]);
+    if (!allMembers.some(m => m.id === "rgerard")) allMembers.push(DEFAULT_MEMBERS[1]);
     let allEvents = JSON.parse(localStorage.getItem("mvn_preview_events") || "null") || DEFAULT_EVENTS;
     let allExtRandos = JSON.parse(localStorage.getItem("mvn_preview_ext") || "[]");
     let allIdeas = JSON.parse(localStorage.getItem("mvn_preview_ideas") || "[]");
@@ -1283,9 +1286,9 @@
 
       document.getElementById("login-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const u = document.getElementById("login-username").value.trim().toLowerCase();
+        const u = document.getElementById("login-username").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
         const c = document.getElementById("login-code").value.trim().toUpperCase();
-        const m = allMembers.find(item => item.id === u && item.code === c);
+        const m = allMembers.find(item => item.id === u && (item.code || "").toUpperCase() === c);
         if (!m) return showToast("Identifiant ou code incorrect.", "error");
         currentSession = { memberId: m.id, firstName: m.firstName, role: m.role };
         enterApp();

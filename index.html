@@ -553,9 +553,8 @@
     ];
 
     const DEFAULT_MEMBERS = [
-      { id: "admin", firstName: "Admin", lastName: "MVN", code: "ADMIN", role: "admin", isCoach: true, memberType: "adulte", group: "Groupe 6", totalKm: 0 },
-      { id: "jdupont", firstName: "Julie", lastName: "Dupont", code: "1234", role: "member", isCoach: false, memberType: "jeune_samedi", group: "Groupe 2", totalKm: 0 },
-      { id: "lmarin", firstName: "Léo", lastName: "Marin", code: "5678", role: "member", isCoach: false, memberType: "jeune_mercredi", group: "Groupe 1", totalKm: 0 }
+      { id: "mbeylet", firstName: "Maxime", lastName: "Beylet", code: "2403", role: "admin", isCoach: true, memberType: "adulte", group: "", totalKm: 0 },
+      { id: "rgerard", firstName: "Romain", lastName: "Gérard", code: "1103", role: "member", isCoach: false, memberType: "jeune_samedi", group: "", totalKm: 0 }
     ];
 
     let allMembers = JSON.parse(localStorage.getItem("mvn_preview_members") || "null") || DEFAULT_MEMBERS;
@@ -566,7 +565,7 @@
     let alertBanner = JSON.parse(localStorage.getItem("mvn_preview_alert") || "null") || { active: false, type: "info", text: "" };
     let savedAccounts = JSON.parse(localStorage.getItem("mvn_preview_saved_accounts") || "[]");
 
-    let currentSession = { memberId: "admin", firstName: "Admin", role: "admin" };
+    let currentSession = null;
     let activeGpxEventId = null;
     let activeDayInfoEventId = null;
     let showAllHomeEvents = false;
@@ -1287,12 +1286,15 @@
         const u = document.getElementById("login-username").value.trim().toLowerCase();
         const c = document.getElementById("login-code").value.trim().toUpperCase();
         const m = allMembers.find(item => item.id === u && item.code === c);
-        if (!m) return showToast("Identifiant ou code incorrect (ex: jdupont / 1234).", "error");
+        if (!m) return showToast("Identifiant ou code incorrect.", "error");
         currentSession = { memberId: m.id, firstName: m.firstName, role: m.role };
         enterApp();
       });
 
-      enterApp();
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      document.getElementById("quick-login-box").classList.add("hidden");
+      document.getElementById("login-form").classList.remove("hidden");
     }
 
     init();

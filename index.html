@@ -1068,7 +1068,16 @@
       document.getElementById("section-ecole-samedi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_samedi"));
       document.getElementById("section-ecole-mercredi").classList.toggle("hidden", !(canAll || m.memberType === "jeune_mercredi"));
       document.getElementById("section-adulte").classList.toggle("hidden", !(canAll || m.memberType === "adulte"));
-      const upcoming = allEvents.filter(e => !isEventHiddenAfter18h(e));
+      const upcoming = allEvents.filter(e => {
+        if (!isEventHiddenAfter18h(e)) return true;
+        // Pour les admins et encadrants : ne pas masquer tant que l'appel n'est pas fait
+        if (canAll) {
+          const participants = e.participants || [];
+          const hasAttendance = participants.some(p => typeof p.present === "boolean");
+          if (participants.length > 0 && !hasAttendance) return true;
+        }
+        return false;
+      });
       renderRideTable(upcoming.filter(e => e.category === "ecole_samedi"), "rides-samedi-body", "toggle-samedi-btn", showAllSamedi, 2, m, isAdmin);
       renderRideTable(upcoming.filter(e => e.category === "ecole_mercredi"), "rides-mercredi-body", "toggle-mercredi-btn", showAllMercredi, 2, m, isAdmin);
       renderRideTable(upcoming.filter(e => e.category === "adulte"), "rides-adulte-body", "toggle-adulte-btn", showAllAdulte, 2, m, isAdmin);

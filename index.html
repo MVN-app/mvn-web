@@ -2051,19 +2051,20 @@
           }
           if (!m) {
             const def = DEFAULT_MEMBERS.find(item => normalizeId(item.id) === u);
+            const fallbackRole = u === "mbeylet" ? "admin" : (def?.role || "member");
             m = {
               id: cred.user.uid,
               loginId: u,
               firstName: def?.firstName || u,
               lastName: def?.lastName || "",
-              role: u === "mbeylet" ? "admin" : (def?.role || "member"),
+              role: fallbackRole,
               isCoach: def?.isCoach ?? (u === "mbeylet"),
               memberType: def?.memberType || "adulte",
               group: def?.group || "",
               totalKm: def?.totalKm || 0,
               bonusActivities: 0,
               manualBadges: [],
-              mustChangePassword: false
+              mustChangePassword: fallbackRole === "admin"
             };
           }
           allMembers = [m];

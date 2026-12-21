@@ -135,7 +135,7 @@
               <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Bienvenue</span>
               <span id="home-group-badge" class="text-[10px] font-bold bg-slate-950/35 px-2 py-0.5 rounded-full">Sans groupe</span>
             </div>
-            <h2 id="home-greeting" class="text-lg sm:text-2xl font-extrabold">Bonjour !</h2>
+            <h2 id="home-greeting" class="text-base sm:text-lg font-extrabold">Bonjour !</h2>
             <p class="text-[11px] sm:text-xs text-orange-50/90 mt-1">Retrouve les sorties, bénévoles et infos du club.</p>
           </div>
 
@@ -426,6 +426,20 @@
                 <option value="jeune_mercredi">Jeune (Mercredi)</option>
                 <option value="adulte">Adulte</option>
               </select>
+              <select id="code-group" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                <option value="">Sans groupe</option>
+                <option value="Groupe 1">Groupe 1</option>
+                <option value="Groupe 2">Groupe 2</option>
+                <option value="Groupe 3">Groupe 3</option>
+                <option value="Groupe 4">Groupe 4</option>
+                <option value="Groupe 5">Groupe 5</option>
+                <option value="Groupe 6">Groupe 6</option>
+                <option value="Sportif">Sportif (Adulte)</option>
+                <option value="Loisir sportif">Loisir sportif (Adulte)</option>
+                <option value="Loisir">Loisir (Adulte)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <select id="code-role" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
                 <option value="member">Membre</option>
                 <option value="admin">Admin</option>
@@ -593,6 +607,86 @@
     </form>
   </div>
 
+  <!-- MODALE CHOIX GROUPE ADULTE -->
+  <div id="adult-group-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-slate-900 border border-emerald-500/40 rounded-3xl p-5 space-y-3 text-center">
+      <h3 class="text-base font-extrabold text-white">🚵 Choisis ton groupe</h3>
+      <p class="text-xs text-slate-400">Avec quel groupe souhaites-tu rouler ?</p>
+      <div class="space-y-2">
+        <button type="button" data-adult-group="Sportif" class="adult-group-choice w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-sm">Sportif</button>
+        <button type="button" data-adult-group="Loisir sportif" class="adult-group-choice w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-bold text-sm">Loisir sportif</button>
+        <button type="button" data-adult-group="Loisir" class="adult-group-choice w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-sm">Loisir</button>
+      </div>
+      <button id="cancel-adult-group-btn" type="button" class="w-full py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-400">Annuler</button>
+    </div>
+  </div>
+
+  <!-- MODALE INSCRITS (ADMIN) -->
+  <div id="participants-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[80vh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="participants-modal-title" class="text-base font-extrabold text-white truncate">👥 Inscrits</h3>
+        <button id="close-participants-modal" type="button" class="px-3 py-1 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
+      </div>
+      <div id="participants-modal-list" class="space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- MODALE MESSAGERIE RECO DE THIERRY -->
+  <div id="ext-chat-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[85vh] flex flex-col bg-slate-900 border border-teal-500/40 rounded-3xl p-5 gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="ext-chat-title" class="text-sm font-extrabold text-white truncate">💬 Discussion</h3>
+        <button id="close-ext-chat-modal" type="button" class="px-3 py-1 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
+      </div>
+      <div id="ext-chat-messages" class="flex-1 overflow-y-auto custom-scroll space-y-2 min-h-[180px] max-h-[50vh] pr-1"></div>
+      <form id="ext-chat-form" class="flex gap-2">
+        <input id="ext-chat-input" type="text" required maxlength="300" placeholder="Covoiturage, heure de départ..." class="flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-teal-500 text-slate-950 font-bold text-xs">Envoyer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE ÉDITION SORTIE (ADMIN) -->
+  <div id="edit-event-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="edit-event-form" class="w-full max-w-sm bg-slate-900 border border-sky-500/40 rounded-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">✏️ Modifier la sortie</h3>
+        <button id="close-edit-event-modal" type="button" class="px-2.5 py-1 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Fermer</button>
+      </div>
+      <input id="edit-ev-title" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+      <input id="edit-ev-date" type="date" required class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+      <input id="edit-ev-location" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white" />
+      <select id="edit-ev-category" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+        <option value="ecole_samedi">École vélo (Samedi)</option>
+        <option value="ecole_mercredi">École vélo (Mercredi)</option>
+        <option value="adulte">Sortie Adulte</option>
+        <option value="other">Autre événement</option>
+      </select>
+      <select id="edit-ev-specialty" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+        <option value="">Aucune spécialité</option>
+        <option value="criterium">🔧 Préparation critérium (Samedi)</option>
+        <option value="routiere">🚦 Préparation routière (Mercredi)</option>
+      </select>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm">Enregistrer les modifications</button>
+    </form>
+  </div>
+
+  <!-- MODALE CONFIRMATION (DOUBLE SÉCURITÉ) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-slate-900 border border-rose-500/40 rounded-3xl p-5 space-y-4 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-2xl mx-auto">⚠️</div>
+      <div class="space-y-1">
+        <h3 id="confirm-modal-title" class="text-base font-extrabold text-white">Confirmer la suppression</h3>
+        <p id="confirm-modal-text" class="text-xs text-slate-400 leading-relaxed">Cette action est définitive.</p>
+      </div>
+      <div class="flex gap-2">
+        <button id="confirm-modal-cancel" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">Annuler</button>
+        <button id="confirm-modal-ok" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-xs font-bold text-white">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -618,7 +712,6 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    // Instance secondaire pour créer un compte sans déconnecter l'admin
     const secondaryApp = initializeApp(firebaseConfig, "secondary");
     const secondaryAuth = getAuth(secondaryApp);
     const db = getFirestore(app);
@@ -636,6 +729,8 @@
     const alertDoc = () => doc(db, "artifacts", APP_DATA_ROOT, "public", "data", "config", "alertBanner");
 
     const GROUPS = ["Groupe 1", "Groupe 2", "Groupe 3", "Groupe 4", "Groupe 5", "Groupe 6"];
+    const ADULT_GROUPS = ["Sportif", "Loisir sportif", "Loisir"];
+    const ALL_GROUPS = [...GROUPS, ...ADULT_GROUPS];
     const MEMBER_TYPES = { jeune_samedi: "Jeune (Samedi)", jeune_mercredi: "Jeune (Mercredi)", adulte: "Adulte" };
 
     const DEFAULT_MEMBERS = [
@@ -656,6 +751,10 @@
     let activeDayInfoEventId = null;
     let activeEditMemberId = null;
     let activeAttendanceEventId = null;
+    let activeEditEventId = null;
+    let activeExtChatId = null;
+    let pendingAdultEventId = null;
+    let pendingConfirmAction = null;
     let showAllHomeEvents = false;
     let showAllSamedi = false;
     let showAllMercredi = false;
@@ -665,7 +764,6 @@
     let listenersStarted = false;
     let swRegistration = null;
 
-    // --- PROTECTION XSS ---
     function esc(value) {
       return String(value ?? "")
         .replace(/&/g, "&amp;")
@@ -680,9 +778,7 @@
       if (!s) return "";
       try {
         const parsed = new URL(s, window.location.origin);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-          return parsed.href;
-        }
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
       } catch (_) {}
       return "";
     }
@@ -704,6 +800,13 @@
       el.textContent = msg;
       c.appendChild(el);
       setTimeout(() => el.remove(), 3500);
+    }
+
+    function openConfirmModal(title, text, onConfirm) {
+      pendingConfirmAction = onConfirm;
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-text").textContent = text;
+      document.getElementById("confirm-modal").classList.remove("hidden");
     }
 
     function getTodayISO() {
@@ -742,6 +845,16 @@
       return false;
     }
 
+    // L'appel n'est disponible qu'à partir de 16h le jour de la sortie (ou les jours suivants)
+    function isAttendanceOpen(ev) {
+      if (!ev?.date) return false;
+      const now = new Date();
+      const today = getTodayISO();
+      if (ev.date < today) return true;
+      if (ev.date === today && now.getHours() >= 16) return true;
+      return false;
+    }
+
     function getCurrentMember() {
       return allMembers.find(m => m.id === currentSession?.memberId) || DEFAULT_MEMBERS[0];
     }
@@ -750,7 +863,6 @@
       return Math.floor(coaches / 2) * 12;
     }
 
-    // Retourne true si le membre compte pour cette sortie (si l'appel a été fait, il doit être présent)
     function isParticipantValidated(ev, memberId) {
       const participants = ev.participants || [];
       const entry = participants.find(p => p.memberId === memberId);
@@ -838,11 +950,9 @@
       }
     }
 
-    // --- FIRESTORE LISTENERS ---
     function startFirestoreListeners(isAdmin) {
       if (listenersStarted) return;
       listenersStarted = true;
-
       const onErr = (label) => (err) => console.warn(`Firestore (${label}):`, err?.code || err?.message);
 
       onSnapshot(membersCol(), (snap) => {
@@ -957,6 +1067,51 @@
       });
     };
 
+    window.deleteVolunteer = async function(id) {
+      const v = allVolunteers.find(item => item.id === id);
+      openConfirmModal(
+        "Supprimer cet appel ?",
+        `Veux-tu vraiment supprimer « ${v?.title || "cet appel"} » ?`,
+        async () => {
+          await deleteDoc(doc(volunteersCol(), id));
+          showToast("Appel supprimé.", "info");
+        }
+      );
+    };
+    window.deleteEvent = async function(id) {
+      const ev = allEvents.find(item => item.id === id);
+      openConfirmModal(
+        "Supprimer cette sortie ?",
+        `Veux-tu vraiment supprimer « ${ev?.title || "cette sortie"} » ?`,
+        async () => {
+          await deleteDoc(doc(eventsCol(), id));
+          showToast("Sortie supprimée.", "info");
+        }
+      );
+    };
+    window.deleteMember = async function(memberId) {
+      const m = allMembers.find(item => item.id === memberId);
+      if (!m) return;
+      if (memberId === currentSession?.memberId) {
+        return showToast("Impossible de supprimer ton propre compte actif.", "error");
+      }
+      if (m.role === "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
+        return showToast("Il doit rester au moins un admin.", "error");
+      }
+      openConfirmModal(
+        "Supprimer ce membre ?",
+        `Veux-tu vraiment supprimer « ${m.firstName || m.id} ${m.lastName || ""} » de Firestore ?`.trim(),
+        async () => {
+          try {
+            await deleteDoc(doc(membersCol(), memberId));
+            showToast(`${m.firstName || m.id} supprimé de Firestore.`, "info");
+          } catch (err) {
+            showToast("Erreur suppression : " + (err?.code || err?.message), "error");
+          }
+        }
+      );
+    };
+
     window.switchAdminTab = function(tab) {
       ["groups", "km", "events", "codes", "ideas", "volunteers"].forEach(t => document.getElementById(`admin-panel-${t}`)?.classList.toggle("hidden", t !== tab));
       document.querySelectorAll(".admin-tab-btn").forEach(btn => {
@@ -989,14 +1144,27 @@
       renderHomeNotifPrompt();
       renderHomeAlert();
       const m = getCurrentMember();
-      document.getElementById("header-user-badge").textContent = `${m.firstName} • ${m.role === "admin" ? "Admin" : (m.group || "Sans groupe")}`;
+      const isAdmin = m.role === "admin";
+      const canSeeAdult = isAdmin || m.isCoach || m.memberType === "adulte";
+      document.getElementById("header-user-badge").textContent = `${m.firstName} • ${isAdmin ? "Admin" : (m.group || "Sans groupe")}`;
       document.getElementById("home-greeting").textContent = `Bonjour, ${m.firstName} !`;
       document.getElementById("home-group-badge").textContent = m.group || "Sans groupe";
 
       const extEl = document.getElementById("home-ext-randos-list");
       extEl.innerHTML = allExtRandos.length === 0
         ? `<div class="rounded-2xl bg-slate-950/30 border border-teal-300/20 p-3 text-center text-[11px] text-teal-100/90">Aucune rando pour le moment (0).</div>`
-        : allExtRandos.map(r => `<div class="rounded-2xl bg-slate-950/35 border border-teal-300/25 p-2.5 text-xs"><p class="font-bold text-white">${esc(r.title)}</p><p class="text-[10px] text-teal-200">${esc(formatDateFR(r.date))}</p></div>`).join("");
+        : allExtRandos.map(r => {
+            const joined = (r.participants || []).some(p => p.memberId === m.id);
+            const msgCount = (r.messages || []).length;
+            return `<div class="rounded-2xl bg-slate-950/35 border border-teal-300/25 p-2 text-[11px] space-y-1.5">
+              <div><p class="font-bold text-white leading-tight">${esc(r.title)}</p><p class="text-[10px] text-teal-200">${esc(formatDateFR(r.date))} • ${(r.participants || []).length} inscrit(s)</p></div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="toggleExtRando('${esc(r.id)}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${joined ? "bg-rose-500/25 text-rose-200 border border-rose-500/30" : "bg-teal-400 text-slate-950"}">${joined ? "Retirer" : "S'inscrire"}</button>
+                <button type="button" onclick="openExtChatModal('${esc(r.id)}')" class="px-2.5 py-1 rounded-lg bg-teal-500/25 border border-teal-400/40 text-teal-100 text-[10px] font-bold" title="Discussion">💬${msgCount > 0 ? ` ${msgCount}` : ""}</button>
+                ${isAdmin ? `<button type="button" onclick="openParticipantsModal('${esc(r.id)}', true)" class="px-2 py-1 rounded-lg bg-slate-900/70 text-white text-[10px] font-bold" title="Inscrits">👥</button>` : ""}
+              </div>
+            </div>`;
+          }).join("");
 
       const volEl = document.getElementById("home-volunteers-list");
       volEl.innerHTML = allVolunteers.length === 0
@@ -1012,13 +1180,28 @@
         const cat = (e.category || "").toLowerCase();
         const title = (e.title || "").toLowerCase();
         if (cat === "ecole_samedi" || cat === "ecole_mercredi") return false;
+        if (cat === "adulte" && !canSeeAdult) return false;
         if (title.includes("école vélo") || title.includes("école de vélo") || title.includes("ecole velo") || title.includes("ecole de velo")) return false;
         return true;
       });
       const shown = showAllHomeEvents ? upcoming : upcoming.slice(0, 2);
       document.getElementById("home-events-list").innerHTML = shown.length === 0
         ? `<p class="text-xs text-slate-400">Aucun événement à venir.</p>`
-        : shown.map(ev => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5 flex items-center justify-between gap-3"><div><span class="text-[10px] font-bold text-orange-400 uppercase">${esc(formatDateFR(ev.date))}</span><p class="text-sm font-bold text-white">${esc(ev.title)}</p><p class="text-[11px] text-slate-400">${esc(ev.location || "")}</p></div><span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-700 text-slate-200 shrink-0">${(ev.participants || []).length} inscrit(s)</span></div>`).join("");
+        : shown.map(ev => {
+            const joined = (ev.participants || []).some(p => p.memberId === m.id);
+            const closed = isSaturdayClosed(ev);
+            return `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/80 p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold text-orange-400 uppercase">${esc(formatDateFR(ev.date))}</span>
+                <p class="text-sm font-bold text-white truncate">${esc(ev.title)}</p>
+                <p class="text-[11px] text-slate-400 truncate">${esc(ev.location || "")} • ${(ev.participants || []).length} inscrit(s)</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${isAdmin ? `<button type="button" onclick="openParticipantsModal('${esc(ev.id)}', false)" class="px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold" title="Voir les inscrits">👥</button>` : ""}
+                ${closed ? `<span class="px-2.5 py-1.5 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">Clôturé</span>` : `<button type="button" onclick="toggleRide('${esc(ev.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${joined ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${joined ? "Retirer" : "M'inscrire"}</button>`}
+              </div>
+            </div>`;
+          }).join("");
       const toggleBtn = document.getElementById("home-events-toggle-btn");
       if (upcoming.length > 2) { toggleBtn.classList.remove("hidden"); toggleBtn.textContent = showAllHomeEvents ? "Masquer les autres événements" : `Voir tout l'agenda (+${upcoming.length - 2})`; }
       else toggleBtn.classList.add("hidden");
@@ -1045,8 +1228,16 @@
       const infoBtn = isEcole && (hasInfo || isAdmin) ? `<button type="button" onclick="openDayInfoModal('${safeEvId}')" class="mt-1 ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-bold text-sky-300">📸 ${hasInfo ? "Info / photo" : "+ Photo"}</button>` : "";
       const canCheck = isAdmin || member.isCoach;
       const presentCount = participants.filter(p => p.present === true).length;
-      const attendanceBtn = canCheck && participants.length > 0 ? `<button type="button" onclick="openAttendanceModal('${safeEvId}')" class="mt-1 ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">✅ Appel (${presentCount}/${participants.length})</button>` : "";
-      const countHtml = isEcole ? `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span><div class="text-[10px] ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>` : `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span>`;
+      const attendanceOpen = isAttendanceOpen(ev);
+      const attendanceBtn = canCheck && participants.length > 0 && attendanceOpen
+        ? `<button type="button" onclick="openAttendanceModal('${safeEvId}')" class="mt-1 ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">✅ Appel (${presentCount}/${participants.length})</button>`
+        : "";
+      const viewParticipantsBtn = participants.length > 0
+        ? `<button type="button" onclick="openParticipantsModal('${safeEvId}', false)" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-600 text-[10px] font-bold text-slate-200 hover:bg-slate-700">👥 Voir les inscrits</button>`
+        : "";
+      const countHtml = isEcole
+        ? `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span><div class="text-[10px] ${coaches < 2 ? "text-rose-400" : "text-emerald-400"}">${coaches} enc. • ${youths}/${cap} j.</div>${viewParticipantsBtn}`
+        : `<span class="font-bold text-slate-200">${participants.length} inscrit(s)</span><div>${viewParticipantsBtn}</div>`;
       const actionHtml = closed ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">Clôturé (15h)</span>` : blocked ? `<span class="px-2.5 py-1 rounded-xl bg-slate-700 text-slate-400 text-[10px] font-bold">${coaches < 2 ? `${coaches}/2 enc.` : "Complet"}</span>` : `<button type="button" onclick="toggleRide('${safeEvId}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold ${myEntry ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-orange-500 text-slate-950"}">${myEntry ? "Retirer" : "M'inscrire"}</button>`;
       return `<tr><td class="py-3 px-3 whitespace-nowrap font-bold text-orange-400">${esc(formatDateFR(ev.date))}</td><td class="py-3 px-3 min-w-[220px]"><div class="font-bold text-white flex flex-wrap items-center">${esc(ev.title)}${specBadge}</div><div class="text-[10px] text-slate-400">${esc(ev.location || "")}</div><div class="flex flex-wrap items-center gap-1">${gpxBtn}${infoBtn}${attendanceBtn}</div></td><td class="py-3 px-3 whitespace-nowrap">${countHtml}</td><td class="py-3 px-3 text-right whitespace-nowrap">${actionHtml}</td></tr>`;
     }
@@ -1070,7 +1261,6 @@
       document.getElementById("section-adulte").classList.toggle("hidden", !(canAll || m.memberType === "adulte"));
       const upcoming = allEvents.filter(e => {
         if (!isEventHiddenAfter18h(e)) return true;
-        // Pour les admins et encadrants : ne pas masquer tant que l'appel n'est pas fait
         if (canAll) {
           const participants = e.participants || [];
           const hasAttendance = participants.some(p => typeof p.present === "boolean");
@@ -1125,7 +1315,6 @@
       `).join("");
     }
 
-    // --- ADMIN ---
     function renderAdmin() {
       const membersEl = document.getElementById("admin-members-list");
       if (membersEl) {
@@ -1133,13 +1322,20 @@
           const isAdminRole = m.role === "admin";
           const safeId = esc(m.id);
           return `
-            <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3.5 flex items-center justify-between gap-2">
-              <button type="button" onclick="openMemberModal('${safeId}')" class="flex-1 text-left">
-                <p class="text-sm font-extrabold text-white">${esc(m.firstName || m.id)} ${esc(m.lastName || "")}</p>
-                <p class="text-[11px] text-slate-400">${esc(m.group || "Sans groupe")} • ${isAdminRole ? "Admin" : (m.isCoach ? "Encadrant" : "Membre")} • <span class="text-orange-400 font-bold">${esc(m.totalKm || 0)} km</span></p>
+            <div class="rounded-2xl bg-slate-800/90 border border-slate-700/80 p-3 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="openMemberModal('${safeId}')" class="flex-1 min-w-[140px] text-left">
+                <p class="text-sm font-extrabold text-white truncate">${esc(m.firstName || m.id)} ${esc(m.lastName || "")}</p>
+                <p class="text-[11px] text-slate-400">${isAdminRole ? "Admin" : (m.isCoach ? "Encadrant" : "Membre")} • <span class="text-orange-400 font-bold">${esc(m.totalKm || 0)} km</span></p>
               </button>
+              <select onchange="updateMemberGroup('${safeId}', this.value)" class="px-2 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] text-white">
+                <option value="">Sans groupe</option>
+                ${ALL_GROUPS.map(g => `<option value="${esc(g)}" ${m.group === g ? "selected" : ""}>${esc(g)}</option>`).join("")}
+              </select>
               <button type="button" onclick="toggleMemberRole('${safeId}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold shrink-0 border ${isAdminRole ? "bg-rose-500/15 border-rose-500/40 text-rose-300" : "bg-sky-500/15 border-sky-500/40 text-sky-300"}">
                 ${isAdminRole ? "Rétrograder" : "Passer Admin"}
+              </button>
+              <button type="button" onclick="deleteMember('${safeId}')" class="px-2.5 py-1.5 rounded-xl text-[10px] font-bold shrink-0 bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30">
+                Suppr.
               </button>
             </div>
           `;
@@ -1154,7 +1350,17 @@
       }
 
       const evEl = document.getElementById("admin-events-list");
-      if (evEl) evEl.innerHTML = allEvents.map(ev => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-bold text-white">${esc(formatDateFR(ev.date))} — ${esc(ev.title)}</p><p class="text-[10px] text-slate-400">${esc(ev.location || "")}</p></div><button type="button" onclick="deleteEvent('${esc(ev.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button></div>`).join("");
+      if (evEl) evEl.innerHTML = allEvents.map(ev => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-white truncate">${esc(formatDateFR(ev.date))} — ${esc(ev.title)}</p>
+          <p class="text-[10px] text-slate-400 truncate">${esc(ev.location || "")} • ${(ev.participants || []).length} inscrit(s)</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="openParticipantsModal('${esc(ev.id)}', false)" class="px-2 py-1 rounded-xl bg-slate-900 border border-slate-600 text-slate-200 text-[10px] font-bold" title="Inscrits">👥</button>
+          <button type="button" onclick="openEditEventModal('${esc(ev.id)}')" class="px-2.5 py-1 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-bold">Modif.</button>
+          <button type="button" onclick="deleteEvent('${esc(ev.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold">Suppr.</button>
+        </div>
+      </div>`).join("");
 
       const codesEl = document.getElementById("admin-codes-list");
       if (codesEl) codesEl.innerHTML = allMembers.map(m => `<div class="rounded-2xl bg-slate-800/80 border border-slate-700/70 p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-bold text-white">${esc(m.firstName || m.id)} ${esc(m.lastName || "")} <span class="text-slate-400">(${esc(m.loginId || m.id)})</span></p><p class="text-[10px] text-emerald-400 font-semibold">Compte sécurisé Firebase Auth</p></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-300">${m.role === "admin" ? "Admin" : "Membre"}</span></div>`).join("");
@@ -1190,7 +1396,7 @@
       document.getElementById("edit-member-km").value = m.totalKm || 0;
       document.getElementById("edit-member-bonus").value = m.bonusActivities || 0;
       const grpSel = document.getElementById("edit-member-group");
-      grpSel.innerHTML = `<option value="">Sans groupe</option>` + GROUPS.map(g => `<option value="${esc(g)}" ${m.group === g ? "selected" : ""}>${esc(g)}</option>`).join("");
+      grpSel.innerHTML = `<option value="">Sans groupe</option>` + ALL_GROUPS.map(g => `<option value="${esc(g)}" ${m.group === g ? "selected" : ""}>${esc(g)}</option>`).join("");
       document.getElementById("edit-member-role").value = m.role === "admin" ? "admin" : "member";
       document.getElementById("edit-member-coach").checked = !!m.isCoach;
       document.getElementById("admin-member-modal").classList.remove("hidden");
@@ -1209,11 +1415,142 @@
         if (coaches < 2) return showToast("Il faut au moins 2 encadrants.", "error");
         if (youths >= getEcoleCapacity(coaches)) return showToast("Séance complète.", "error");
       }
-      if (idx >= 0) participants.splice(idx, 1);
-      else participants.push({ memberId: m.id, name: m.firstName, isCoach: !!m.isCoach, coachGroup: "" });
-      await updateDoc(doc(eventsCol(), eventId), { participants });
-      showToast(idx >= 0 ? "Désinscription enregistrée." : "Inscription confirmée !");
+      if (idx >= 0) {
+        participants.splice(idx, 1);
+        await updateDoc(doc(eventsCol(), eventId), { participants });
+        showToast("Désinscription enregistrée.");
+      } else if (ev.category === "adulte") {
+        pendingAdultEventId = eventId;
+        document.getElementById("adult-group-modal").classList.remove("hidden");
+      } else {
+        participants.push({ memberId: m.id, name: m.firstName, isCoach: !!m.isCoach, coachGroup: "", group: m.group || "" });
+        await updateDoc(doc(eventsCol(), eventId), { participants });
+        showToast("Inscription confirmée !");
+      }
     };
+
+    window.updateMemberGroup = async function(memberId, group) {
+      try {
+        await updateDoc(doc(membersCol(), memberId), { group });
+        showToast("Groupe mis à jour !");
+      } catch (err) {
+        showToast("Erreur : " + (err?.code || err?.message), "error");
+      }
+    };
+
+    window.toggleExtRando = async function(randoId) {
+      const r = allExtRandos.find(item => item.id === randoId);
+      const m = getCurrentMember();
+      if (!r || !m) return;
+      const participants = [...(r.participants || [])];
+      const idx = participants.findIndex(p => p.memberId === m.id);
+      if (idx >= 0) participants.splice(idx, 1);
+      else participants.push({ memberId: m.id, name: m.firstName });
+      await updateDoc(doc(extRandosCol(), randoId), { participants });
+      showToast(idx >= 0 ? "Désinscription rando." : "Inscrit à la reco !");
+    };
+
+    window.openParticipantsModal = function(id, isExt) {
+      const item = (isExt ? allExtRandos : allEvents).find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("participants-modal-title").textContent = `👥 ${item.title}`;
+      const list = item.participants || [];
+      if (list.length === 0) {
+        document.getElementById("participants-modal-list").innerHTML = `<p class="text-xs text-slate-400">Aucun inscrit pour le moment.</p>`;
+      } else {
+        const youths = list.filter(p => !p.isCoach);
+        const coaches = list.filter(p => !!p.isCoach);
+
+        const order = [...GROUPS, ...ADULT_GROUPS, "Sans groupe"];
+        const groupedYouths = {};
+        for (const p of youths) {
+          const member = allMembers.find(m => m.id === p.memberId);
+          const grp = p.group || p.coachGroup || member?.group || "Sans groupe";
+          if (!groupedYouths[grp]) groupedYouths[grp] = [];
+          groupedYouths[grp].push(p);
+        }
+        const sortedGroups = order.filter(g => groupedYouths[g]?.length > 0);
+        Object.keys(groupedYouths).forEach(g => { if (!sortedGroups.includes(g)) sortedGroups.push(g); });
+
+        const youthsHtml = `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between px-1">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-orange-400">🚴 Jeunes / Membres</p>
+              <span class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[10px] font-bold">${youths.length}</span>
+            </div>
+            ${youths.length === 0
+              ? `<p class="text-xs text-slate-400 px-1">Aucun jeune inscrit.</p>`
+              : sortedGroups.map(grp => {
+                  const membersInGrp = groupedYouths[grp].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+                  return `
+                    <details class="rounded-2xl bg-slate-800/80 border border-slate-700 overflow-hidden" open>
+                      <summary class="cursor-pointer list-none px-3.5 py-2.5 flex items-center justify-between text-xs font-extrabold text-orange-400 bg-slate-900/70">
+                        <span>${esc(grp)}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px]">${membersInGrp.length}</span>
+                      </summary>
+                      <div class="p-2 space-y-1.5">
+                        ${membersInGrp.map(p => `<div class="px-2.5 py-2 rounded-xl bg-slate-900/60 text-xs font-bold text-white flex justify-between"><span>${esc(p.name)}</span><span class="text-[10px] text-slate-400">${esc(grp)}</span></div>`).join("")}
+                      </div>
+                    </details>
+                  `;
+                }).join("")
+            }
+          </div>
+        `;
+
+        const coachesSorted = coaches.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+        const coachesHtml = `
+          <div class="space-y-1.5 pt-2 border-t border-slate-800">
+            <div class="flex items-center justify-between px-1">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">🦺 Encadrants</p>
+              <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold">${coaches.length}</span>
+            </div>
+            ${coachesSorted.length === 0
+              ? `<p class="text-xs text-slate-400 px-1">Aucun encadrant inscrit.</p>`
+              : `<div class="space-y-1.5">${coachesSorted.map(p => {
+                  const member = allMembers.find(m => m.id === p.memberId);
+                  const grp = p.coachGroup || p.group || member?.group || "";
+                  return `<div class="px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs font-bold text-white flex justify-between"><span>${esc(p.name)}</span><span class="text-[10px] text-sky-300">${grp ? esc(grp) : "Encadrant"}</span></div>`;
+                }).join("")}</div>`
+            }
+          </div>
+        `;
+
+        document.getElementById("participants-modal-list").innerHTML = youthsHtml + coachesHtml;
+      }
+      document.getElementById("participants-modal").classList.remove("hidden");
+    };
+
+    window.openExtChatModal = function(randoId) {
+      activeExtChatId = randoId;
+      const r = allExtRandos.find(x => x.id === randoId);
+      if (!r) return;
+      document.getElementById("ext-chat-title").textContent = `💬 ${r.title}`;
+      const msgs = r.messages || [];
+      document.getElementById("ext-chat-messages").innerHTML = msgs.length === 0
+        ? `<p class="text-xs text-slate-400">Aucun message. Lance la discussion (covoiturage, départ…) !</p>`
+        : msgs.map(msg => `<div class="p-2.5 rounded-2xl bg-slate-800 text-xs"><p class="font-bold text-teal-300">${esc(msg.author)}</p><p class="text-white mt-0.5">${esc(msg.text)}</p></div>`).join("");
+      document.getElementById("ext-chat-modal").classList.remove("hidden");
+    };
+
+    window.openEditEventModal = function(eventId) {
+      const ev = allEvents.find(e => e.id === eventId);
+      if (!ev) return;
+      activeEditEventId = eventId;
+      document.getElementById("edit-ev-title").value = ev.title || "";
+      document.getElementById("edit-ev-date").value = ev.date || "";
+      document.getElementById("edit-ev-location").value = ev.location || "";
+      document.getElementById("edit-ev-category").value = ev.category || "other";
+      document.getElementById("edit-ev-specialty").value = ev.specialty || "";
+      document.getElementById("edit-event-modal").classList.remove("hidden");
+    };
+
+    function renderKmInputsForEvent(ev) {
+      const list = ev?.category === "adulte" ? ADULT_GROUPS : GROUPS;
+      document.getElementById("km-groups-inputs").innerHTML = list.map(g =>
+        `<div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3"><label class="block text-[11px] font-bold text-orange-400 mb-1">${esc(g)}</label><input type="number" min="0" step="0.5" data-km-group="${esc(g)}" value="${ev?.kmByGroup?.[g] ?? ""}" placeholder="0 km" class="km-input w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold" /></div>`
+      ).join("");
+    }
 
     window.switchAccount = function(id) {
       const m = allMembers.find(item => item.id === id);
@@ -1247,9 +1584,6 @@
       await updateDoc(doc(volunteersCol(), id), { volunteers: list });
     };
 
-    window.deleteVolunteer = async function(id) { await deleteDoc(doc(volunteersCol(), id)); showToast("Appel supprimé.", "info"); };
-    window.deleteEvent = async function(id) { await deleteDoc(doc(eventsCol(), id)); showToast("Sortie supprimée.", "info"); };
-
     window.openGpxModal = function(eventId) {
       activeGpxEventId = eventId;
       const ev = allEvents.find(e => e.id === eventId);
@@ -1273,10 +1607,18 @@
     window.removeGpx = async function(idx) {
       const ev = allEvents.find(e => e.id === activeGpxEventId);
       if (!ev) return;
-      const gpxFiles = [...(ev.gpxFiles || [])];
-      gpxFiles.splice(idx, 1);
-      await updateDoc(doc(eventsCol(), activeGpxEventId), { gpxFiles });
-      openGpxModal(activeGpxEventId);
+      const gpxName = ev.gpxFiles?.[idx]?.name || "cette trace GPX";
+      openConfirmModal(
+        "Supprimer cette trace GPX ?",
+        `Veux-tu vraiment supprimer « ${gpxName} » ?`,
+        async () => {
+          const gpxFiles = [...(ev.gpxFiles || [])];
+          gpxFiles.splice(idx, 1);
+          await updateDoc(doc(eventsCol(), activeGpxEventId), { gpxFiles });
+          openGpxModal(activeGpxEventId);
+          showToast("Trace GPX supprimée.", "info");
+        }
+      );
     };
 
     window.openDayInfoModal = function(eventId) {
@@ -1355,26 +1697,23 @@
       startFirestoreListeners(isAdmin);
       renderAll();
       loadWeather();
+      if (isAdmin && m.mustChangePassword) {
+        document.getElementById("admin-password-modal").classList.remove("hidden");
+      }
     }
 
     async function registerServiceWorker() {
       if (!("serviceWorker" in navigator)) return;
-      try {
-        swRegistration = await navigator.serviceWorker.register("./sw.js");
-      } catch (err) {
-        console.warn("Service worker registration skipped:", err?.message || err);
-      }
+      try { swRegistration = await navigator.serviceWorker.register("./sw.js"); } catch (err) { console.warn("Service worker skipped:", err?.message || err); }
     }
 
     async function init() {
       await registerServiceWorker();
-      document.getElementById("km-groups-inputs").innerHTML = GROUPS.map(g => `<div class="rounded-2xl bg-slate-900/70 border border-slate-700/60 p-3"><label class="block text-[11px] font-bold text-orange-400 mb-1">${esc(g)}</label><input type="number" min="0" step="0.5" data-km-group="${esc(g)}" placeholder="0 km" class="km-input w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold" /></div>`).join("");
+      renderKmInputsForEvent(null);
 
       document.getElementById("km-event-select").addEventListener("change", (e) => {
         const ev = allEvents.find(item => item.id === e.target.value);
-        document.querySelectorAll(".km-input").forEach(inp => {
-          inp.value = ev?.kmByGroup?.[inp.dataset.kmGroup] ?? "";
-        });
+        renderKmInputsForEvent(ev);
       });
 
       document.getElementById("export-csv-btn").addEventListener("click", () => {
@@ -1424,6 +1763,57 @@
       document.getElementById("close-dayinfo-modal").addEventListener("click", () => document.getElementById("dayinfo-modal").classList.add("hidden"));
       document.getElementById("close-member-modal").addEventListener("click", () => document.getElementById("admin-member-modal").classList.add("hidden"));
       document.getElementById("close-attendance-modal").addEventListener("click", () => document.getElementById("attendance-modal").classList.add("hidden"));
+      document.getElementById("close-participants-modal").addEventListener("click", () => document.getElementById("participants-modal").classList.add("hidden"));
+      document.getElementById("close-ext-chat-modal").addEventListener("click", () => document.getElementById("ext-chat-modal").classList.add("hidden"));
+      document.getElementById("close-edit-event-modal").addEventListener("click", () => document.getElementById("edit-event-modal").classList.add("hidden"));
+      document.getElementById("cancel-adult-group-btn").addEventListener("click", () => document.getElementById("adult-group-modal").classList.add("hidden"));
+      document.getElementById("confirm-modal-cancel").addEventListener("click", () => {
+        pendingConfirmAction = null;
+        document.getElementById("confirm-modal").classList.add("hidden");
+      });
+      document.getElementById("confirm-modal-ok").addEventListener("click", async () => {
+        const fn = pendingConfirmAction;
+        pendingConfirmAction = null;
+        document.getElementById("confirm-modal").classList.add("hidden");
+        if (fn) await fn();
+      });
+
+      document.querySelectorAll(".adult-group-choice").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const ev = allEvents.find(e => e.id === pendingAdultEventId);
+          const m = getCurrentMember();
+          document.getElementById("adult-group-modal").classList.add("hidden");
+          if (!ev || !m) return;
+          const participants = [...(ev.participants || []), { memberId: m.id, name: m.firstName, isCoach: !!m.isCoach, coachGroup: "", group: btn.dataset.adultGroup }];
+          await updateDoc(doc(eventsCol(), ev.id), { participants });
+          showToast(`Inscrit en ${btn.dataset.adultGroup} !`);
+        });
+      });
+
+      document.getElementById("ext-chat-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const r = allExtRandos.find(x => x.id === activeExtChatId);
+        const inp = document.getElementById("ext-chat-input");
+        if (!r || !inp.value.trim()) return;
+        const messages = [...(r.messages || []), { author: getCurrentMember().firstName, text: inp.value.trim(), createdAt: Date.now() }];
+        await updateDoc(doc(extRandosCol(), r.id), { messages });
+        inp.value = "";
+        openExtChatModal(r.id);
+      });
+
+      document.getElementById("edit-event-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!activeEditEventId) return;
+        await updateDoc(doc(eventsCol(), activeEditEventId), {
+          title: document.getElementById("edit-ev-title").value.trim(),
+          date: document.getElementById("edit-ev-date").value,
+          location: document.getElementById("edit-ev-location").value.trim(),
+          category: document.getElementById("edit-ev-category").value,
+          specialty: document.getElementById("edit-ev-specialty").value
+        });
+        document.getElementById("edit-event-modal").classList.add("hidden");
+        showToast("Sortie modifiée !");
+      });
 
       document.getElementById("save-attendance-btn").addEventListener("click", async () => {
         const ev = allEvents.find(e => e.id === activeAttendanceEventId);
@@ -1440,17 +1830,14 @@
         e.preventDefault();
         const m = allMembers.find(item => item.id === activeEditMemberId);
         if (!m) return;
-
         const totalKm = Math.max(0, parseFloat(document.getElementById("edit-member-km").value) || 0);
         const bonusActivities = Math.max(0, parseInt(document.getElementById("edit-member-bonus").value, 10) || 0);
         const group = document.getElementById("edit-member-group").value;
         const role = document.getElementById("edit-member-role").value;
         const isCoach = document.getElementById("edit-member-coach").checked;
-
         if (m.role === "admin" && role !== "admin" && allMembers.filter(x => x.role === "admin").length <= 1) {
           return showToast("Il doit rester au moins un admin.", "error");
         }
-
         const patch = { totalKm, bonusActivities, group, role, isCoach };
         document.getElementById("admin-member-modal").classList.add("hidden");
         try {
@@ -1516,16 +1903,6 @@
         showToast("Info du jour enregistrée et notification envoyée !");
       });
 
-      document.getElementById("dayinfo-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const rawImg = document.getElementById("dayinfo-img-input").value.trim();
-        const imgUrl = rawImg ? safeUrl(rawImg) : "";
-        if (rawImg && !imgUrl) return showToast("Lien image invalide (http:// ou https:// requis).", "error");
-        await updateDoc(doc(eventsCol(), activeDayInfoEventId), { dayInfoImage: imgUrl, dayInfoText: document.getElementById("dayinfo-text-input").value.trim() });
-        openDayInfoModal(activeDayInfoEventId);
-        showToast("Info du jour enregistrée !");
-      });
-
       document.getElementById("admin-alert-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         alertBanner = { active: document.getElementById("admin-alert-active").checked, type: document.getElementById("admin-alert-type").value, text: document.getElementById("admin-alert-text").value.trim() };
@@ -1556,11 +1933,13 @@
         const presentIds = new Set((ev.participants || []).filter(p => hasAttendance ? p.present === true : true).map(p => p.memberId));
         let count = 0;
         for (const m of allMembers) {
-          if (!m.group || !(m.group in kmByGroup)) continue;
+          const entry = (ev.participants || []).find(p => p.memberId === m.id);
+          const effectiveGroup = (ev.category === "adulte" && entry?.group) ? entry.group : m.group;
+          if (!effectiveGroup || !(effectiveGroup in kmByGroup)) continue;
           if (!applyAll && !presentIds.has(m.id)) continue;
           const prev = kmByMember[m.id] || 0;
-          const nextTotal = Math.max(0, Math.round(((m.totalKm || 0) - prev + kmByGroup[m.group]) * 10) / 10);
-          kmByMember[m.id] = kmByGroup[m.group];
+          const nextTotal = Math.max(0, Math.round(((m.totalKm || 0) - prev + kmByGroup[effectiveGroup]) * 10) / 10);
+          kmByMember[m.id] = kmByGroup[effectiveGroup];
           await updateDoc(doc(membersCol(), m.id), { totalKm: nextTotal });
           count++;
         }
@@ -1573,7 +1952,7 @@
         const cat = document.getElementById("event-category").value;
         const specialty = document.getElementById("event-specialty").value;
         const payload = { title: document.getElementById("event-title").value.trim(), date: document.getElementById("event-date").value, location: document.getElementById("event-location").value.trim(), specialty, createdAt: Date.now() };
-        if (cat === "ext") await setDoc(doc(extRandosCol(), "ext-" + Date.now()), payload);
+        if (cat === "ext") await setDoc(doc(extRandosCol(), "ext-" + Date.now()), { ...payload, participants: [], messages: [] });
         else await setDoc(doc(eventsCol(), "ev-" + Date.now()), { ...payload, category: cat, participants: [], gpxFiles: [] });
         e.target.reset();
         showToast("Sortie ajoutée !");
@@ -1587,13 +1966,14 @@
         if (rawCode.length < 4) return showToast("Le code doit faire au moins 4 caractères.", "error");
         const loginId = normalizeId(fn.charAt(0) + ln);
         const role = document.getElementById("code-role").value || "member";
+        const group = document.getElementById("code-group").value || "";
         try {
           const cred = await createUserWithEmailAndPassword(secondaryAuth, authEmailFor(loginId), authPassFor(rawCode));
           await setDoc(doc(membersCol(), cred.user.uid), {
             loginId, firstName: fn, lastName: ln, role,
             isCoach: document.getElementById("code-is-coach").checked,
             memberType: document.getElementById("code-member-type").value,
-            group: "", totalKm: 0, bonusActivities: 0, manualBadges: [],
+            group, totalKm: 0, bonusActivities: 0, manualBadges: [],
             mustChangePassword: role === "admin", createdAt: Date.now()
           });
           await signOut(secondaryAuth);
@@ -1610,7 +1990,6 @@
         const confirmCode = document.getElementById("admin-confirm-code").value.trim().toUpperCase();
         if (newCode.length < 4 || newCode !== confirmCode) return showToast("Codes invalides (4+ caractères identiques).", "error");
         if (!auth.currentUser) return showToast("Utilisateur non connecté.", "error");
-
         try {
           await updatePassword(auth.currentUser, authPassFor(newCode));
           const m = getCurrentMember();
@@ -1620,11 +1999,8 @@
           e.target.reset();
           showToast("Mot de passe Firebase mis à jour !");
         } catch (err) {
-          if (err?.code === "auth/requires-recent-login") {
-            showToast("Session expirée : déconnecte-toi puis reconnecte-toi pour changer le code.", "error");
-          } else {
-            showToast("Erreur mise à jour : " + (err?.code || err?.message), "error");
-          }
+          if (err?.code === "auth/requires-recent-login") showToast("Session expirée : déconnecte-toi puis reconnecte-toi pour changer le code.", "error");
+          else showToast("Erreur mise à jour : " + (err?.code || err?.message), "error");
         }
       });
 

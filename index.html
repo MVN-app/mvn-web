@@ -273,7 +273,7 @@
           </div>
         </div>
 
-        <div class="rounded-3xl bg-slate-800/80 border border-orange-500/30 p-4 space-y-3">
+        <div id="profile-notif-card" class="rounded-3xl bg-slate-800/80 border border-orange-500/30 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-white">🔔 Notifications</h3>
@@ -886,10 +886,13 @@
     function renderNotifStatus() {
       const m = getCurrentMember();
       const prefs = getNotifPrefs(m);
+      const card = document.getElementById("profile-notif-card");
       const el = document.getElementById("notif-status-text");
       if (!el) return;
+      const isGranted = "Notification" in window && Notification.permission === "granted";
+      if (card) card.classList.toggle("hidden", isGranted);
       if (!("Notification" in window)) el.textContent = "État : non supportées sur cet appareil";
-      else if (Notification.permission === "granted") el.textContent = "État : activées sur cet appareil";
+      else if (isGranted) el.textContent = "État : activées sur cet appareil";
       else if (Notification.permission === "denied") el.textContent = "État : bloquées dans les réglages";
       else el.textContent = "État : non activées";
       document.getElementById("pref-alerts").checked = !!prefs.alerts;
@@ -1993,8 +1996,9 @@
         try {
           await updatePassword(auth.currentUser, authPassFor(newCode));
           const m = getCurrentMember();
-          allMembers = allMembers.map(item => item.id === m.id ? { ...item, mustChangePassword: false } : item);
-          await setDoc(doc(membersCol(), m.id), { mustChangePassword: false }, { merge: true });
+          const updatedProfile = { ...m, mustChangePassword: false };
+          allMembers = allMembers.map(item => item.id === m.id ? updatedProfile : item);
+          await setDoc(doc(membersCol(), m.id), updatedProfile, { merge: true });
           document.getElementById("admin-password-modal").classList.add("hidden");
           e.target.reset();
           showToast("Mot de passe Firebase mis à jour !");
